@@ -65,6 +65,7 @@ export const APP_PROMO_SOURCES = [
   "warnings",
   "map_strip",
   "map_chip",
+  "not_found",
   "nav",
   "footer",
   "apps_page",

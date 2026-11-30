@@ -12,7 +12,7 @@ function screenshotPath(name: string, locale: string): string {
 
 interface AppPromoCardProps {
   locale: string;
-  variant: "home" | "map";
+  variant: "home" | "map" | "notFound";
   /** Forecast place for the home headline. */
   locationName?: string;
 }
@@ -23,6 +23,11 @@ const VARIANTS: Record<
 > = {
   home: { source: "home_card", screenshot: "morning-notification", headingId: "app-promo-home" },
   map: { source: "map_strip", screenshot: "map-roads", headingId: "app-promo-map" },
+  notFound: {
+    source: "not_found",
+    screenshot: "morning-notification",
+    headingId: "app-promo-not-found",
+  },
 };
 
 /**
@@ -36,14 +41,21 @@ export async function AppPromoCard({ locale, variant, locationName }: AppPromoCa
   const { source, screenshot, headingId } = VARIANTS[variant];
 
   const title =
-    variant === "home" && locationName
-      ? t("homeTitle", { location: locationName })
-      : t("mapTitle");
-  const body = variant === "home" ? t("homeBody") : t("mapBody");
+    variant === "notFound"
+      ? t("notFoundTitle")
+      : variant === "home" && locationName
+        ? t("homeTitle", { location: locationName })
+        : t("mapTitle");
+  const body =
+    variant === "notFound"
+      ? t("notFoundBody")
+      : variant === "home"
+        ? t("homeBody")
+        : t("mapBody");
   const points =
-    variant === "home"
-      ? [t("pointMorning"), t("pointWidgets"), t("pointWarnings")]
-      : null;
+    variant === "map"
+      ? null
+      : [t("pointMorning"), t("pointWidgets"), t("pointWarnings")];
 
   return (
     <section

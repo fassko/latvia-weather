@@ -28,6 +28,8 @@
     "pointWarnings": "Paziņojumi par brīdinājumiem",
     "mapTitle": "Laika karte tavā kabatā",
     "mapBody": "Temperatūra, vējš, nokrišņi un ceļu apstākļi tavā tālrunī, ar paziņojumiem par brīdinājumiem.",
+    "notFoundTitle": "Šīs lapas nav, bet prognoze vienmēr ir tavā tālrunī",
+    "notFoundBody": "Latvia Weather lietotne iPhone un Android tālruņiem — oficiālā LVĢMC prognoze vienā pieskārienā, bez saitēm, kas varētu salūzt.",
     "qrCaption": "Noskenē ar tālruņa kameru",
     "qrAlt": "QR kods, kas atver Latvia Weather lietotni tava tālruņa lietotņu veikalā",
     "learnMore": "Ko lietotne prot",
@@ -716,5 +718,13 @@
     "ctaTitle": "Lejupielādē Latvia Weather",
     "ctaBody": "Meklē „Latvia Weather” App Store vai Google Play veikalā.",
     "videoNote": "Video redzama iPhone lietotne."
+  },
+  "notFound": {
+    "code": "Kļūda 404",
+    "title": "Lapa nav atrasta",
+    "description": "Šo lapu aizpūta vējš. Iespējams, saite ir kļūdaina vai lapa ir pārvietota.",
+    "home": "Atpakaļ uz prognozi",
+    "map": "Atvērt laikapstākļu karti",
+    "popular": "Vai apskati laikapstākļus"
   }
 }
