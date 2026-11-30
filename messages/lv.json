@@ -41,7 +41,8 @@
     "terms": "Noteikumi",
     "privacy": "Privātums",
     "cookieSettings": "Sīkdatņu iestatījumi",
-    "about": "Par datiem"
+    "about": "Par datiem",
+    "apps": "Mobilās lietotnes"
   },
   "cookies": {
     "title": "Jūsu privātuma izvēles",
@@ -428,7 +429,6 @@
     "favoritesOnlyEmptyHint": "Pievieno vietu izlasei prognozes lapā un tad ieslēdz šo filtru.",
     "favoritesOnlyDisabled": "Vispirms pievieno izlases vietas, lai ierobežotu karti"
   },
-
   "hero": {
     "feelsLike": "Šķiet kā {temp}°C",
     "highLow": "Augst. {high}°C · Zem. {low}°C",
@@ -622,5 +622,80 @@
       "q4": "Vai varu paļauties uz to drošības kritiskos lēmumos?",
       "a4": "Nē. Latvia Weather ir informatīvs. Drošības, ārkārtas, aviācijas, jūras vai medicīnas lēmumos sekojiet oficiālajām LVĢMC un iestāžu norādēm."
     }
+  },
+  "apps": {
+    "metaTitle": "Latvia Weather lietotne iPhone un Android",
+    "metaDescription": "Oficiālās LVĢMC prognozes vairāk nekā 600 vietām Latvijā tavā telefonā: prognoze pa stundām, laikapstākļu karte, brīdinājumi, logrīki, rīta prognozes paziņojums un MI laikapstākļu palīgs.",
+    "back": "Prognoze",
+    "eyebrow": "Mobilās lietotnes",
+    "title": "Latvijas laiks tavā kabatā",
+    "intro": "Oficiālās LVĢMC prognozes vairāk nekā 600 vietām visā Latvijā, ar brīdinājumiem, logrīkiem un prognozi, kas tevi gaida katru rītu.",
+    "platforms": "iPhone, iPad, Apple Watch, Apple TV un Android",
+    "heroClip": "Latvia Weather lietotne rāda pašreizējos laikapstākļus Rīgā",
+    "highlights": {
+      "places": "600+ vietas",
+      "official": "Oficiālie LVĢMC dati",
+      "warnings": "Paziņojumi par brīdinājumiem",
+      "languages": "Latviešu, angļu, krievu"
+    },
+    "forecastTitle": "Visa prognoze vienā skatienā",
+    "forecastLead": "Kas notiek tagad, ko nesīs nākamās stundas un kāda būs nedēļa.",
+    "mapTitle": "Visa Latvija vienā kartē",
+    "mapLead": "Temperatūra, vējš, nokrišņi un ceļi, ar prognozi līdz 72 stundām uz priekšu.",
+    "moreTitle": "Radīta tavam telefonam",
+    "moreLead": "Tas, ko mājaslapa nevar: logrīki, paziņojumi un tavas vietas viena pavilciena attālumā.",
+    "features": {
+      "hourly": {
+        "title": "Stundu pa stundai",
+        "body": "Temperatūra, nokrišņu varbūtība un daudzums, vējš, saullēkts un saulriets katrai stundai."
+      },
+      "graph": {
+        "title": "Prognozes grafiks",
+        "body": "Temperatūras līkne un nokrišņu stabiņi vienā grafikā. Velc pa to, lai redzētu jebkuru stundu."
+      },
+      "tenDay": {
+        "title": "10 dienu prognoze",
+        "body": "Dienas Max un Min temperatūra nākamajām desmit dienām. Pieskaries dienai, lai redzētu to pa stundām."
+      },
+      "mapTemperature": {
+        "title": "Temperatūras karte",
+        "body": "Cik silts ir visā Latvijā tieši tagad – no katras stacijas."
+      },
+      "mapWind": {
+        "title": "Vēja karte",
+        "body": "Vēja virziens un ātrums visā valstī, lai zinātu, kur pūš visstiprāk."
+      },
+      "mapPrecipitation": {
+        "title": "Nokrišņu karte",
+        "body": "Atskaņo prognozi uz priekšu un redzi, kur tuvojas lietus vai sniegs."
+      },
+      "mapRoads": {
+        "title": "Ceļu laikapstākļi",
+        "body": "Ceļa seguma temperatūra no Latvijas Valsts ceļu stacijām un satiksmes kameru attēli."
+      },
+      "assistant": {
+        "title": "MI laikapstākļu palīgs",
+        "body": "Pajautā „Vai šodien vajadzēs lietussargu?” un saņem atbildi no oficiālās prognozes."
+      },
+      "sharePhoto": {
+        "title": "Dalies ar savu bildi",
+        "body": "Izvēlies bildi, dienas prognoze tiek uzzīmēta virsū, un dalies ar to jebkur."
+      },
+      "widgets": {
+        "title": "Logrīki",
+        "body": "Pašreizējie laikapstākļi, prognoze un temperatūras grafiks sākuma un bloķēšanas ekrānā."
+      },
+      "morningNotification": {
+        "title": "Rīta prognoze",
+        "body": "Šodienas prognoze kā paziņojums tevis izvēlētajā laikā, kopā ar brīdinājumiem."
+      },
+      "favourites": {
+        "title": "Izlases vietas",
+        "body": "Mājas, darbs, vasarnīca: saglabā tās un pārslēdzies starp prognozēm ar vienu pavilcienu."
+      }
+    },
+    "ctaTitle": "Lejupielādē Latvia Weather",
+    "ctaBody": "Meklē „Latvia Weather” App Store vai Google Play veikalā.",
+    "videoNote": "Video redzama iPhone lietotne."
   }
 }

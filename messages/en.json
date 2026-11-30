@@ -47,7 +47,8 @@
     "about": "About the data",
     "terms": "Terms",
     "privacy": "Privacy",
-    "cookieSettings": "Cookie settings"
+    "cookieSettings": "Cookie settings",
+    "apps": "Mobile apps"
   },
   "about": {
     "title": "About the weather data",
@@ -79,6 +80,81 @@
       "q4": "Can I rely on this for safety-critical decisions?",
       "a4": "No. Treat Latvia Weather as informational. For safety-critical, emergency, aviation, marine or medical decisions, follow official LVĢMC and authority guidance."
     }
+  },
+  "apps": {
+    "metaTitle": "Latvia Weather app for iPhone and Android",
+    "metaDescription": "Official LVĢMC forecasts for over 600 places in Latvia on your phone: hourly forecast, weather map, warnings, widgets, a morning forecast notification and an AI weather assistant.",
+    "back": "Forecast",
+    "eyebrow": "Mobile apps",
+    "title": "Latvia's weather, in your pocket",
+    "intro": "Official LVĢMC forecasts for over 600 places across Latvia, with warnings, widgets and a forecast waiting for you every morning.",
+    "platforms": "iPhone, iPad, Apple Watch, Apple TV and Android",
+    "heroClip": "The Latvia Weather app showing the current weather in Rīga",
+    "highlights": {
+      "places": "600+ places",
+      "official": "Official LVĢMC data",
+      "warnings": "Warning notifications",
+      "languages": "English, Latvian, Russian"
+    },
+    "forecastTitle": "The whole forecast at a glance",
+    "forecastLead": "What's happening now, what the next hours bring and how the week looks.",
+    "mapTitle": "All of Latvia on one map",
+    "mapLead": "Temperature, wind, precipitation and the roads, with the forecast up to 72 hours ahead.",
+    "moreTitle": "Made for your phone",
+    "moreLead": "The things a website can't do: widgets, notifications and your own places a swipe apart.",
+    "features": {
+      "hourly": {
+        "title": "Hour by hour",
+        "body": "Temperature, chance and amount of rain, wind, sunrise and sunset for every hour."
+      },
+      "graph": {
+        "title": "Forecast chart",
+        "body": "Temperature line and rain bars on one chart. Slide across it to see any hour."
+      },
+      "tenDay": {
+        "title": "10-day forecast",
+        "body": "Daily highs and lows for the next ten days. Tap a day to open it hour by hour."
+      },
+      "mapTemperature": {
+        "title": "Temperature map",
+        "body": "How warm it is across Latvia right now, from every station."
+      },
+      "mapWind": {
+        "title": "Wind map",
+        "body": "Wind direction and speed across the country, so you know where it blows hardest."
+      },
+      "mapPrecipitation": {
+        "title": "Precipitation map",
+        "body": "Play the forecast forward and see where rain or snow is on its way."
+      },
+      "mapRoads": {
+        "title": "Road weather",
+        "body": "Road surface temperatures from Latvian State Roads stations, plus live traffic camera photos."
+      },
+      "assistant": {
+        "title": "AI weather assistant",
+        "body": "Ask “Do I need an umbrella today?” and get an answer from the official forecast."
+      },
+      "sharePhoto": {
+        "title": "Share with your photo",
+        "body": "Pick a photo, the day's forecast is drawn over it, and share it anywhere."
+      },
+      "widgets": {
+        "title": "Widgets",
+        "body": "Current weather, the forecast and a temperature graph on your Home Screen and Lock Screen."
+      },
+      "morningNotification": {
+        "title": "Morning forecast",
+        "body": "Today's forecast as a notification at the time you choose, with any warnings."
+      },
+      "favourites": {
+        "title": "Favourite places",
+        "body": "Home, work, the summer house: save them and swipe between their forecasts."
+      }
+    },
+    "ctaTitle": "Get Latvia Weather",
+    "ctaBody": "Search for “Latvia Weather” on the App Store or Google Play.",
+    "videoNote": "Videos show the iPhone app."
   },
   "cookies": {
     "title": "Your privacy choices",
@@ -465,7 +541,6 @@
     "favoritesOnlyEmptyHint": "Star a location on the forecast page, then turn this on to limit the map.",
     "favoritesOnlyDisabled": "Add favorites first to limit the map"
   },
-
   "hero": {
     "feelsLike": "Feels like {temp}°C",
     "highLow": "H {high}°C · L {low}°C",
