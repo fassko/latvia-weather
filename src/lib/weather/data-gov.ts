@@ -102,6 +102,7 @@ function forecastFromValues(time: string, values: Map<number, number | null>): H
     precipitationProbability: null,
     cloudCover: null,
     snow: null,
+    snowCoverCm: null,
   };
 }
 

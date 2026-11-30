@@ -19,7 +19,10 @@ export interface SummaryHour {
   temperature: number;
   feelsLike: number;
   precipitationMm: number;
+  /** Snowfall during this hour (cm). */
   snowCm: number | null;
+  /** Snow depth on the ground (cm); not falling snow. */
+  snowCoverCm: number | null;
   precipitationProbability: number | null;
   thunderProbability: number;
   windSpeed: number;
@@ -76,6 +79,7 @@ export function buildSummaryContext(
       feelsLike: round(hour.feelsLike),
       precipitationMm: round(hour.precipitation),
       snowCm: hour.snow === null ? null : round(hour.snow),
+      snowCoverCm: hour.snowCoverCm === null ? null : round(hour.snowCoverCm),
       precipitationProbability: hour.precipitationProbability === null
         ? null : Math.round(hour.precipitationProbability),
       thunderProbability: Math.round(hour.thunderProbability),
@@ -97,6 +101,7 @@ export function getSummaryInstructions(locale: SummaryLocale): string {
   return [
     "You write the one-line weather summary shown under the temperature in a Latvian weather app.",
     "Use only the forecast JSON you are given; it is the source of truth. Never invent weather.",
+    "snowCm is snowfall during that hour; snowCoverCm is snow already on the ground. Never describe snowCoverCm as falling snow.",
     `Write one or two short sentences, at most ${MAX_SUMMARY_LENGTH} characters in total.`,
     "Always finish the last sentence with a full stop. Never stop mid-phrase.",
     "Describe what it is like now, then the most useful change in the coming hours with its local time (for example rain starting, wind picking up, clearing, a temperature drop), then a short practical tip.",

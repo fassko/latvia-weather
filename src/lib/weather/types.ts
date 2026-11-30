@@ -24,7 +24,10 @@ export interface HourlyForecast {
   temperature: number;
   feelsLike: number;
   precipitation: number;
+  /** Snowfall during this hour (cm): positive change in snow cover vs previous hour. */
   snow: number | null;
+  /** Raw LVĢMC `sniegs`: snow depth on the ground (cm). Repeats every hour; never sum. */
+  snowCoverCm: number | null;
   humidity: number;
   windSpeed: number;
   windGust: number;

@@ -118,6 +118,39 @@ test("parseNumber safely normalizes empty and invalid numeric values", () => {
   assert.equal(parseNumber("not-a-number"), 0);
 });
 
+test("parseHourlyForecasts derives hourly snowfall from snow-cover depth", () => {
+  const row = (laiks: string, sniegs: string | null, icon: string) => ({
+    ...rawForecast(laiks, "-1"),
+    laika_apstaklu_ikona: icon,
+    sniegs,
+  });
+
+  const overcast = parseHourlyForecasts([
+    row("202612011000", "0.13", "1105"),
+    row("202612011100", "0.13", "1105"),
+    row("202612011200", "0.12", "1105"),
+  ]);
+  assert.deepEqual(overcast.map((f) => f.snow), [0, 0, 0]);
+  assert.deepEqual(overcast.map((f) => f.snowCoverCm), [0.13, 0.13, 0.12]);
+
+  const snowing = parseHourlyForecasts([
+    row("202612011000", "0.10", "1604"),
+    row("202612011100", "0.40", "1604"),
+  ]);
+  assert.deepEqual(snowing.map((f) => f.snow), [0, 0.3]);
+  assert.deepEqual(snowing.map((f) => f.snowCoverCm), [0.1, 0.4]);
+
+  const jitter = parseHourlyForecasts([
+    row("202612011000", "0.13", "2105"),
+    row("202612011100", "0.14", "2105"),
+  ]);
+  assert.deepEqual(jitter.map((f) => f.snow), [0, 0]);
+
+  const missing = parseHourlyForecasts([row("202612011000", null, "1105")]);
+  assert.equal(missing[0].snow, null);
+  assert.equal(missing[0].snowCoverCm, null);
+});
+
 test("parseHourlyForecast maps raw LVGMC fields", () => {
   const forecast = parseHourlyForecast({
     punkts: "P269",
@@ -143,7 +176,9 @@ test("parseHourlyForecast maps raw LVGMC fields", () => {
   assert.equal(forecast.temperature, 24.7);
   assert.equal(forecast.feelsLike, 25.1);
   assert.equal(forecast.precipitationProbability, 42);
-  assert.equal(forecast.snow, 1.2);
+  assert.equal(forecast.snowCoverCm, 1.2);
+  // Partly cloudy, no previous hour: cover is not snowfall.
+  assert.equal(forecast.snow, 0);
   assert.equal(forecast.uvIndex, 5);
   assert.equal(forecast.thunderProbability, 7);
 });

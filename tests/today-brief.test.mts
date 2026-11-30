@@ -18,6 +18,7 @@ function todayHour(
     feelsLike: 17,
     precipitation: 0,
     snow: 0,
+    snowCoverCm: null,
     humidity: 70,
     windSpeed: 3,
     windGust: 5,
