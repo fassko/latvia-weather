@@ -15,6 +15,7 @@ import {
 import { WARNING_DISMISS_COOKIE_NAME } from "./lib/weather/warning-dismiss-cookie";
 import { WIND_UNITS_COOKIE_NAME } from "./lib/weather/wind-units";
 import { localizedPath, locationIdFromSlug } from "./lib/site";
+import { shouldRewriteUnprefixedToNotFound } from "./lib/unprefixed-not-found";
 
 const handleLocaleRouting = createMiddleware(routing);
 const WEATHER_API_BASE = "https://videscentrs.lvgmc.lv/data";
@@ -132,6 +133,15 @@ export default async function proxy(request: NextRequest) {
   if (punktsRedirect) return punktsRedirect;
 
   const { pathname, searchParams } = request.nextUrl;
+
+  // Unknown unprefixed paths (e.g. `/ronda`) render the default-locale 404
+  // page in place instead of the bare root fallback.
+  if (shouldRewriteUnprefixedToNotFound(pathname)) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/${routing.defaultLocale}${pathname}`;
+    return NextResponse.rewrite(url);
+  }
+
   const locale = pathname.split("/")[1];
   const punkts = searchParams.get(PUNKTS_QUERY_PARAM);
   const location = searchParams.get(LOCATION_QUERY_PARAM);
@@ -218,5 +228,9 @@ export const config = {
     // not be redirected into the locale tree.
     "/(apps|map|about|privacy|terms)",
     "/punkts/:path*",
+    // Any other unprefixed path, so unknown URLs get the localized 404. Skips
+    // framework/API routes, metadata and icon routes, and anything with a file
+    // extension or under a `public/` folder.
+    "/((?!(?:api|_next|_vercel|og|icons|get-app|apple-icon|icon|opengraph-image|apps|brand|\\.well-known)(?:/|$))[^.]+)",
   ],
 };
