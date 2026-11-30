@@ -17,7 +17,6 @@
   "dependencies": {
     "@ai-sdk/react": "^4.0.33",
     "@modelcontextprotocol/sdk": "^1.26.0",
-    "@next/third-parties": "^16.2.9",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
     "ai": "^7.0.30",
