@@ -14,8 +14,10 @@ import {
 } from "./lib/weather/location-query";
 import { WARNING_DISMISS_COOKIE_NAME } from "./lib/weather/warning-dismiss-cookie";
 import { WIND_UNITS_COOKIE_NAME } from "./lib/weather/wind-units";
+import { isLocale } from "./lib/locale";
 import { localizedPath, locationIdFromSlug } from "./lib/site";
 import { shouldRewriteUnprefixedToNotFound } from "./lib/unprefixed-not-found";
+import { LOCALE_COOKIE_NAME, preferredLocale } from "./lib/locale-cookie";
 
 const handleLocaleRouting = createMiddleware(routing);
 const WEATHER_API_BASE = "https://videscentrs.lvgmc.lv/data";
@@ -134,15 +136,25 @@ export default async function proxy(request: NextRequest) {
 
   const { pathname, searchParams } = request.nextUrl;
 
-  // Unknown unprefixed paths (e.g. `/ronda`) render the default-locale 404
-  // page in place instead of the bare root fallback.
-  if (shouldRewriteUnprefixedToNotFound(pathname)) {
+  const locale = pathname.split("/")[1];
+
+  // URLs without a locale follow the visitor's last used language (cookie),
+  // falling back to Latvian. Unknown paths (e.g. `/ronda`) render that
+  // locale's 404 in place; known pages and `/` redirect into the locale tree.
+  if (!isLocale(locale)) {
+    const target = preferredLocale(request.cookies.get(LOCALE_COOKIE_NAME)?.value);
     const url = request.nextUrl.clone();
-    url.pathname = `/${routing.defaultLocale}${pathname}`;
-    return NextResponse.rewrite(url);
+    url.pathname = `/${target}${pathname === "/" ? "" : pathname}`;
+    if (shouldRewriteUnprefixedToNotFound(pathname)) {
+      return NextResponse.rewrite(url);
+    }
+    // Temporary: the target depends on the cookie, so it must not be cached.
+    const response = NextResponse.redirect(url, 307);
+    response.headers.set("Cache-Control", "private, no-store");
+    response.headers.set("Vary", "Cookie");
+    return response;
   }
 
-  const locale = pathname.split("/")[1];
   const punkts = searchParams.get(PUNKTS_QUERY_PARAM);
   const location = searchParams.get(LOCATION_QUERY_PARAM);
   const hasLocationQuery = hasLocationQueryParam(punkts, location);

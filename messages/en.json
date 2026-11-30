@@ -211,7 +211,7 @@
   },
   "privacy": {
     "title": "Privacy & Cookie Notice",
-    "updated": "Last updated: 21 August 2026",
+    "updated": "Last updated: 30 November 2026",
     "intro": "This notice explains how Latvia Weather handles personal data on the website and companion iOS app.",
     "controllerTitle": "1. Controller and contact",
     "controllerBody": "The controller is Kristaps Grinbergs, Latvia. You can contact the controller through kristaps.me. If you are in the EEA, you may also complain to your local data-protection authority.",
@@ -220,7 +220,7 @@
     "purposeTitle": "3. Why we use data",
     "purposeBody": "We use this information to provide forecast features, prevent abuse, maintain security and respond to requests. These processing activities are necessary for the service and our legitimate interests in operating it securely. Where we use optional analytics, the legal basis is your consent; you can withdraw it at any time below.",
     "cookiesTitle": "4. Essential cookies and local storage",
-    "cookiesBody": "Essential cookies store your selected location (up to 1 year), wind-unit preference (up to 1 year), dismissed weather warnings (14 days), consent choice (180 days), and a pseudonymous chat rate-limit identifier (up to 1 year). Local storage may retain your colour theme and weather-assistant chat history on your device. These are used only for requested functionality, security or remembering choices.",
+    "cookiesBody": "Essential cookies store your selected location (up to 1 year), wind-unit preference (up to 1 year), site language (up to 1 year), dismissed weather warnings (14 days), consent choice (180 days), and a pseudonymous chat rate-limit identifier (up to 1 year). Local storage may retain your colour theme and weather-assistant chat history on your device. These are used only for requested functionality, security or remembering choices.",
     "analyticsTitle": "5. Optional analytics",
     "analyticsBody": "Only when you opt in, we load Vercel Analytics and Speed Insights to measure aggregated use and performance. We do not use advertising or cross-site tracking cookies. You can change or withdraw this choice at any time using Cookie settings below; disabling analytics does not affect core weather features.",
     "retentionTitle": "6. Retention and sharing",
