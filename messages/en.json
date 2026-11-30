@@ -186,7 +186,7 @@
     "necessaryTitle": "Strictly necessary",
     "necessaryDescription": "Always on. These remember your forecast preferences, dismissed warnings and consent choice, and help protect the weather assistant from abuse.",
     "analyticsTitle": "Analytics & performance",
-    "analyticsDescription": "Optional. Vercel Analytics and Speed Insights help us understand aggregated page use and site performance.",
+    "analyticsDescription": "Optional. Vercel Analytics, Speed Insights and Google Tag Manager help us understand aggregated page use and site performance.",
     "save": "Save choices",
     "cancel": "Cancel"
   },
@@ -222,7 +222,7 @@
     "cookiesTitle": "4. Essential cookies and local storage",
     "cookiesBody": "Essential cookies store your selected location (up to 1 year), wind-unit preference (up to 1 year), site language (up to 1 year), dismissed weather warnings (14 days), consent choice (180 days), and a pseudonymous chat rate-limit identifier (up to 1 year). Local storage may retain your colour theme and weather-assistant chat history on your device. These are used only for requested functionality, security or remembering choices.",
     "analyticsTitle": "5. Optional analytics",
-    "analyticsBody": "Only when you opt in, we load Vercel Analytics and Speed Insights to measure aggregated use and performance. We do not use advertising or cross-site tracking cookies. You can change or withdraw this choice at any time using Cookie settings below; disabling analytics does not affect core weather features.",
+    "analyticsBody": "Only when you opt in, we load Vercel Analytics, Speed Insights and Google Tag Manager to measure aggregated use and performance. Google Tag Manager may set Google analytics cookies. We do not use advertising cookies. You can change or withdraw this choice at any time using Cookie settings below; disabling analytics does not affect core weather features.",
     "retentionTitle": "6. Retention and sharing",
     "retentionBody": "Cookies remain for the periods stated above unless you delete them sooner. Local data remains on your device until you clear it. Service providers process data only to operate the service, including hosting, analytics when enabled, weather data and the optional AI assistant. We do not sell personal data.",
     "rightsTitle": "7. Your rights",
