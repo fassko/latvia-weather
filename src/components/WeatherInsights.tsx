@@ -63,8 +63,8 @@ function getMainSnowPeriod(forecasts: HourlyForecast[]): HourlyForecast[] {
   if (current.length > 0) periods.push(current);
 
   return periods.reduce<HourlyForecast[]>((best, period) => {
-    const bestAmount = sumSnow(period);
-    const periodAmount = sumSnow(best);
+    const bestAmount = sumSnow(best);
+    const periodAmount = sumSnow(period);
     return periodAmount > bestAmount ? period : best;
   }, []);
 }

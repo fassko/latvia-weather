@@ -15,6 +15,8 @@ interface WeatherApiForecastJson {
   feelsLike: number;
   precipitation: number;
   snow: number | null;
+  /** Older cached responses may predate this field. */
+  snowCoverCm?: number | null;
   humidity: number;
   windSpeed: number;
   windGust: number;
@@ -37,6 +39,7 @@ const todayBriefInflight = new Map<string, Promise<TodayBrief>>();
 function reviveForecast(raw: WeatherApiForecastJson): HourlyForecast {
   return {
     ...raw,
+    snowCoverCm: raw.snowCoverCm ?? null,
     time: new Date(raw.time),
   };
 }

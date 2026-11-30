@@ -25,16 +25,47 @@ export function parseNumber(value: string | null | undefined): number {
   return Number.isFinite(num) ? num : 0;
 }
 
+function parseNullableNumber(value: string | null | undefined): number | null {
+  if (value == null || value === "") return null;
+  const num = Number.parseFloat(value);
+  return Number.isFinite(num) ? num : null;
+}
+
+/**
+ * Cover changes below this are LVĢMC rounding noise (e.g. 0.12 → 0.13 cm under
+ * an overcast sky), not snowfall.
+ */
+export const SNOWFALL_NOISE_FLOOR_CM = 0.05;
+
+/**
+ * LVĢMC `sniegs` is snow-cover depth on the ground (cm), not snowfall. Hourly
+ * snowfall is the positive change in cover from the previous hour; flat or
+ * melting cover, or a rise below SNOWFALL_NOISE_FLOOR_CM, is 0. The first hour (no previous sample) is 0.
+ */
+export function withHourlySnowfall(forecasts: HourlyForecast[]): HourlyForecast[] {
+  return forecasts.map((forecast, index) => {
+    const cover = forecast.snowCoverCm;
+    if (cover === null) return { ...forecast, snow: null };
+    const previous = index > 0 ? forecasts[index - 1].snowCoverCm : null;
+    const delta = previous === null ? 0 : cover - previous;
+    const rounded = Math.round(delta * 100) / 100;
+    return { ...forecast, snow: rounded >= SNOWFALL_NOISE_FLOOR_CM ? rounded : 0 };
+  });
+}
+
 export function parseHourlyForecast(
   raw: HourlyForecastRaw,
   time = parseLaiks(raw.laiks),
 ): HourlyForecast {
+  const snowCoverCm = parseNullableNumber(raw.sniegs);
   return {
     time,
     temperature: parseNumber(raw.temperatura),
     feelsLike: parseNumber(raw.sajutu_temperatura),
     precipitation: parseNumber(raw.nokrisni_1h),
-    snow: parseNumber(raw.sniegs),
+    // Single row: no previous hour, so snowfall is 0 (see withHourlySnowfall).
+    snow: snowCoverCm === null ? null : 0,
+    snowCoverCm,
     humidity: parseNumber(raw.relativais_mitrums),
     windSpeed: parseNumber(raw.veja_atrums),
     windGust: parseNumber(raw.brazmas),
@@ -90,7 +121,7 @@ export function parseHourlyForecasts(rawForecasts: HourlyForecastRaw[]): HourlyF
     ));
   }
 
-  return result;
+  return withHourlySnowfall(result);
 }
 
 const DIRECTIONS = [

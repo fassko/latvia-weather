@@ -19,6 +19,7 @@ function hour(time: Date, overrides: Partial<HourlyForecast> = {}): HourlyForeca
     feelsLike: 3.1,
     precipitation: 0,
     snow: 0,
+    snowCoverCm: null,
     humidity: 80,
     windSpeed: 3,
     windGust: 7,

@@ -19,6 +19,7 @@ function makeForecast(
     feelsLike: 18,
     precipitation,
     snow: 0,
+    snowCoverCm: null,
     humidity: 70,
     windSpeed: 3,
     windGust: 5,
