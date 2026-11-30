@@ -75,7 +75,7 @@
     "necessaryTitle": "Stingri nepieciešamās",
     "necessaryDescription": "Vienmēr ieslēgtas. Tās atceras prognozes izvēles, paslēptos brīdinājumus un piekrišanu, kā arī palīdz aizsargāt laikapstākļu asistentu pret ļaunprātīgu izmantošanu.",
     "analyticsTitle": "Analītika un veiktspēja",
-    "analyticsDescription": "Izvēles. Vercel Analytics un Speed Insights palīdz saprast apkopotu lapas lietojumu un vietnes veiktspēju.",
+    "analyticsDescription": "Izvēles. Vercel Analytics, Speed Insights un Google Tag Manager palīdz saprast apkopotu lapas lietojumu un vietnes veiktspēju.",
     "save": "Saglabāt izvēles",
     "cancel": "Atcelt"
   },
@@ -111,7 +111,7 @@
     "cookiesTitle": "4. Nepieciešamās sīkdatnes un lokālā krātuve",
     "cookiesBody": "Nepieciešamās sīkdatnes saglabā izvēlēto vietu (līdz 1 gadam), vēja mērvienību izvēli (līdz 1 gadam), vietnes valodu (līdz 1 gadam), paslēptos laikapstākļu brīdinājumus (14 dienas), piekrišanas izvēli (180 dienas) un pseidonīmu tērzēšanas ātruma ierobežojuma identifikatoru (līdz 1 gadam). Lokālā krātuve var saglabāt krāsu motīvu un laikapstākļu asistenta sarunu jūsu ierīcē. Tās izmanto tikai pieprasītajām funkcijām, drošībai vai izvēļu atcerēšanai.",
     "analyticsTitle": "5. Izvēles analītika",
-    "analyticsBody": "Tikai ar jūsu piekrišanu ielādējam Vercel Analytics un Speed Insights, lai mērītu apkopotu lietojumu un veiktspēju. Neizmantojam reklāmas vai starpvietņu izsekošanas sīkdatnes. Izvēli jebkurā laikā varat mainīt vai atsaukt zemāk sīkdatņu iestatījumos; analītikas atspējošana neietekmē pamata laikapstākļu funkcijas.",
+    "analyticsBody": "Tikai ar jūsu piekrišanu ielādējam Vercel Analytics, Speed Insights un Google Tag Manager, lai mērītu apkopotu lietojumu un veiktspēju. Google Tag Manager var iestatīt Google analītikas sīkdatnes. Neizmantojam reklāmas sīkdatnes. Izvēli jebkurā laikā varat mainīt vai atsaukt zemāk sīkdatņu iestatījumos; analītikas atspējošana neietekmē pamata laikapstākļu funkcijas.",
     "retentionTitle": "6. Glabāšana un kopīgošana",
     "retentionBody": "Sīkdatnes tiek saglabātas iepriekš norādītos termiņus, ja vien tās neizdzēšat ātrāk. Lokālie dati paliek ierīcē, līdz tos notīrāt. Pakalpojumu sniedzēji apstrādā datus tikai pakalpojuma nodrošināšanai, tostarp mitināšanai, analītikai, ja tā ir ieslēgta, laikapstākļu datiem un izvēles MI asistentam. Personas datus nepārdodam.",
     "rightsTitle": "7. Jūsu tiesības",
