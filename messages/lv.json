@@ -100,7 +100,7 @@
   },
   "privacy": {
     "title": "Privātuma un sīkdatņu paziņojums",
-    "updated": "Pēdējoreiz atjaunināts: 2026. gada 21. augustā",
+    "updated": "Pēdējoreiz atjaunināts: 2026. gada 30. novembrī",
     "intro": "Šajā paziņojumā skaidrots, kā Latvia Weather apstrādā personas datus vietnē un saistītajā iOS lietotnē.",
     "controllerTitle": "1. Pārzinis un saziņa",
     "controllerBody": "Pārzinis ir Kristaps Grinbergs, Latvija. Ar pārzini var sazināties vietnē kristaps.me. Ja atrodaties EEZ, varat iesniegt sūdzību arī vietējā datu aizsardzības iestādē.",
@@ -109,7 +109,7 @@
     "purposeTitle": "3. Kāpēc izmantojam datus",
     "purposeBody": "Informāciju izmantojam prognozes funkcijām, ļaunprātīgas izmantošanas novēršanai, drošībai un pieprasījumu apstrādei. Šīs darbības ir nepieciešamas pakalpojumam un mūsu leģitīmajām interesēm droši to uzturēt. Izvēles analītikai tiesiskais pamats ir jūsu piekrišana; to varat atsaukt jebkurā laikā zemāk.",
     "cookiesTitle": "4. Nepieciešamās sīkdatnes un lokālā krātuve",
-    "cookiesBody": "Nepieciešamās sīkdatnes saglabā izvēlēto vietu (līdz 1 gadam), vēja mērvienību izvēli (līdz 1 gadam), paslēptos laikapstākļu brīdinājumus (14 dienas), piekrišanas izvēli (180 dienas) un pseidonīmu tērzēšanas ātruma ierobežojuma identifikatoru (līdz 1 gadam). Lokālā krātuve var saglabāt krāsu motīvu un laikapstākļu asistenta sarunu jūsu ierīcē. Tās izmanto tikai pieprasītajām funkcijām, drošībai vai izvēļu atcerēšanai.",
+    "cookiesBody": "Nepieciešamās sīkdatnes saglabā izvēlēto vietu (līdz 1 gadam), vēja mērvienību izvēli (līdz 1 gadam), vietnes valodu (līdz 1 gadam), paslēptos laikapstākļu brīdinājumus (14 dienas), piekrišanas izvēli (180 dienas) un pseidonīmu tērzēšanas ātruma ierobežojuma identifikatoru (līdz 1 gadam). Lokālā krātuve var saglabāt krāsu motīvu un laikapstākļu asistenta sarunu jūsu ierīcē. Tās izmanto tikai pieprasītajām funkcijām, drošībai vai izvēļu atcerēšanai.",
     "analyticsTitle": "5. Izvēles analītika",
     "analyticsBody": "Tikai ar jūsu piekrišanu ielādējam Vercel Analytics un Speed Insights, lai mērītu apkopotu lietojumu un veiktspēju. Neizmantojam reklāmas vai starpvietņu izsekošanas sīkdatnes. Izvēli jebkurā laikā varat mainīt vai atsaukt zemāk sīkdatņu iestatījumos; analītikas atspējošana neietekmē pamata laikapstākļu funkcijas.",
     "retentionTitle": "6. Glabāšana un kopīgošana",
