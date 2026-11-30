@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { AppQrCode } from "@/components/AppQrCode";
 import { BrandMark } from "@/components/BrandMark";
 import { FeatureClip } from "@/components/FeatureClip";
 import { LegalLinks } from "@/components/LegalLinks";
@@ -99,6 +100,7 @@ export default async function AppsPage({ params }: AppsPageProps) {
   const t = await getTranslations({ locale, namespace: "apps" });
   const tFooter = await getTranslations({ locale, namespace: "footer" });
   const tMetadata = await getTranslations({ locale, namespace: "metadata" });
+  const tAppPromo = await getTranslations({ locale, namespace: "appPromo" });
   const pageUrl = buildLocalePageUrl(locale, "/apps");
 
   const badgeLabels = {
@@ -158,15 +160,31 @@ export default async function AppsPage({ params }: AppsPageProps) {
             <p className="mt-4 max-w-xl text-lg leading-8 text-pretty text-slate-600 dark:text-slate-300">
               {t("intro")}
             </p>
-            <StoreBadges
-              {...badgeLabels}
-              size="lg"
-              source="apps_page"
-              className="mt-7 gap-3"
-            />
-            <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">
-              {t("platforms")}
-            </p>
+            <div className="mt-7 flex items-center gap-6">
+              <div>
+                <StoreBadges
+                  {...badgeLabels}
+                  size="lg"
+                  source="apps_page"
+                  className="gap-3"
+                />
+                <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">
+                  {t("platforms")}
+                </p>
+              </div>
+              {/* Desktop visitors can't install here; the QR hands off to their phone. */}
+              <div className="hidden shrink-0 items-center gap-3 lg:flex">
+                <AppQrCode
+                  source="apps_page"
+                  locale={locale}
+                  label={tAppPromo("qrAlt")}
+                  className="h-28 w-28"
+                />
+                <p className="max-w-28 text-xs text-slate-500 dark:text-slate-400">
+                  {tAppPromo("qrCaption")}
+                </p>
+              </div>
+            </div>
             <ul className="mt-8 flex flex-wrap gap-2">
               {highlights.map((item) => (
                 <li
@@ -240,6 +258,15 @@ export default async function AppsPage({ params }: AppsPageProps) {
             source="apps_page"
             className="mt-7 justify-center gap-3 [&_a]:ring-1 [&_a]:ring-white/25"
           />
+          <div className="mt-8 hidden flex-col items-center gap-2 lg:flex">
+            <AppQrCode
+              source="apps_page"
+              locale={locale}
+              label={tAppPromo("qrAlt")}
+              className="h-32 w-32 ring-white/25"
+            />
+            <p className="text-sm text-slate-300">{tAppPromo("qrCaption")}</p>
+          </div>
         </section>
 
         <footer className="mt-8 text-xs text-slate-500 dark:text-slate-400">
