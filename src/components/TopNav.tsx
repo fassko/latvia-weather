@@ -2,12 +2,13 @@ import { getTranslations } from "next-intl/server";
 import { BrandMark } from "@/components/BrandMark";
 import { LocationCombobox } from "@/components/LocationCombobox";
 import { NavControls } from "@/components/NavControls";
+import { PhoneIcon } from "@/components/PhoneIcon";
 import { Link } from "@/i18n/navigation";
 
 interface TopNavProps {
   /** Omit on pages without a forecast location (e.g. /apps): no search, refresh, wind units or share. */
   location?: { id: string; name: string };
-  active?: "home" | "map";
+  active?: "home" | "map" | "apps";
 }
 
 export async function TopNav({ location, active }: TopNavProps) {
@@ -27,6 +28,13 @@ export async function TopNav({ location, active }: TopNavProps) {
         <nav className="flex shrink-0 items-center gap-1 text-sm" aria-label={t("brand")}>
           <NavLink href="/" label={t("home")} isActive={active === "home"} />
           <NavLink href="/map" label={t("map")} isActive={active === "map"} />
+          {/* Phones get the app from the ⋯ menu so the header stays one row. */}
+          <NavLink
+            href="/apps"
+            label={t("app")}
+            isActive={active === "apps"}
+            className="hidden sm:inline-flex"
+          />
         </nav>
         {location ? (
           <div className="min-w-0 flex-1">
@@ -43,23 +51,25 @@ function NavLink({
   href,
   label,
   isActive,
+  className = "inline-flex",
 }: {
-  href: "/" | "/map";
+  href: "/" | "/map" | "/apps";
   label: string;
   isActive: boolean;
+  className?: string;
 }) {
   return (
     <Link
       href={href}
       aria-label={label}
-      className={
+      className={`${className} ${
         isActive
-          ? "inline-flex items-center gap-1.5 rounded-md bg-sky-100 px-2.5 py-1.5 font-medium text-sky-800 dark:bg-sky-950/80 dark:text-sky-200"
-          : "inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-900 dark:hover:text-slate-100"
-      }
+          ? "items-center gap-1.5 rounded-md bg-sky-100 px-2.5 py-1.5 font-medium text-sky-800 dark:bg-sky-950/80 dark:text-sky-200"
+          : "items-center gap-1.5 rounded-md px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-900 dark:hover:text-slate-100"
+      }`}
       aria-current={isActive ? "page" : undefined}
     >
-      {href === "/" ? <HomeIcon /> : <MapIcon />}
+      {href === "/" ? <HomeIcon /> : href === "/map" ? <MapIcon /> : <PhoneIcon />}
       <span className="hidden sm:inline">{label}</span>
     </Link>
   );

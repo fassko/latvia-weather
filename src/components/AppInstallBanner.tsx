@@ -1,7 +1,7 @@
 "use client";
 
 import type { MouseEvent } from "react";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { BrandMark } from "@/components/BrandMark";
 import {
@@ -11,10 +11,9 @@ import {
 import {
   APP_STORE_URL,
   buildAndroidIntentUrl,
-  detectMobilePlatform,
   PLAY_STORE_URL,
-  type MobilePlatform,
 } from "@/lib/mobile-app";
+import { useMobilePlatform } from "@/lib/use-mobile-platform";
 
 const DISMISSED_AT_KEY = "lw_app_banner_dismissed_at";
 const DISMISS_FOR_MS = 30 * 24 * 60 * 60 * 1000;
@@ -46,21 +45,13 @@ function isStandalone(): boolean {
   );
 }
 
-function usePlatform(): MobilePlatform {
-  return useSyncExternalStore(
-    () => () => {},
-    () => detectMobilePlatform(navigator.userAgent, navigator.maxTouchPoints),
-    () => "other",
-  );
-}
-
 /**
  * Suggests the native app on phones. iOS Safari is left to the native Smart
  * App Banner (`apple-itunes-app` meta tag in the locale layout); every other mobile browser gets this card.
  */
 export function AppInstallBanner() {
   const t = useTranslations("appBanner");
-  const platform = usePlatform();
+  const platform = useMobilePlatform();
   const consentDecided = useCookieConsentDecided();
   const [visible, setVisible] = useState(false);
 

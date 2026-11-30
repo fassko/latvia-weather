@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { PhoneIcon } from "@/components/PhoneIcon";
 import { Link } from "@/i18n/navigation";
+import { buildGetAppPath } from "@/lib/mobile-app";
 import type { WeatherWarning, WeatherWarningLevel } from "@/lib/weather/types";
 import { useDismissedWarningIds } from "@/lib/weather/use-dismissed-warning-ids";
 import { prefersLatvianWeatherCopy } from "@/lib/locale";
@@ -78,6 +80,7 @@ export function WeatherWarningsClient({
   initialDismissedIds,
 }: WeatherWarningsClientProps) {
   const t = useTranslations("warnings");
+  const tAppPromo = useTranslations("appPromo");
   const dismissedIds = useDismissedWarningIds(initialDismissedIds);
   const dismissedSet = new Set(dismissedIds);
   const [expanded, setExpanded] = useState(false);
@@ -211,6 +214,7 @@ export function WeatherWarningsClient({
                 >
                   {t("viewOnMap")}
                 </Link>
+                <WarningAppLink locale={locale} label={tAppPromo("warningsCta")} />
               </div>
             ) : (
               <ul className="mt-1 space-y-3">
@@ -238,7 +242,7 @@ export function WeatherWarningsClient({
                     </li>
                   );
                 })}
-                <li>
+                <li className="flex flex-wrap items-center gap-x-4 gap-y-1">
                   <button
                     type="button"
                     onClick={() => setExpanded(false)}
@@ -246,6 +250,7 @@ export function WeatherWarningsClient({
                   >
                     {t("showLess")}
                   </button>
+                  <WarningAppLink locale={locale} label={tAppPromo("warningsCta")} />
                 </li>
               </ul>
             )}
@@ -290,5 +295,18 @@ function CloseIcon() {
       <path d="M18 6 6 18" />
       <path d="m6 6 12 12" />
     </svg>
+  );
+}
+
+/** Warnings are when visitors care most about alerts, so offer them in the app. */
+function WarningAppLink({ locale, label }: { locale: string; label: string }) {
+  return (
+    <a
+      href={buildGetAppPath("warnings", locale)}
+      className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold underline underline-offset-2"
+    >
+      <PhoneIcon className="h-3.5 w-3.5" />
+      {label}
+    </a>
   );
 }

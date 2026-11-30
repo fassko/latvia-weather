@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { AppOpenButton } from "@/components/AppOpenButton";
+import { AppPromoCard } from "@/components/AppPromoCard";
 import { ForecastError } from "@/components/ForecastError";
 import { MAIN_CONTENT_ID } from "@/components/SkipToContent";
 import { LegalLinks } from "@/components/LegalLinks";
@@ -95,6 +97,7 @@ export default async function MapPage({ params, searchParams }: MapPageProps) {
   const tErrors = await getTranslations({ locale, namespace: "errors" });
   const tFooter = await getTranslations({ locale, namespace: "footer" });
   const tMetadata = await getTranslations({ locale, namespace: "metadata" });
+  const tAppPromo = await getTranslations({ locale, namespace: "appPromo" });
 
   let locations;
   let alarms;
@@ -150,9 +153,18 @@ export default async function MapPage({ params, searchParams }: MapPageProps) {
         className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 pt-5 pb-[max(2rem,calc(1rem+env(safe-area-inset-bottom)))] sm:px-6"
       >
         <header className="flex flex-col gap-1">
-          <h1 className="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-100">
-            {t("title")}
-          </h1>
+          <div className="flex items-center justify-between gap-3">
+            <h1 className="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-100">
+              {t("title")}
+            </h1>
+            <AppOpenButton
+              source="map_chip"
+              locale={locale}
+              openLabel={tAppPromo("openInApp")}
+              getLabel={tAppPromo("getApp")}
+              className="sm:hidden"
+            />
+          </div>
           <p className="max-w-2xl text-sm text-slate-600 dark:text-slate-400">
             {t("subtitle", { count: locations.length, min: minTemp, max: maxTemp })}
           </p>
@@ -167,6 +179,8 @@ export default async function MapPage({ params, searchParams }: MapPageProps) {
           initialShowAlarms={initialShowAlarms}
           initialLayer={parseMapLayer(layer)}
         />
+
+        <AppPromoCard locale={locale} variant="map" />
 
         <footer className="pt-2 text-xs text-slate-500 dark:text-slate-400">
           <p>

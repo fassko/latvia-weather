@@ -36,6 +36,7 @@ export function FooterAppSocials({
     <div className="flex flex-col items-start gap-3 sm:items-end">
       <StoreBadges
         className="sm:justify-end"
+        source="footer"
         appStoreLabel={appStoreLabel}
         appStoreBadgeLine1={appStoreBadgeLine1}
         appStoreBadgeLine2={appStoreBadgeLine2}

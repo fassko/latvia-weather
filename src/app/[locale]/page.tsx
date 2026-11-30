@@ -15,6 +15,7 @@ import { TopNav } from "@/components/TopNav";
 import { WeatherAssistantLoader } from "@/components/WeatherAssistantLoader";
 import { WeatherHero } from "@/components/WeatherHero";
 import { ClimateComparison } from "@/components/ClimateComparison";
+import { AppPromoCard } from "@/components/AppPromoCard";
 import { WeatherWarnings } from "@/components/WeatherWarnings";
 import { routing, type Locale } from "@/i18n/routing";
 import { PopularPlaces } from "@/components/PopularPlaces";
@@ -297,6 +298,11 @@ export default async function Home({ params, searchParams }: HomeProps) {
           }}
         />
         <DailyForecastList forecasts={data.forecasts} sunTimesByDay={sunTimesByDay} />
+        <AppPromoCard
+          locale={locale}
+          variant="home"
+          locationName={data.location.name}
+        />
         <ForecastChartsSection
           forecasts={data.forecasts}
           sunTimesByDay={sunTimesByDay}

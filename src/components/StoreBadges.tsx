@@ -1,4 +1,8 @@
-import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/mobile-app";
+import {
+  buildAppStoreUrl,
+  buildPlayStoreUrl,
+  type AppPromoSource,
+} from "@/lib/mobile-app";
 
 const sizeClassNames = {
   md: {
@@ -23,8 +27,8 @@ interface StoreBadgesProps {
   playStoreBadgeLine1: string;
   playStoreBadgeLine2: string;
   size?: keyof typeof sizeClassNames;
-  /** Google Play install referrer, e.g. `utm_source=website&utm_medium=apps_page`. */
-  playReferrer?: string;
+  /** Placement tag for store campaign analytics (Play referrer, App Store `ct`). */
+  source?: AppPromoSource;
   className?: string;
 }
 
@@ -36,19 +40,18 @@ export function StoreBadges({
   playStoreBadgeLine1,
   playStoreBadgeLine2,
   size = "md",
-  playReferrer,
+  source,
   className = "",
 }: StoreBadgesProps) {
   const sizes = sizeClassNames[size];
   const badgeClassName = `inline-flex w-fit items-center bg-black text-white transition hover:bg-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-950 ${sizes.badge}`;
-  const playStoreUrl = playReferrer
-    ? `${PLAY_STORE_URL}&referrer=${encodeURIComponent(playReferrer)}`
-    : PLAY_STORE_URL;
+  const appStoreUrl = buildAppStoreUrl(source);
+  const playStoreUrl = buildPlayStoreUrl(source);
 
   return (
     <div className={`flex flex-wrap items-center gap-2 ${className}`}>
       <a
-        href={APP_STORE_URL}
+        href={appStoreUrl}
         className={badgeClassName}
         target="_blank"
         rel="noopener noreferrer"

@@ -51,3 +51,75 @@ export function buildAndroidIntentUrl(pageUrl: string, referrer = "web_banner"):
     `S.browser_fallback_url=${encodeURIComponent(fallback)};end`
   );
 }
+
+/** Short, locale-free link that sends each phone to its store. Used by QR codes. */
+export const GET_APP_PATH = "/get-app";
+
+/**
+ * Where an app link was shown, e.g. `home_card`, `map_strip`, `nav`. Kept as
+ * a closed set so analytics stay readable and the redirect can't be abused to
+ * stuff arbitrary text into store referrers.
+ */
+export const APP_PROMO_SOURCES = [
+  "home_card",
+  "warnings",
+  "map_strip",
+  "map_chip",
+  "nav",
+  "footer",
+  "apps_page",
+  "qr",
+] as const;
+export type AppPromoSource = (typeof APP_PROMO_SOURCES)[number];
+
+export function isAppPromoSource(value: string | null | undefined): value is AppPromoSource {
+  return APP_PROMO_SOURCES.includes(value as AppPromoSource);
+}
+
+/**
+ * App Store campaign links need the provider token from App Store Connect
+ * (Analytics → Campaigns). Without it `ct` is ignored, so it is only added
+ * when `NEXT_PUBLIC_APP_STORE_PROVIDER_TOKEN` is set.
+ */
+export function buildAppStoreUrl(
+  source?: AppPromoSource,
+  providerToken = process.env.NEXT_PUBLIC_APP_STORE_PROVIDER_TOKEN,
+): string {
+  if (!source || !providerToken) return APP_STORE_URL;
+  const params = new URLSearchParams({ pt: providerToken, ct: source, mt: "8" });
+  return `${APP_STORE_URL}?${params.toString()}`;
+}
+
+export function buildPlayStoreUrl(source?: AppPromoSource): string {
+  if (!source) return PLAY_STORE_URL;
+  const referrer = `utm_source=website&utm_medium=${source}`;
+  return `${PLAY_STORE_URL}&referrer=${encodeURIComponent(referrer)}`;
+}
+
+/**
+ * Path for `/get-app`, tagged with the placement that produced the link.
+ * `locale` picks the /apps page language for visitors who aren't on a phone.
+ */
+export function buildGetAppPath(source: AppPromoSource, locale?: string): string {
+  const params = new URLSearchParams({ src: source });
+  if (locale) params.set("lang", locale);
+  return `${GET_APP_PATH}?${params.toString()}`;
+}
+
+/**
+ * Store for a `/get-app` visit. Desktop and unknown devices return `null` so
+ * the caller can send them to the localized /apps page instead.
+ */
+export function resolveStoreRedirect(
+  userAgent: string,
+  source?: AppPromoSource,
+): string | null {
+  const platform = detectMobilePlatform(userAgent);
+  if (platform === "ios-safari" || platform === "ios-other") {
+    return buildAppStoreUrl(source);
+  }
+  if (platform === "android-intent" || platform === "android-other") {
+    return buildPlayStoreUrl(source);
+  }
+  return null;
+}
