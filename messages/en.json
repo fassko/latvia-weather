@@ -34,6 +34,8 @@
     "pointWarnings": "Warning alerts",
     "mapTitle": "The weather map in your pocket",
     "mapBody": "Temperature, wind, precipitation and road conditions on your phone, with warning alerts.",
+    "notFoundTitle": "This page is gone. The forecast is always on your phone",
+    "notFoundBody": "The Latvia Weather app for iPhone and Android keeps the official LVĢMC forecast one tap away, with no links to break.",
     "qrCaption": "Scan with your phone camera",
     "qrAlt": "QR code that opens the Latvia Weather app in your phone's app store",
     "learnMore": "See what the app can do",
@@ -716,5 +718,13 @@
     "title": "10-day forecast",
     "today": "Today",
     "rainChance": "Rain chance {value}%"
+  },
+  "notFound": {
+    "code": "Error 404",
+    "title": "Page not found",
+    "description": "This page has blown away with the wind. The link may be broken, or the page may have moved.",
+    "home": "Back to forecast",
+    "map": "Open weather map",
+    "popular": "Or check the weather in"
   }
 }
