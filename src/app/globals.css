@@ -1284,6 +1284,36 @@ body {
     0 0 0 2px #f87171;
 }
 
+/* Clustered road markers: coldest surface reading (or a camera) plus how many points the cluster holds */
+.road-weather-chip--cluster {
+  gap: 0.25rem;
+  padding: 0.2rem 0.24rem 0.2rem 0.38rem;
+  font-size: 0.75rem;
+}
+
+.road-weather-chip__count {
+  min-width: 1.05rem;
+  padding: 0.12rem 0.24rem;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  text-align: center;
+  background: rgb(15 23 42 / 0.14);
+}
+
+.road-weather-chip--ice .road-weather-chip__count,
+.road-weather-chip--camera .road-weather-chip__count {
+  background: rgb(255 255 255 / 0.24);
+}
+
+.dark .road-weather-chip__count {
+  background: rgb(226 232 240 / 0.18);
+}
+
+.dark .road-weather-chip--camera .road-weather-chip__count,
+.dark .road-weather-chip--near .road-weather-chip__count {
+  background: rgb(15 23 42 / 0.16);
+}
+
 .road-weather-popup {
   max-width: 20rem;
 }

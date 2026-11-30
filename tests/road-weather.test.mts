@@ -10,6 +10,8 @@ import {
   plausibleVisibility,
   ROAD_WEATHER_IMAGE_ID_PATTERN,
   roadTemperatureTone,
+  summarizeRoadCluster,
+  type RoadWeatherPoint,
 } from "../src/lib/weather/road-weather.ts";
 
 describe("road weather sensor checks", () => {
@@ -207,5 +209,31 @@ describe("road weather parsing", () => {
     assert.equal(roadTemperatureTone(2.5), "near");
     assert.equal(roadTemperatureTone(8), "ok");
     assert.equal(roadTemperatureTone(null), "none");
+  });
+});
+
+describe("road marker clusters", () => {
+  const station = (id: string, roadTemperature: number | null, hasWarnings = false): RoadWeatherPoint => ({
+    id, kind: "station", lat: 57, lon: 24, road: null, observedAt: null, airTemperature: null,
+    roadTemperature, dewPoint: null, precipitation: null, visibility: null, grip: null, hasWarnings, imageUrl: null,
+  });
+  const camera = (id: string): RoadWeatherPoint => ({ id, kind: "camera", lat: 57, lon: 24, road: null, imageUrl: null });
+
+  it("reports the coldest surface reading and any warning", () => {
+    assert.deepEqual(summarizeRoadCluster([station("a", 2.4), station("b", -1.2, true), station("c", null), camera("d")]), {
+      count: 4,
+      stations: 3,
+      coldestRoadTemperature: -1.2,
+      hasWarnings: true,
+    });
+  });
+
+  it("has no temperature for a cameras-only cluster", () => {
+    assert.deepEqual(summarizeRoadCluster([camera("a"), camera("b")]), {
+      count: 2,
+      stations: 0,
+      coldestRoadTemperature: null,
+      hasWarnings: false,
+    });
   });
 });

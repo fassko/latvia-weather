@@ -10,6 +10,7 @@ import {
   isRoadWeatherStale,
   ROAD_WEATHER_ATTRIBUTION,
   roadTemperatureTone,
+  summarizeRoadCluster,
   type RoadCamera,
   type RoadWeatherFeed,
   type RoadWeatherPoint,
@@ -20,8 +21,28 @@ import {
 
 /** Matches the API's cache, so a long-open map keeps the readings current. */
 const REFRESH_MS = 5 * 60_000;
-/** Above the place labels, so a station on top of a town can still be clicked. */
-const ROAD_MARKER_Z_OFFSET = 1000;
+/**
+ * Own pane above the marker pane (600), so road markers and clusters sit over the place labels and a station on top
+ * of a town can still be clicked. Below tooltips (650) and popups (700).
+ */
+const ROAD_PANE = "roadWeatherPane";
+const ROAD_PANE_Z_INDEX = 640;
+/** Past this zoom every marker is shown on its own. */
+const ROAD_CLUSTER_MAX_ZOOM = 11;
+/** Pixels: chips this close together merge into one cluster. */
+const ROAD_CLUSTER_RADIUS = 48;
+
+type RoadMarker = L.Marker & { roadPoint: RoadWeatherPoint };
+
+/** leaflet.markercluster patches the global `L`, so it has to load after Leaflet is on `window`, in the browser. */
+let markerClusterReady: Promise<void> | null = null;
+function loadMarkerCluster(): Promise<void> {
+  if (!markerClusterReady) {
+    (window as unknown as { L: typeof L }).L = L;
+    markerClusterReady = import("leaflet.markercluster").then(() => undefined);
+  }
+  return markerClusterReady;
+}
 
 type RoadLabels = {
   station: string;
@@ -37,6 +58,7 @@ type RoadLabels = {
   warning: string;
   photoAlt: string;
   photoMissing: string;
+  cluster: string;
 };
 
 function formatNumber(locale: string, value: number, digits: number): string {
@@ -74,6 +96,28 @@ function chipHtml(point: RoadWeatherPoint, locale: string): string {
 
 const ROAD_SVG =
   '<svg aria-hidden="true" viewBox="0 0 16 16" class="road-weather-chip__icon"><path d="M5.5 2 3 14M10.5 2 13 14M8 3v2M8 7.5v2M8 12v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+function clusterIcon(cluster: L.MarkerCluster, locale: string, label: string): L.DivIcon {
+  const points = (cluster.getAllChildMarkers() as RoadMarker[]).map((marker) => marker.roadPoint);
+  const summary = summarizeRoadCluster(points);
+  const count = `<span class="road-weather-chip__count">${summary.count}</span>`;
+  let html: string;
+  if (summary.stations === 0) {
+    html = `<span class="road-weather-chip road-weather-chip--camera road-weather-chip--cluster">${CAMERA_SVG}${count}</span>`;
+  } else {
+    const tone = roadTemperatureTone(summary.coldestRoadTemperature);
+    const text =
+      summary.coldestRoadTemperature === null ? "–" : `${formatNumber(locale, summary.coldestRoadTemperature, 1)}°`;
+    const warn = summary.hasWarnings ? " road-weather-chip--warn" : "";
+    html = `<span class="road-weather-chip road-weather-chip--${tone}${warn} road-weather-chip--cluster">${ROAD_SVG}${text}${count}</span>`;
+  }
+  return L.divIcon({
+    className: "road-weather-marker road-weather-cluster",
+    html: `<span role="img" aria-label="${label}" title="${label}">${html}</span>`,
+    iconSize: [72, 24],
+    iconAnchor: [36, 12],
+  });
+}
+
 const CAMERA_SVG =
   '<svg aria-hidden="true" viewBox="0 0 16 16" class="road-weather-chip__icon"><path d="M2 5.5h8.5v6H2zM10.5 7.5l3.5-2v6l-3.5-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
 
@@ -166,6 +210,7 @@ function useRoadLabels(): RoadLabels {
     warning: t("roadWarning"),
     photoAlt: t("roadPhotoAlt"),
     photoMissing: t("roadPhotoMissing"),
+    cluster: t("roadCluster"),
   };
 }
 
@@ -231,35 +276,57 @@ export function RoadWeatherLayer({
 
   useEffect(() => {
     if (!feed) return;
+    let cancelled = false;
+    let group: L.MarkerClusterGroup | null = null;
     const popupLabels = JSON.parse(labelsKey) as RoadLabels;
-    const group = L.layerGroup([], { attribution: ROAD_WEATHER_ATTRIBUTION });
-    const points: (RoadWeatherStation | RoadCamera)[] = [...feed.cameras, ...feed.stations];
 
-    for (const point of points) {
-      const isStation = point.kind === "station";
-      const marker = L.marker([point.lat, point.lon], {
-        icon: L.divIcon({
-          className: "road-weather-marker",
-          html: chipHtml(point, locale),
-          iconSize: isStation ? [54, 22] : [26, 22],
-          iconAnchor: isStation ? [27, 11] : [13, 11],
-          popupAnchor: [0, -10],
-        }),
-        keyboard: true,
-        title: point.road ?? "",
-        zIndexOffset: ROAD_MARKER_Z_OFFSET,
-      });
-      marker.bindPopup(() => createRoadPopup(point, locale, popupLabels), {
-        maxWidth: 340,
-        minWidth: 240,
-        autoPanPadding: [16, 16],
-      });
-      group.addLayer(marker);
-    }
+    void loadMarkerCluster().then(() => {
+      if (cancelled) return;
+      if (!map.getPane(ROAD_PANE)) map.createPane(ROAD_PANE).style.zIndex = String(ROAD_PANE_Z_INDEX);
 
-    group.addTo(map);
+      group = L.markerClusterGroup({
+        attribution: ROAD_WEATHER_ATTRIBUTION,
+        clusterPane: ROAD_PANE,
+        maxClusterRadius: ROAD_CLUSTER_RADIUS,
+        disableClusteringAtZoom: ROAD_CLUSTER_MAX_ZOOM + 1,
+        showCoverageOnHover: false,
+        spiderfyOnMaxZoom: false,
+        chunkedLoading: true,
+        iconCreateFunction: (cluster) =>
+          clusterIcon(cluster, locale, `${popupLabels.cluster}: ${cluster.getChildCount()}`),
+      });
+
+      const points: (RoadWeatherStation | RoadCamera)[] = [...feed.cameras, ...feed.stations];
+      const markers = points.map((point) => {
+        const isStation = point.kind === "station";
+        const marker = L.marker([point.lat, point.lon], {
+          icon: L.divIcon({
+            className: "road-weather-marker",
+            html: chipHtml(point, locale),
+            iconSize: isStation ? [54, 22] : [26, 22],
+            iconAnchor: isStation ? [27, 11] : [13, 11],
+            popupAnchor: [0, -10],
+          }),
+          keyboard: true,
+          pane: ROAD_PANE,
+          title: point.road ?? "",
+        }) as RoadMarker;
+        marker.roadPoint = point;
+        marker.bindPopup(() => createRoadPopup(point, locale, popupLabels), {
+          maxWidth: 340,
+          minWidth: 240,
+          autoPanPadding: [16, 16],
+        });
+        return marker;
+      });
+
+      group.addLayers(markers);
+      group.addTo(map);
+    });
+
     return () => {
-      map.removeLayer(group);
+      cancelled = true;
+      if (group) map.removeLayer(group);
     };
   }, [feed, labelsKey, locale, map]);
 

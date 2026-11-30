@@ -524,6 +524,7 @@
     "roadWarning": "Driving condition warning",
     "roadPhotoAlt": "Latest road camera photo",
     "roadPhotoMissing": "No photo available.",
+    "roadCluster": "Road points",
     "roadWeatherError": "Could not load road weather.",
     "legendRoads": "Road surface",
     "legendRoadsIce": "≤ 0°",

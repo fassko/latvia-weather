@@ -272,3 +272,26 @@ export const IDLE_ROAD_WEATHER_STATUS: RoadWeatherStatus = {
   cameras: 0,
   latestObservedAt: null,
 };
+
+/** What a cluster of road markers shows: how many, the coldest surface reading, and whether any station warns. */
+export interface RoadClusterSummary {
+  count: number;
+  stations: number;
+  coldestRoadTemperature: number | null;
+  hasWarnings: boolean;
+}
+
+export function summarizeRoadCluster(points: readonly RoadWeatherPoint[]): RoadClusterSummary {
+  let stations = 0;
+  let coldest: number | null = null;
+  let hasWarnings = false;
+  for (const point of points) {
+    if (point.kind !== "station") continue;
+    stations += 1;
+    if (point.hasWarnings) hasWarnings = true;
+    if (point.roadTemperature !== null && (coldest === null || point.roadTemperature < coldest)) {
+      coldest = point.roadTemperature;
+    }
+  }
+  return { count: points.length, stations, coldestRoadTemperature: coldest, hasWarnings };
+}

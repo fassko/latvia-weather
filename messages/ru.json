@@ -524,6 +524,7 @@
     "roadWarning": "Предупреждение об условиях движения",
     "roadPhotoAlt": "Последний снимок дорожной камеры",
     "roadPhotoMissing": "Снимок недоступен.",
+    "roadCluster": "Дорожные точки",
     "roadWeatherError": "Не удалось загрузить погоду на дорогах.",
     "legendRoads": "Покрытие",
     "legendRoadsIce": "≤ 0°",
