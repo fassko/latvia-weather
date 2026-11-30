@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
 import { BrandMark } from "@/components/BrandMark";
 import { FeatureClip } from "@/components/FeatureClip";
 import { LegalLinks } from "@/components/LegalLinks";
+import { MAIN_CONTENT_ID } from "@/components/SkipToContent";
 import { StoreBadges } from "@/components/StoreBadges";
+import { TopNav } from "@/components/TopNav";
 import {
   buildLanguageAlternates,
   buildLocalePageUrl,
@@ -140,15 +141,12 @@ export default async function AppsPage({ params }: AppsPageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(appJsonLd) }}
       />
-      <main className="mx-auto w-full max-w-6xl px-4 pt-6 pb-10 sm:px-6 sm:pt-8 sm:pb-16">
-        <Link
-          href="/"
-          className="text-sm font-medium text-sky-700 underline dark:text-sky-300"
-        >
-          ← {t("back")}
-        </Link>
-
-        <section className="mt-6 grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:gap-16">
+      <TopNav />
+      <main
+        id={MAIN_CONTENT_ID}
+        className="mx-auto w-full max-w-6xl px-4 pt-6 pb-10 sm:px-6 sm:pt-10 sm:pb-16"
+      >
+        <section className="grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:gap-16">
           <div>
             <div className="flex items-center gap-3">
               <BrandMark size={56} className="h-14 w-14 shadow-sm" />
