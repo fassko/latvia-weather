@@ -3,11 +3,9 @@
 import type { ComponentType } from "react";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
-import { GoogleTagManager } from "@next/third-parties/google";
 import { Link } from "@/i18n/navigation";
+import { CONSENT_COOKIE, updateGoogleConsent } from "@/lib/consent";
 
-const CONSENT_COOKIE = "lw_cookie_consent";
-const GTM_ID = "GTM-K32MWD64";
 const CONSENT_MAX_AGE = 60 * 60 * 24 * 180;
 const OPEN_SETTINGS_EVENT = "lw-open-cookie-settings";
 export const COOKIE_BANNER_VISIBILITY_EVENT = "lw-cookie-banner-visibility";
@@ -30,6 +28,7 @@ function parseConsent(cookie: string): Consent | null {
 
 function saveConsent(consent: Consent) {
   document.cookie = `${CONSENT_COOKIE}=${encodeURIComponent(JSON.stringify(consent))};path=/;max-age=${CONSENT_MAX_AGE};SameSite=Lax;Secure`;
+  updateGoogleConsent(consent.analytics);
   window.dispatchEvent(new Event("lw-cookie-consent-changed"));
 }
 
@@ -128,7 +127,6 @@ export function CookieConsent() {
     <>
       {Analytics ? <Analytics /> : null}
       {SpeedInsights ? <SpeedInsights /> : null}
-      {consent?.analytics ? <GoogleTagManager gtmId={GTM_ID} /> : null}
       {showCompactBanner ? (
         <section
           className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 mx-auto max-w-lg rounded-xl border border-slate-200 bg-white/95 px-3 py-2 shadow-lg backdrop-blur-sm dark:border-slate-700 dark:bg-slate-900/95"

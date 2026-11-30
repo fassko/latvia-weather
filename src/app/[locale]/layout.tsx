@@ -4,6 +4,7 @@ import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { AppInstallBanner } from "@/components/AppInstallBanner";
 import { CookieConsent } from "@/components/CookieConsent";
+import { GoogleTagManager } from "@/components/GoogleTagManager";
 import { PullToRefresh } from "@/components/PullToRefresh";
 import { SetHtmlLang } from "@/components/SetHtmlLang";
 import { SkipToContent } from "@/components/SkipToContent";
@@ -52,6 +53,7 @@ export default async function LocaleLayout({
     >
       <head>
         <ThemeScript />
+        <GoogleTagManager />
         {/* Not `metadata.itunes`: streamed metadata lands in <body>, where Safari ignores it. */}
         <meta name="apple-itunes-app" content={`app-id=${APP_STORE_ID}`} />
       </head>
