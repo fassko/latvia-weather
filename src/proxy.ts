@@ -213,7 +213,10 @@ export const config = {
     "/",
     "/(en|lv|ru)/:path*",
     // Unprefixed page paths (e.g. shared `/apps` links) get redirected to the
-    // default locale by next-intl instead of 404ing.
-    "/(apps|map|about|privacy|terms|punkts)/:path*",
+    // default locale by next-intl instead of 404ing. Only the page paths
+    // themselves: `/apps/*.mp4` etc. are static files in `public/` and must
+    // not be redirected into the locale tree.
+    "/(apps|map|about|privacy|terms)",
+    "/punkts/:path*",
   ],
 };
