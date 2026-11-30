@@ -411,6 +411,7 @@
     "roadWarning": "Brīdinājums par braukšanas apstākļiem",
     "roadPhotoAlt": "Jaunākais ceļa kameras attēls",
     "roadPhotoMissing": "Attēls nav pieejams.",
+    "roadCluster": "Ceļu punkti",
     "roadWeatherError": "Neizdevās ielādēt ceļu laikapstākļus.",
     "legendRoads": "Ceļa virsma",
     "legendRoadsIce": "≤ 0°",
