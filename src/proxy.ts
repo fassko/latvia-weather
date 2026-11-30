@@ -209,5 +209,11 @@ export default async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/", "/(en|lv|ru)/:path*"],
+  matcher: [
+    "/",
+    "/(en|lv|ru)/:path*",
+    // Unprefixed page paths (e.g. shared `/apps` links) get redirected to the
+    // default locale by next-intl instead of 404ing.
+    "/(apps|map|about|privacy|terms|punkts)/:path*",
+  ],
 };
