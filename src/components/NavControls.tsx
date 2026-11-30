@@ -10,32 +10,38 @@ import { WindUnitsToggle } from "@/components/WindUnitsToggle";
 
 /** Desktop: inline controls. Mobile: overflow menu so the sticky header stays one row. */
 interface NavControlsProps {
-  locationId: string;
-  locationName: string;
+  /** Without a location only the language and theme controls are shown. */
+  location?: { id: string; name: string };
 }
 
-export function NavControls({ locationId, locationName }: NavControlsProps) {
+export function NavControls({ location }: NavControlsProps) {
   return (
     <>
       <div className="ml-auto hidden shrink-0 items-center justify-end gap-2 sm:flex">
-        <RefreshButton />
-        <WindUnitsToggle />
+        {location ? (
+          <>
+            <RefreshButton />
+            <WindUnitsToggle />
+          </>
+        ) : null}
         <Suspense fallback={null}>
           <LanguageSwitcher />
         </Suspense>
         <ThemeSegmentedToggle />
-        <Suspense fallback={null}>
-          <ShareButton locationId={locationId} locationName={locationName} />
-        </Suspense>
+        {location ? (
+          <Suspense fallback={null}>
+            <ShareButton locationId={location.id} locationName={location.name} />
+          </Suspense>
+        ) : null}
       </div>
       <div className="ml-auto shrink-0 sm:hidden">
-        <NavOverflowMenu locationId={locationId} locationName={locationName} />
+        <NavOverflowMenu location={location} />
       </div>
     </>
   );
 }
 
-function NavOverflowMenu({ locationId, locationName }: NavControlsProps) {
+function NavOverflowMenu({ location }: NavControlsProps) {
   const t = useTranslations("nav");
   const [open, setOpen] = useState(false);
   const panelId = useId();
@@ -80,13 +86,15 @@ function NavOverflowMenu({ locationId, locationName }: NavControlsProps) {
           aria-label={t("moreControls")}
           className="absolute right-0 z-50 mt-2 flex w-[min(100vw-2rem,18rem)] flex-col gap-3 rounded-xl border border-slate-200 bg-white p-3 shadow-lg dark:border-slate-700 dark:bg-slate-900"
         >
-          <div className="flex flex-wrap items-center gap-2">
-            <RefreshButton />
-            <WindUnitsToggle />
-            <Suspense fallback={null}>
-              <ShareButton locationId={locationId} locationName={locationName} />
-            </Suspense>
-          </div>
+          {location ? (
+            <div className="flex flex-wrap items-center gap-2">
+              <RefreshButton />
+              <WindUnitsToggle />
+              <Suspense fallback={null}>
+                <ShareButton locationId={location.id} locationName={location.name} />
+              </Suspense>
+            </div>
+          ) : null}
           <Suspense fallback={null}>
             <LanguageSwitcher fullWidth />
           </Suspense>

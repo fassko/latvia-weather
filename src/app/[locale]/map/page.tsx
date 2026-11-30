@@ -139,8 +139,10 @@ export default async function MapPage({ params, searchParams }: MapPageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <TopNav
-        locationId={selected?.id ?? DEFAULT_LOCATION_ID}
-        locationName={selected?.name ?? t("title")}
+        location={{
+          id: selected?.id ?? DEFAULT_LOCATION_ID,
+          name: selected?.name ?? t("title"),
+        }}
         active="map"
       />
       <main

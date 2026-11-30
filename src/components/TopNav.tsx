@@ -5,16 +5,12 @@ import { NavControls } from "@/components/NavControls";
 import { Link } from "@/i18n/navigation";
 
 interface TopNavProps {
-  locationId: string;
-  locationName: string;
+  /** Omit on pages without a forecast location (e.g. /apps): no search, refresh, wind units or share. */
+  location?: { id: string; name: string };
   active?: "home" | "map";
 }
 
-export async function TopNav({
-  locationId,
-  locationName,
-  active = "home",
-}: TopNavProps) {
+export async function TopNav({ location, active }: TopNavProps) {
   const t = await getTranslations("nav");
 
   return (
@@ -32,10 +28,12 @@ export async function TopNav({
           <NavLink href="/" label={t("home")} isActive={active === "home"} />
           <NavLink href="/map" label={t("map")} isActive={active === "map"} />
         </nav>
-        <div className="min-w-0 flex-1">
-          <LocationCombobox selectedId={locationId} selectedName={locationName} />
-        </div>
-        <NavControls locationId={locationId} locationName={locationName} />
+        {location ? (
+          <div className="min-w-0 flex-1">
+            <LocationCombobox selectedId={location.id} selectedName={location.name} />
+          </div>
+        ) : null}
+        <NavControls location={location} />
       </div>
     </header>
   );

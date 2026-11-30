@@ -267,7 +267,10 @@ export default async function Home({ params, searchParams }: HomeProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <StalePageRefresh />
-      <TopNav locationId={data.location.id} locationName={data.location.name} />
+      <TopNav
+        location={{ id: data.location.id, name: data.location.name }}
+        active="home"
+      />
       <WeatherHero
         data={data}
         sunTimesByDay={sunTimesByDay}
