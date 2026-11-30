@@ -221,24 +221,50 @@ export default async function AppsPage({ params }: AppsPageProps) {
             <p className="mt-2 max-w-2xl text-base leading-7 text-slate-600 dark:text-slate-300">
               {t(`${section.id}Lead`)}
             </p>
-            <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-4">
-              {section.features.map((feature) => {
+            {/* One clip per row, alternating sides, so only one video
+                competes for attention at a time. */}
+            <ul className="mt-8 space-y-12 sm:mt-10 sm:space-y-16">
+              {section.features.map((feature, index) => {
                 const clip = clipSources(feature, locale);
                 const title = t(`features.${feature}.title`);
+                const flipped = index % 2 === 1;
                 return (
-                  <li key={feature}>
-                    <FeatureClip
-                      src={clip.src}
-                      poster={clip.poster}
-                      label={title}
-                      className="aspect-[9/16] w-full rounded-2xl bg-slate-900 object-cover shadow-sm ring-1 ring-slate-900/10 dark:ring-white/10"
-                    />
-                    <h3 className="mt-3 text-base font-semibold text-slate-900 dark:text-slate-100">
-                      {title}
-                    </h3>
-                    <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-400">
-                      {t(`features.${feature}.body`)}
-                    </p>
+                  <li
+                    key={feature}
+                    className={`mx-auto grid max-w-4xl items-center gap-6 sm:gap-10 lg:gap-16 ${
+                      flipped
+                        ? "sm:grid-cols-[minmax(0,1fr)_minmax(0,15rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,17rem)]"
+                        : "sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)]"
+                    }`}
+                  >
+                    <div
+                      className={`mx-auto w-full max-w-[15rem] sm:max-w-none ${
+                        flipped ? "sm:order-2" : ""
+                      }`}
+                    >
+                      <FeatureClip
+                        src={clip.src}
+                        poster={clip.poster}
+                        label={title}
+                        className="aspect-[9/16] w-full rounded-[1.75rem] bg-slate-900 object-cover shadow-lg ring-1 ring-slate-900/10 dark:ring-white/10"
+                      />
+                    </div>
+                    <div
+                      className={`text-center sm:text-left ${
+                        flipped ? "sm:order-1 sm:text-right" : ""
+                      }`}
+                    >
+                      <h3 className="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-100">
+                        {title}
+                      </h3>
+                      <p
+                        className={`mx-auto mt-2 max-w-md text-base leading-7 text-pretty text-slate-600 sm:mx-0 dark:text-slate-400 ${
+                          flipped ? "sm:ml-auto" : ""
+                        }`}
+                      >
+                        {t(`features.${feature}.body`)}
+                      </p>
+                    </div>
                   </li>
                 );
               })}
