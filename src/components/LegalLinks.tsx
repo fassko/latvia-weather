@@ -7,7 +7,14 @@ import { openCookieSettings } from "@/components/CookieConsent";
 export function LegalLinks() {
   const t = useTranslations("footer");
   return (
-    <span className="whitespace-nowrap">
+    <span className="[&>*]:whitespace-nowrap">
+      <Link
+        href="/apps"
+        className="underline hover:text-slate-700 dark:hover:text-slate-200"
+      >
+        {t("apps")}
+      </Link>
+      {" · "}
       <Link
         href="/about"
         className="underline hover:text-slate-700 dark:hover:text-slate-200"

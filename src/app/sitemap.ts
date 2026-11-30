@@ -40,6 +40,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     alternates: buildAlternates(baseUrl, "/map"),
   }));
 
+  const appsEntries = routing.locales.map((locale) => ({
+    url: `${baseUrl}/${locale}/apps`,
+    changeFrequency: "monthly" as const,
+    priority: 0.5,
+    alternates: buildAlternates(baseUrl, "/apps"),
+  }));
+
   const locations = await getLocationPoints();
   const namesById = new Map(locations.map((location) => [location.id, location.name]));
 
@@ -57,5 +64,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }),
   );
 
-  return [...mapEntries, ...locationEntries];
+  return [...mapEntries, ...appsEntries, ...locationEntries];
 }
