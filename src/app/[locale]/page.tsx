@@ -374,6 +374,7 @@ export default async function Home({ params, searchParams }: HomeProps) {
               instagramLabel={tFooter("instagramAria")}
               tiktokLabel={tFooter("tiktokAria")}
               xLabel={tFooter("xAria")}
+              linkedinLabel={tFooter("linkedinAria")}
             />
             <p>
               {tFooter("developedBy")}{" "}
