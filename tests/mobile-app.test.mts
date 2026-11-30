@@ -2,9 +2,15 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
   ANDROID_PACKAGE,
+  APP_STORE_URL,
   buildAndroidIntentUrl,
+  buildAppStoreUrl,
+  buildGetAppPath,
+  buildPlayStoreUrl,
   detectMobilePlatform,
+  isAppPromoSource,
   PLAY_STORE_URL,
+  resolveStoreRedirect,
 } from "../src/lib/mobile-app.ts";
 
 const UA = {
@@ -59,5 +65,46 @@ describe("buildAndroidIntentUrl", () => {
     const fallback = decodeURIComponent(/S\.browser_fallback_url=([^;]+)/.exec(url)![1]);
     assert.ok(fallback.startsWith(PLAY_STORE_URL));
     assert.ok(fallback.includes("referrer=utm_source%3Dweb_banner"));
+  });
+});
+
+describe("store campaign links", () => {
+  it("tags Google Play with the placement as install referrer", () => {
+    const url = new URL(buildPlayStoreUrl("home_card"));
+    assert.equal(url.searchParams.get("id"), ANDROID_PACKAGE);
+    assert.equal(url.searchParams.get("referrer"), "utm_source=website&utm_medium=home_card");
+    assert.equal(buildPlayStoreUrl(), PLAY_STORE_URL);
+  });
+
+  it("only adds App Store campaign params when a provider token exists", () => {
+    assert.equal(buildAppStoreUrl("home_card", ""), APP_STORE_URL);
+    const url = new URL(buildAppStoreUrl("map_strip", "123456"));
+    assert.equal(url.searchParams.get("pt"), "123456");
+    assert.equal(url.searchParams.get("ct"), "map_strip");
+  });
+
+  it("builds /get-app links with source and optional locale", () => {
+    assert.equal(buildGetAppPath("warnings"), "/get-app?src=warnings");
+    assert.equal(buildGetAppPath("nav", "ru"), "/get-app?src=nav&lang=ru");
+  });
+
+  it("accepts only known placements", () => {
+    assert.equal(isAppPromoSource("home_card"), true);
+    assert.equal(isAppPromoSource("<script>"), false);
+    assert.equal(isAppPromoSource(null), false);
+  });
+});
+
+describe("resolveStoreRedirect", () => {
+  it("sends iPhones to the App Store and Android to Google Play", () => {
+    assert.ok(resolveStoreRedirect(UA.iosSafari)?.startsWith(APP_STORE_URL));
+    assert.ok(resolveStoreRedirect(UA.iosInstagram)?.startsWith(APP_STORE_URL));
+    assert.ok(resolveStoreRedirect(UA.androidChrome, "qr")?.startsWith(PLAY_STORE_URL));
+    assert.ok(resolveStoreRedirect(UA.androidFirefox)?.startsWith(PLAY_STORE_URL));
+  });
+
+  it("returns null for desktop so the caller can show /apps", () => {
+    assert.equal(resolveStoreRedirect(UA.macSafari), null);
+    assert.equal(resolveStoreRedirect(""), null);
   });
 });

@@ -1,12 +1,14 @@
 "use client";
 
 import { Suspense, useEffect, useId, useRef, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { PhoneIcon } from "@/components/PhoneIcon";
 import { RefreshButton } from "@/components/RefreshButton";
 import { ShareButton } from "@/components/ShareButton";
 import { ThemeSegmentedToggle } from "@/components/ThemeSegmentedToggle";
 import { WindUnitsToggle } from "@/components/WindUnitsToggle";
+import { buildGetAppPath } from "@/lib/mobile-app";
 
 /** Desktop: inline controls. Mobile: overflow menu so the sticky header stays one row. */
 interface NavControlsProps {
@@ -43,6 +45,7 @@ export function NavControls({ location }: NavControlsProps) {
 
 function NavOverflowMenu({ location }: NavControlsProps) {
   const t = useTranslations("nav");
+  const locale = useLocale();
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -99,6 +102,13 @@ function NavOverflowMenu({ location }: NavControlsProps) {
             <LanguageSwitcher fullWidth />
           </Suspense>
           <ThemeSegmentedToggle fullWidth />
+          <a
+            href={buildGetAppPath("nav", locale)}
+            className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-sky-700 px-3 py-2 text-sm font-semibold text-white hover:bg-sky-800"
+          >
+            <PhoneIcon />
+            {t("getApp")}
+          </a>
         </div>
       ) : null}
     </div>

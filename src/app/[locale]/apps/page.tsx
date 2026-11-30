@@ -55,8 +55,6 @@ const SECTIONS: { id: string; features: FeatureKey[] }[] = [
   },
 ];
 
-const PLAY_REFERRER = "utm_source=website&utm_medium=apps_page";
-
 /** Clips are recorded in English and Latvian; Russian visitors get English. */
 function clipLanguage(locale: string): "en" | "lv" {
   return locale === "lv" ? "lv" : "en";
@@ -141,7 +139,7 @@ export default async function AppsPage({ params }: AppsPageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(appJsonLd) }}
       />
-      <TopNav />
+      <TopNav active="apps" />
       <main
         id={MAIN_CONTENT_ID}
         className="mx-auto w-full max-w-6xl px-4 pt-6 pb-10 sm:px-6 sm:pt-10 sm:pb-16"
@@ -163,7 +161,7 @@ export default async function AppsPage({ params }: AppsPageProps) {
             <StoreBadges
               {...badgeLabels}
               size="lg"
-              playReferrer={PLAY_REFERRER}
+              source="apps_page"
               className="mt-7 gap-3"
             />
             <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">
@@ -239,7 +237,7 @@ export default async function AppsPage({ params }: AppsPageProps) {
           <StoreBadges
             {...badgeLabels}
             size="lg"
-            playReferrer={PLAY_REFERRER}
+            source="apps_page"
             className="mt-7 justify-center gap-3 [&_a]:ring-1 [&_a]:ring-white/25"
           />
         </section>

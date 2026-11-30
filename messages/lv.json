@@ -18,6 +18,23 @@
     "get": "Iegūt",
     "dismiss": "Aizvērt lietotnes ieteikumu"
   },
+  "appPromo": {
+    "region": "Latvia Weather mobilā lietotne",
+    "eyebrow": "Mobilā lietotne",
+    "homeTitle": "Saņem prognozi vietai {location} katru rītu",
+    "homeBody": "Latvia Weather lietotne iPhone un Android tālruņiem — tā pati oficiālā LVĢMC prognoze tavā tālrunī, kas pati pasaka, kad tas ir svarīgi.",
+    "pointMorning": "Rīta prognozes paziņojums",
+    "pointWidgets": "Logrīki sākuma un bloķēšanas ekrānā",
+    "pointWarnings": "Paziņojumi par brīdinājumiem",
+    "mapTitle": "Laika karte tavā kabatā",
+    "mapBody": "Temperatūra, vējš, nokrišņi un ceļu apstākļi tavā tālrunī, ar paziņojumiem par brīdinājumiem.",
+    "qrCaption": "Noskenē ar tālruņa kameru",
+    "qrAlt": "QR kods, kas atver Latvia Weather lietotni tava tālruņa lietotņu veikalā",
+    "learnMore": "Ko lietotne prot",
+    "openInApp": "Atvērt lietotnē",
+    "getApp": "Lejupielādēt lietotni",
+    "warningsCta": "Saņem brīdinājumus savā tālrunī"
+  },
   "footer": {
     "dataFrom": "Dati no",
     "updatedEvery": "Atjaunināts ik pēc 15 minūtēm.",
@@ -327,7 +344,9 @@
     "skipToContent": "Pāriet uz saturu",
     "moreControls": "Vairāk vadīklu",
     "closeControls": "Aizvērt vadīklas",
-    "closeConditions": "Aizvērt pašreizējos apstākļus"
+    "closeConditions": "Aizvērt pašreizējos apstākļus",
+    "app": "Lietotne",
+    "getApp": "Lejupielādēt lietotni"
   },
   "map": {
     "title": "Laika karte",

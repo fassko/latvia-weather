@@ -24,6 +24,23 @@
     "get": "Get",
     "dismiss": "Close app suggestion"
   },
+  "appPromo": {
+    "region": "Latvia Weather mobile app",
+    "eyebrow": "Mobile app",
+    "homeTitle": "Get the {location} forecast every morning",
+    "homeBody": "The Latvia Weather app for iPhone and Android brings the same official LVĢMC forecast to your phone — and tells you when it matters.",
+    "pointMorning": "Morning forecast notification",
+    "pointWidgets": "Home and Lock Screen widgets",
+    "pointWarnings": "Warning alerts",
+    "mapTitle": "The weather map in your pocket",
+    "mapBody": "Temperature, wind, precipitation and road conditions on your phone, with warning alerts.",
+    "qrCaption": "Scan with your phone camera",
+    "qrAlt": "QR code that opens the Latvia Weather app in your phone's app store",
+    "learnMore": "See what the app can do",
+    "openInApp": "Open in app",
+    "getApp": "Get the app",
+    "warningsCta": "Get warning alerts on your phone"
+  },
   "footer": {
     "dataFrom": "Data from",
     "updatedEvery": "Updated every 15 minutes.",
@@ -438,7 +455,9 @@
     "skipToContent": "Skip to content",
     "moreControls": "More controls",
     "closeControls": "Close controls",
-    "closeConditions": "Close current conditions"
+    "closeConditions": "Close current conditions",
+    "app": "App",
+    "getApp": "Get the app"
   },
   "map": {
     "title": "Weather map",
