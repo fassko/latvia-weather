@@ -375,13 +375,14 @@ export function LocationCombobox({ selectedId, selectedName }: LocationComboboxP
         onClick={handleOpen}
         aria-haspopup="listbox"
         aria-expanded={open}
+        title={selectedName}
         className="flex min-h-11 max-w-full min-w-0 items-center gap-1.5 rounded-full border border-slate-200 bg-white/80 py-2 pr-2 pl-3 text-left shadow-sm backdrop-blur transition hover:border-sky-300 hover:bg-white focus:ring-2 focus:ring-sky-500/25 focus:outline-none dark:border-slate-700 dark:bg-slate-800/80 dark:hover:border-sky-600 dark:hover:bg-slate-800"
       >
         <PinIcon />
         <span className="min-w-0 truncate text-sm font-semibold text-slate-900 dark:text-slate-100">
           {selectedName}
         </span>
-        <span className="hidden shrink-0 text-sm text-slate-400 dark:text-slate-500 sm:inline">
+        <span className="hidden shrink-0 text-sm text-slate-400 dark:text-slate-500 lg:inline">
           {t("country")}
         </span>
         <ChevronIcon />

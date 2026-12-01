@@ -10,7 +10,7 @@ import { ThemeSegmentedToggle } from "@/components/ThemeSegmentedToggle";
 import { WindUnitsToggle } from "@/components/WindUnitsToggle";
 import { buildGetAppPath } from "@/lib/mobile-app";
 
-/** Desktop: inline controls. Mobile: overflow menu so the sticky header stays one row. */
+/** Wide screens: inline controls. Below lg: overflow menu so the location picker keeps room and the header stays one row. */
 interface NavControlsProps {
   /** Without a location only the language and theme controls are shown. */
   location?: { id: string; name: string };
@@ -19,7 +19,7 @@ interface NavControlsProps {
 export function NavControls({ location }: NavControlsProps) {
   return (
     <>
-      <div className="ml-auto hidden shrink-0 items-center justify-end gap-2 sm:flex">
+      <div className="ml-auto hidden shrink-0 items-center justify-end gap-2 lg:flex">
         {location ? (
           <>
             <RefreshButton />
@@ -36,7 +36,7 @@ export function NavControls({ location }: NavControlsProps) {
           </Suspense>
         ) : null}
       </div>
-      <div className="ml-auto shrink-0 sm:hidden">
+      <div className="ml-auto shrink-0 lg:hidden">
         <NavOverflowMenu location={location} />
       </div>
     </>
