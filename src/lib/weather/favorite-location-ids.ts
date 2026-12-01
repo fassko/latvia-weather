@@ -59,3 +59,57 @@ export function subscribeFavoriteLocationIds(notify: () => void): () => void {
 export function notifyFavoriteLocationIdsChanged(): void {
   window.dispatchEvent(new Event(FAVORITE_LOCATION_CHANGE_EVENT));
 }
+
+/** Same cap as the mobile apps keep the rail and page dots readable. */
+export const MAX_FAVORITE_LOCATIONS = 10;
+
+/** Pure: add (to the end, like the apps) or remove one ID. */
+export function toggleFavoriteId(
+  ids: readonly string[],
+  id: string,
+  max: number = MAX_FAVORITE_LOCATIONS,
+): string[] {
+  if (ids.includes(id)) return ids.filter((favoriteId) => favoriteId !== id);
+  return [...ids, id].slice(-max);
+}
+
+export interface FavoriteNeighbors {
+  /** Position of the current location in the favorites, or -1 when it is not one. */
+  index: number;
+  previousId: string | null;
+  nextId: string | null;
+}
+
+/** Neighbors for swiping between saved places (no wrap-around, like page dots). */
+export function getFavoriteNeighbors(
+  ids: readonly string[],
+  currentId: string,
+): FavoriteNeighbors {
+  const index = ids.indexOf(currentId);
+  // Swiping only pages through saved places, so an off-list page has no neighbors.
+  if (index === -1) return { index, previousId: null, nextId: null };
+  return {
+    index,
+    previousId: index > 0 ? ids[index - 1] : null,
+    nextId: index < ids.length - 1 ? ids[index + 1] : null,
+  };
+}
+
+export function writeFavoriteLocationIds(ids: readonly string[]): void {
+  try {
+    localStorage.setItem(FAVORITE_LOCATION_STORAGE_KEY, JSON.stringify(ids));
+  } catch {
+    // Private mode / blocked storage: the toggle simply does not persist.
+  }
+  notifyFavoriteLocationIdsChanged();
+}
+
+export function toggleFavoriteLocationId(id: string): void {
+  writeFavoriteLocationIds(toggleFavoriteId(readFavoriteLocationIds(), id));
+}
+
+export function removeFavoriteLocationId(id: string): void {
+  const current = readFavoriteLocationIds();
+  if (!current.includes(id)) return;
+  writeFavoriteLocationIds(current.filter((favoriteId) => favoriteId !== id));
+}

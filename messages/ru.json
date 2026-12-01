@@ -413,6 +413,9 @@
     "favorites": "Избранное",
     "addFavorite": "Добавить в избранное",
     "removeFavorite": "Удалить из избранного",
+    "favoriteChip": "{name}, {temperature}, {condition}",
+    "addFavoriteNamed": "Добавить в избранное: {name}",
+    "removeFavoriteNamed": "Удалить из избранного: {name}",
     "useCurrent": "Моё местоположение",
     "locating": "Ищем ближайшее место...",
     "locationError": "Не удалось использовать ваше местоположение."

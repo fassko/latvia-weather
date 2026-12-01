@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { BrandMark } from "@/components/BrandMark";
+import { FavoriteToggleButton } from "@/components/FavoriteToggleButton";
 import { LocationCombobox } from "@/components/LocationCombobox";
 import { NavControls } from "@/components/NavControls";
 import { PhoneIcon } from "@/components/PhoneIcon";
@@ -46,6 +47,9 @@ export async function TopNav({ location, active }: TopNavProps) {
               selectedName={location.name}
             />
           </div>
+        ) : null}
+        {location && active === "home" ? (
+          <FavoriteToggleButton locationId={location.id} locationName={location.name} />
         ) : null}
         <NavControls location={location} />
       </div>

@@ -413,6 +413,9 @@
     "favorites": "Favorites",
     "addFavorite": "Add to favorites",
     "removeFavorite": "Remove from favorites",
+    "favoriteChip": "{name}, {temperature}, {condition}",
+    "addFavoriteNamed": "Add {name} to favorites",
+    "removeFavoriteNamed": "Remove {name} from favorites",
     "useCurrent": "Use my location",
     "locating": "Finding nearest location...",
     "locationError": "Could not use your location."

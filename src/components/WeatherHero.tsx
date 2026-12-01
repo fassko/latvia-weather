@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { CurrentConditionsPopup } from "@/components/CurrentConditionsPopup";
+import { FavoritePageDots, FavoriteSwipe } from "@/components/FavoriteSwipe";
 import { getTodayForecasts } from "@/lib/weather/chart-data";
 import { summarizeDay } from "@/lib/weather/daily";
 import { getWeatherHeaderTheme } from "@/lib/weather/header-theme";
@@ -87,6 +88,7 @@ export async function WeatherHero({ data, sunTimesByDay, conditions }: WeatherHe
   const sunTimes = sunTimesByDay[getLatviaDayKey(current.time)];
 
   return (
+    <FavoriteSwipe locationId={data.location.id}>
     <section
       className={`relative isolate overflow-hidden ${theme.card} ${theme.text}`}
     >
@@ -188,7 +190,9 @@ export async function WeatherHero({ data, sunTimesByDay, conditions }: WeatherHe
           {tSummary(`cond.${summary.conditionKey}`)}.{" "}
           {tSummary(`advice.${summary.adviceKey}`)}
         </p>
+        <FavoritePageDots locationId={data.location.id} />
       </div>
     </section>
+    </FavoriteSwipe>
   );
 }
