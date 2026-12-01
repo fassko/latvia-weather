@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { BrandMark } from "@/components/BrandMark";
+import { FavoriteToggleButton } from "@/components/FavoriteToggleButton";
 import { LocationCombobox } from "@/components/LocationCombobox";
 import { NavControls } from "@/components/NavControls";
 import { PhoneIcon } from "@/components/PhoneIcon";
@@ -23,7 +24,7 @@ export async function TopNav({ location, active }: TopNavProps) {
           className="flex shrink-0 items-center gap-2 font-semibold text-slate-900 dark:text-slate-100"
         >
           <BrandIcon />
-          <span className="hidden sm:inline">{t("brand")}</span>
+          <span className="hidden sm:inline lg:hidden xl:inline">{t("brand")}</span>
         </Link>
         <nav
           className="flex shrink-0 items-center gap-1 text-sm"
@@ -40,12 +41,15 @@ export async function TopNav({ location, active }: TopNavProps) {
           />
         </nav>
         {location ? (
-          <div className="min-w-0 flex-1">
+          <div className="min-w-28 flex-1">
             <LocationCombobox
               selectedId={location.id}
               selectedName={location.name}
             />
           </div>
+        ) : null}
+        {location && active === "home" ? (
+          <FavoriteToggleButton locationId={location.id} locationName={location.name} />
         ) : null}
         <NavControls location={location} />
       </div>
@@ -82,7 +86,7 @@ function NavLink({
       ) : (
         <PhoneIcon className="h-6 w-6 sm:h-4 sm:w-4" />
       )}
-      <span className="hidden sm:inline">{label}</span>
+      <span className="hidden xl:inline">{label}</span>
     </Link>
   );
 }

@@ -14,6 +14,7 @@ import { StalePageRefresh } from "@/components/StalePageRefresh";
 import { TopNav } from "@/components/TopNav";
 import { WeatherAssistantLoader } from "@/components/WeatherAssistantLoader";
 import { WeatherHero } from "@/components/WeatherHero";
+import { FavoritesRail } from "@/components/FavoritesRail";
 import { ClimateComparison } from "@/components/ClimateComparison";
 import { AppPromoCard } from "@/components/AppPromoCard";
 import { WeatherWarnings } from "@/components/WeatherWarnings";
@@ -286,6 +287,7 @@ export default async function Home({ params, searchParams }: HomeProps) {
             {tFooter("staleData")}
           </p>
         ) : null}
+        <FavoritesRail currentLocationId={data.location.id} />
         <Suspense fallback={null}>
           <WeatherWarningsSection locale={locale} />
         </Suspense>

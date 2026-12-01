@@ -11,14 +11,11 @@ import {
   normalizeForLocationSearch,
 } from "@/lib/weather/location-search";
 import { setLocationCookie } from "@/lib/weather/location-cookie";
-import { DEFAULT_LOCATION_ID } from "@/lib/weather/locations";
-import { locationSlug } from "@/lib/site";
 import { getConditionEmoji } from "@/lib/weather/parse";
 import type { WeatherLocationPoint } from "@/lib/weather/types";
-import {
-  FAVORITE_LOCATION_STORAGE_KEY,
-  notifyFavoriteLocationIdsChanged,
-} from "@/lib/weather/favorite-location-ids";
+import { toggleFavoriteLocationId } from "@/lib/weather/favorite-location-ids";
+import { forecastPath } from "@/lib/weather/forecast-path";
+import { useFavoriteLocationIds } from "@/lib/weather/use-favorite-location-ids";
 
 interface LocationComboboxProps {
   selectedId: string;
@@ -27,7 +24,6 @@ interface LocationComboboxProps {
 
 const RECENT_LOCATION_STORAGE_KEY = "latvia-weather-recent-locations";
 const MAX_RECENT_LOCATIONS = 5;
-const MAX_FAVORITE_LOCATIONS = 5;
 
 function getStoredLocationIds(key: string): string[] {
   if (typeof window === "undefined") return [];
@@ -68,9 +64,7 @@ export function LocationCombobox({ selectedId, selectedName }: LocationComboboxP
   const [recentLocationIds, setRecentLocationIds] = useState<string[]>(
     () => getStoredLocationIds(RECENT_LOCATION_STORAGE_KEY),
   );
-  const [favoriteLocationIds, setFavoriteLocationIds] = useState<string[]>(
-    () => getStoredLocationIds(FAVORITE_LOCATION_STORAGE_KEY),
-  );
+  const favoriteLocationIds = useFavoriteLocationIds();
 
   const loadLocations = useCallback(async () => {
     if (locations !== null || loading) return;
@@ -148,15 +142,7 @@ export function LocationCombobox({ selectedId, selectedName }: LocationComboboxP
   }
 
   function toggleFavorite(nextId: string) {
-    setFavoriteLocationIds((current) => {
-      const isFavorite = current.includes(nextId);
-      const next = isFavorite
-        ? current.filter((id) => id !== nextId)
-        : [nextId, ...current.filter((id) => id !== nextId)].slice(0, MAX_FAVORITE_LOCATIONS);
-      localStorage.setItem(FAVORITE_LOCATION_STORAGE_KEY, JSON.stringify(next));
-      notifyFavoriteLocationIdsChanged();
-      return next;
-    });
+    toggleFavoriteLocationId(nextId);
   }
 
   function selectLocation(nextLocation: Pick<WeatherLocationPoint, "id" | "name">) {
@@ -170,11 +156,7 @@ export function LocationCombobox({ selectedId, selectedName }: LocationComboboxP
     }
 
     setLocationCookie(nextId);
-    const url =
-      nextId === DEFAULT_LOCATION_ID
-        ? "/"
-        : `/punkts/${encodeURIComponent(locationSlug(nextName))}`;
-    router.push(url);
+    router.push(forecastPath(nextId, nextName));
     setOpen(false);
     setQuery("");
   }
@@ -375,13 +357,14 @@ export function LocationCombobox({ selectedId, selectedName }: LocationComboboxP
         onClick={handleOpen}
         aria-haspopup="listbox"
         aria-expanded={open}
+        title={selectedName}
         className="flex min-h-11 max-w-full min-w-0 items-center gap-1.5 rounded-full border border-slate-200 bg-white/80 py-2 pr-2 pl-3 text-left shadow-sm backdrop-blur transition hover:border-sky-300 hover:bg-white focus:ring-2 focus:ring-sky-500/25 focus:outline-none dark:border-slate-700 dark:bg-slate-800/80 dark:hover:border-sky-600 dark:hover:bg-slate-800"
       >
         <PinIcon />
         <span className="min-w-0 truncate text-sm font-semibold text-slate-900 dark:text-slate-100">
           {selectedName}
         </span>
-        <span className="hidden shrink-0 text-sm text-slate-400 dark:text-slate-500 sm:inline">
+        <span className="hidden shrink-0 text-sm text-slate-400 dark:text-slate-500 lg:inline">
           {t("country")}
         </span>
         <ChevronIcon />

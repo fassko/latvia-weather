@@ -302,6 +302,9 @@
     "favorites": "Izlase",
     "addFavorite": "Pievienot izlasei",
     "removeFavorite": "Noņemt no izlases",
+    "favoriteChip": "{name}, {temperature}, {condition}",
+    "addFavoriteNamed": "Pievienot izlasei: {name}",
+    "removeFavoriteNamed": "Noņemt no izlases: {name}",
     "useCurrent": "Lietot manu atrašanās vietu",
     "locating": "Meklē tuvāko vietu...",
     "locationError": "Neizdevās noteikt atrašanās vietu."
