@@ -25,7 +25,10 @@ export async function TopNav({ location, active }: TopNavProps) {
           <BrandIcon />
           <span className="hidden sm:inline">{t("brand")}</span>
         </Link>
-        <nav className="flex shrink-0 items-center gap-1 text-sm" aria-label={t("brand")}>
+        <nav
+          className="flex shrink-0 items-center gap-1 text-sm"
+          aria-label={t("brand")}
+        >
           <NavLink href="/" label={t("home")} isActive={active === "home"} />
           <NavLink href="/map" label={t("map")} isActive={active === "map"} />
           {/* Phones get the app from the ⋯ menu so the header stays one row. */}
@@ -38,7 +41,10 @@ export async function TopNav({ location, active }: TopNavProps) {
         </nav>
         {location ? (
           <div className="min-w-0 flex-1">
-            <LocationCombobox selectedId={location.id} selectedName={location.name} />
+            <LocationCombobox
+              selectedId={location.id}
+              selectedName={location.name}
+            />
           </div>
         ) : null}
         <NavControls location={location} />
@@ -64,12 +70,18 @@ function NavLink({
       aria-label={label}
       className={`${className} ${
         isActive
-          ? "items-center gap-1.5 rounded-md bg-sky-100 px-2.5 py-1.5 font-medium text-sky-800 dark:bg-sky-950/80 dark:text-sky-200"
-          : "items-center gap-1.5 rounded-md px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-900 dark:hover:text-slate-100"
+          ? "min-h-10 min-w-10 items-center justify-center gap-1.5 rounded-lg bg-sky-100 px-2 py-1.5 sm:min-h-0 sm:min-w-0 sm:rounded-md sm:px-2.5 font-medium text-sky-800 dark:bg-sky-950/80 dark:text-sky-200"
+          : "min-h-10 min-w-10 items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-slate-600 sm:min-h-0 sm:min-w-0 sm:rounded-md sm:px-2.5 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-900 dark:hover:text-slate-100"
       }`}
       aria-current={isActive ? "page" : undefined}
     >
-      {href === "/" ? <HomeIcon /> : href === "/map" ? <MapIcon /> : <PhoneIcon />}
+      {href === "/" ? (
+        <HomeIcon />
+      ) : href === "/map" ? (
+        <MapIcon />
+      ) : (
+        <PhoneIcon className="h-6 w-6 sm:h-4 sm:w-4" />
+      )}
       <span className="hidden sm:inline">{label}</span>
     </Link>
   );
@@ -80,7 +92,7 @@ function HomeIcon() {
     <svg
       aria-hidden="true"
       viewBox="0 0 24 24"
-      className="h-4 w-4 shrink-0"
+      className="h-6 w-6 shrink-0 sm:h-4 sm:w-4"
       fill="none"
       stroke="currentColor"
       strokeWidth="2"
@@ -99,7 +111,7 @@ function MapIcon() {
     <svg
       aria-hidden="true"
       viewBox="0 0 24 24"
-      className="h-4 w-4 shrink-0"
+      className="h-6 w-6 shrink-0 sm:h-4 sm:w-4"
       fill="none"
       stroke="currentColor"
       strokeWidth="2"
@@ -113,5 +125,5 @@ function MapIcon() {
 }
 
 function BrandIcon() {
-  return <BrandMark className="h-7 w-7 shrink-0" />;
+  return <BrandMark className="h-9 w-9 shrink-0 sm:h-7 sm:w-7" />;
 }
