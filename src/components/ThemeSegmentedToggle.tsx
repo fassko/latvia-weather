@@ -78,8 +78,9 @@ export function ThemeSegmentedToggle({
                   ? t("switchToLight")
                   : t("switchToDark")
             }
+            title={fullWidth ? undefined : t(option.labelKey)}
             onClick={() => selectTheme(option.value)}
-            className={`flex items-center justify-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-semibold transition-colors sm:px-3 ${
+            className={`flex items-center justify-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-semibold transition-colors ${
               fullWidth ? "flex-1" : ""
             } ${
               active
@@ -94,7 +95,8 @@ export function ThemeSegmentedToggle({
             ) : (
               <MoonIcon />
             )}
-            <span className="hidden sm:inline">{t(option.labelKey)}</span>
+            {/* Header shows icons only so the location picker has room; the menu keeps labels. */}
+            {fullWidth ? <span>{t(option.labelKey)}</span> : null}
           </button>
         );
       })}
