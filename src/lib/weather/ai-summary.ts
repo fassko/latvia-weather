@@ -143,12 +143,42 @@ function lastSentenceEndIndex(text: string): number {
 }
 
 /**
+ * Planning text instead of a summary, which reasoning models sometimes write as their answer: talk about the app, the
+ * user, the rules or the input ("should not repeat exact current temperature (which is shown in app). So we can say
+ * "chilly""), or quoted words, which a summary never has since the instructions forbid quotation marks. Checked on the
+ * whole reply before it's shortened, since the planning can follow a good first sentence.
+ */
+const REASONING_PATTERNS = [
+  /\b(the|in) app\b/i,
+  /\bthe user\b/i,
+  /\binstructions?\b/i,
+  /\bJSON\b/,
+  /\b(isNight|isNightNow|snowCm|snowCoverCm)\b/,
+  /\b(we|I) (can|could|should|need to|must|will)\b/i,
+  /\blet me\b/i,
+  /\bcharacters?\b/i,
+  /\(which\b/i,
+  /lietotn|instrukcij/i,
+  /приложени|инструкци|пользовател/i,
+  /\S["“”]\S|["“][^"“”]+["”]/,
+];
+
+export function looksLikeReasoning(text: string): boolean {
+  const inner = text.trim().replace(/^["'“”«»]+|["'“”«»]+$/g, "");
+  return REASONING_PATTERNS.some((pattern) => pattern.test(inner));
+}
+
+/**
  * Strips whatever formatting the model adds anyway and caps the length so the header layout holds.
  * Returns "" when the model stopped mid-phrase with no complete sentence, so the route can fall back
  * to the rule-based line instead of showing a cut-off summary (common with Latvian/Russian token use).
  */
 export function cleanSummary(text: string): string {
-  let summary = text
+  // Reasoning models put their planning in <think> tags; an unclosed tag means the answer never came.
+  const withoutThinking = text.replace(/<think>[\s\S]*?<\/think>/gi, "");
+  if (/<\/?think>/i.test(withoutThinking) || looksLikeReasoning(withoutThinking)) return "";
+
+  let summary = withoutThinking
     .replace(/[*_`#>]/g, "")
     .replace(/^["'“”«»]+|["'“”«»]+$/g, "")
     .replace(/\s+/g, " ")

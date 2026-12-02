@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 import {
   buildSummaryContext,
   cleanSummary,
+  looksLikeReasoning,
   getFallbackSummaryKeys,
   getSummaryInstructions,
   MAX_SUMMARY_LENGTH,
@@ -105,6 +106,46 @@ describe("cleanSummary", () => {
 
   it("returns empty when nothing finishes with a full stop", () => {
     assert.equal(cleanSummary("Nakts gaitā debesis skaidrosies un temperatūra"), "");
+  });
+
+  it("drops a <think> block and keeps the answer", () => {
+    assert.equal(
+      cleanSummary("<think>Night, rain from 22:00, keep it short.</think>Overcast tonight with rain from 22:00. Take an umbrella."),
+      "Overcast tonight with rain from 22:00. Take an umbrella.",
+    );
+  });
+
+  it("returns empty when the reply is only unfinished thinking", () => {
+    assert.equal(cleanSummary("<think>It is night, so I should not mention the sun."), "");
+  });
+
+  it("returns empty for planning text written as the answer", () => {
+    // Seen in the app header on 2 December 2026.
+    assert.equal(
+      cleanSummary(
+        'should not repeat exact current temperature (which is shown in app). So we can say "chilly" or "cold" but not the exact number.',
+      ),
+      "",
+    );
+    assert.equal(cleanSummary("Overcast and chilly. The user wants one sentence, so I will keep it short."), "");
+  });
+});
+
+describe("looksLikeReasoning", () => {
+  it("lets real summaries through in every language", () => {
+    for (const summary of [
+      "Overcast and chilly, with rain arriving around 22:00 and continuing through the night. Keep an umbrella handy if you're heading out.",
+      "Pašlaik apmācies, drīz ap 22:00 sāks līt un lietus pastiprināsies naktī. Paņem lietussargu, ja dosies ārā.",
+      "Сейчас пасмурно, возможен небольшой дождь. К 22:00 дождь усилится и будет идти всю ночь, к утру станет интенсивнее.",
+      '"Clear and frosty tonight. Scrape the windscreen before 08:00."',
+    ]) {
+      assert.equal(looksLikeReasoning(summary), false, summary);
+    }
+  });
+
+  it("catches planning in Latvian and Russian", () => {
+    assert.equal(looksLikeReasoning("Lietotnē jau redzama temperatūra, tāpēc to neminēšu."), true);
+    assert.equal(looksLikeReasoning("Температура уже показана в приложении, не повторяю её."), true);
   });
 });
 
