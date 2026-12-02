@@ -2,6 +2,7 @@ import { alarmCoversPoint, getWeatherAlarmPolygons, getWeatherWarnings } from "@
 import { getLocationPoints } from "@/lib/weather/fetch";
 import type { WeatherAlarmPolygon, WeatherLocation } from "@/lib/weather/types";
 import { isApnsConfigured, isUnregistered, sendApns, type ApnsNotification } from "./apns";
+import { isFcmConfigured, isFcmUnregistered, sendFcm, type FcmMessage } from "./fcm";
 import {
   claimWarning,
   devicesWatching,
@@ -126,7 +127,8 @@ export interface WarningPushSummary {
  * hour and pushed once its area shows up.
  */
 export async function runWarningPush(now = new Date()): Promise<WarningPushSummary> {
-  if (!isApnsConfigured()) throw new Error("APNs is not configured.");
+  const canSend = { ios: isApnsConfigured(), android: isFcmConfigured() };
+  if (!canSend.ios && !canSend.android) throw new Error("Neither APNs nor FCM is configured.");
   const listed = (await getWeatherWarnings({ fresh: true, throwOnUnavailable: true })).filter(
     (warning) => !warning.isStale,
   );
@@ -153,23 +155,44 @@ export async function runWarningPush(now = new Date()): Promise<WarningPushSumma
     const locations = await getLocationPoints();
     const names = new Map(locations.map((location) => [location.id, location.name]));
     const notifications: ApnsNotification[] = [];
+    const messages: FcmMessage[] = [];
 
     for (const alarm of fresh) {
       const places = coveredPlaces(alarm, locations, watched);
       const key = warningKey(alarm);
       for (const { id, device, places: affected } of await devicesWatching(places)) {
-        if (device.platform !== "ios") continue; // Android (FCM) comes later.
+        if (!canSend[device.platform]) continue;
         const { title, body } = warningMessage(
           alarm,
           device.language,
           affected.map((place) => names.get(place) ?? place),
         );
+        const expiresAt = parseWarningTime(alarm.timeTill) ?? undefined;
+        if (device.platform === "android") {
+          // Data only: the app posts it on its warnings channel with its map and share actions.
+          messages.push({
+            deviceId: id,
+            token: device.token,
+            collapseKey: `warning-${key}`,
+            expiresAt,
+            data: {
+              type: "warning",
+              warningKey: key,
+              warningId: alarm.id,
+              level: alarm.level,
+              locationId: affected[0],
+              title,
+              body,
+            },
+          });
+          continue;
+        }
         notifications.push({
           deviceId: id,
           token: device.token,
           environment: device.environment,
           collapseId: `warning-${key}`,
-          expiresAt: parseWarningTime(alarm.timeTill) ?? undefined,
+          expiresAt,
           payload: {
             aps: {
               alert: { title, body },
@@ -185,8 +208,13 @@ export async function runWarningPush(now = new Date()): Promise<WarningPushSumma
       }
     }
 
-    const results = await sendApns(notifications);
-    const gone = results.filter(isUnregistered).map((result) => result.deviceId);
+    const apnsResults = notifications.length > 0 ? await sendApns(notifications) : [];
+    const fcmResults = await sendFcm(messages);
+    const results = [...apnsResults, ...fcmResults];
+    const gone = [
+      ...apnsResults.filter(isUnregistered),
+      ...fcmResults.filter(isFcmUnregistered),
+    ].map((result) => result.deviceId);
     summary.sent = results.filter((result) => result.status === 200).length;
     summary.failed = results.length - summary.sent;
     summary.removed = gone.length;
