@@ -47,6 +47,7 @@ export default async function PrivacyPage({ params }: PrivacyPageProps) {
   const sections: [string, string][] = [
     [t("controllerTitle"), t("controllerBody")],
     [t("dataTitle"), t("dataBody")],
+    [t("appsTitle"), t("appsBody")],
     [t("purposeTitle"), t("purposeBody")],
     [t("cookiesTitle"), t("cookiesBody")],
     [t("analyticsTitle"), t("analyticsBody")],
