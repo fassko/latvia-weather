@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { deviceId, parseRegistration } from "../src/lib/push/devices.ts";
 import { isUnregistered } from "../src/lib/push/apns.ts";
+import { isFcmUnregistered } from "../src/lib/push/fcm.ts";
 import {
   coveredPlaces,
   isCurrent,
@@ -116,6 +117,13 @@ describe("push registration", () => {
     assert.equal(isUnregistered({ deviceId: "x", status: 410 }), true);
     assert.equal(isUnregistered({ deviceId: "x", status: 400, reason: "BadDeviceToken" }), true);
     assert.equal(isUnregistered({ deviceId: "x", status: 429, reason: "TooManyRequests" }), false);
+  });
+
+  it("recognizes tokens FCM has dropped", () => {
+    assert.equal(isFcmUnregistered({ deviceId: "x", status: 404, reason: "UNREGISTERED" }), true);
+    assert.equal(isFcmUnregistered({ deviceId: "x", status: 403, reason: "SENDER_ID_MISMATCH" }), true);
+    assert.equal(isFcmUnregistered({ deviceId: "x", status: 429, reason: "QUOTA_EXCEEDED" }), false);
+    assert.equal(isFcmUnregistered({ deviceId: "x", status: 400, reason: "INVALID_ARGUMENT" }), false);
   });
 
 });

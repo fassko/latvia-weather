@@ -65,9 +65,12 @@ APNS_KEY_ID=...        # Key ID of the APNs auth key (.p8)
 APNS_TEAM_ID=...       # Apple Developer team ID
 APNS_PRIVATE_KEY=...   # contents of the .p8 file (\n escapes are fine)
 APNS_BUNDLE_ID=...     # optional, defaults to com.fassko.latviaweather.com
+FCM_SERVICE_ACCOUNT=... # JSON key of a service account with the Firebase Cloud
+                       # Messaging API Admin role (Firebase project latvia-weather-web)
 ```
 
-Android (FCM) registrations are accepted and stored but not sent yet.
+iPhone devices get APNs alerts; Android devices get high-priority FCM data
+messages that the app turns into its own warning notification.
 
 ### Weather map basemap
 
