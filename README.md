@@ -50,6 +50,25 @@ UPSTASH_REDIS_REST_TOKEN=...
 The equivalent `KV_REST_API_URL` and `KV_REST_API_TOKEN` names are also
 supported. Without Redis/KV, local development falls back to an in-memory limit.
 
+### Weather warning pushes
+
+The apps register at `POST /api/push/register` (`DELETE` to unregister) with a
+push token and the places they watch. A Vercel cron (`vercel.json`) calls
+`/api/cron/warning-push` every 15 minutes; it checks the LVĢMC warning list
+uncached (one small request when nothing changed) and pushes each new warning, or raised level, once to the devices
+watching a place inside its area. Devices, places and sent warnings live in the
+same Redis. Required variables:
+
+```bash
+CRON_SECRET=...        # Vercel sends it as a bearer token to the cron route
+APNS_KEY_ID=...        # Key ID of the APNs auth key (.p8)
+APNS_TEAM_ID=...       # Apple Developer team ID
+APNS_PRIVATE_KEY=...   # contents of the .p8 file (\n escapes are fine)
+APNS_BUNDLE_ID=...     # optional, defaults to com.fassko.latviaweather.com
+```
+
+Android (FCM) registrations are accepted and stored but not sent yet.
+
 ### Weather map basemap
 
 The map defaults to **OpenStreetMap France** tiles (classic OSM colors, no API

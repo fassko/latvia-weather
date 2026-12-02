@@ -131,15 +131,18 @@ function parseCoordinate(value: number | string): number | null {
 async function fetchDatastorePage<T>(
   resourceId: string,
   offset: number,
+  fresh = false,
 ): Promise<{ records: T[]; total: number }> {
   const url = new URL(DATASTORE_API);
   url.searchParams.set("resource_id", resourceId);
   url.searchParams.set("limit", String(PAGE_SIZE));
   url.searchParams.set("offset", String(offset));
 
-  const response = await fetch(url, {
-    next: { revalidate: 900 },
-  });
+  // `fresh` skips the data cache: the warning push watcher has to see a new warning within minutes.
+  const response = await fetch(
+    url,
+    fresh ? { cache: "no-store" } : { next: { revalidate: 900 } },
+  );
 
   if (!response.ok) {
     throw new Error(`Datastore API returned ${response.status}`);
@@ -156,13 +159,13 @@ async function fetchDatastorePage<T>(
   return { records, total };
 }
 
-async function fetchDatastoreRecords<T>(resourceId: string): Promise<T[]> {
+async function fetchDatastoreRecords<T>(resourceId: string, fresh = false): Promise<T[]> {
   const records: T[] = [];
   let offset = 0;
   let total = 0;
 
   do {
-    const page = await fetchDatastorePage<T>(resourceId, offset);
+    const page = await fetchDatastorePage<T>(resourceId, offset, fresh);
     records.push(...page.records);
     total = page.total;
     offset += page.records.length;
@@ -326,10 +329,15 @@ export function buildWeatherWarnings(metadataRecords: AlarmMetadataRecord[]): We
     }));
 }
 
-export async function getWeatherWarnings(options?: { throwOnUnavailable?: boolean }): Promise<WeatherWarning[]> {
+export async function getWeatherWarnings(options?: {
+  throwOnUnavailable?: boolean;
+  /** Bypass the 15-minute data cache. */
+  fresh?: boolean;
+}): Promise<WeatherWarning[]> {
   try {
     const metadataRecords = await fetchDatastoreRecords<AlarmMetadataRecord>(
       RESOURCE_IDS.metadata,
+      options?.fresh ?? false,
     );
     const warnings = buildWeatherWarnings(metadataRecords);
     weatherWarningsCache.value = warnings;
@@ -348,7 +356,12 @@ export async function getWeatherWarnings(options?: { throwOnUnavailable?: boolea
   }
 }
 
-export async function getWeatherAlarmPolygons(options?: { throwOnUnavailable?: boolean }): Promise<WeatherAlarmPolygon[]> {
+export async function getWeatherAlarmPolygons(options?: {
+  throwOnUnavailable?: boolean;
+  /** Bypass the 15-minute data cache. */
+  fresh?: boolean;
+}): Promise<WeatherAlarmPolygon[]> {
+  const fresh = options?.fresh ?? false;
   try {
     const [
       metadataRecords,
@@ -356,11 +369,13 @@ export async function getWeatherAlarmPolygons(options?: { throwOnUnavailable?: b
       warningMunicipalities,
       municipalities,
     ] = await Promise.all([
-      fetchDatastoreRecords<AlarmMetadataRecord>(RESOURCE_IDS.metadata),
-      fetchDatastoreRecords<AlarmPolygonRecord>(RESOURCE_IDS.polygons),
+      fetchDatastoreRecords<AlarmMetadataRecord>(RESOURCE_IDS.metadata, fresh),
+      fetchDatastoreRecords<AlarmPolygonRecord>(RESOURCE_IDS.polygons, fresh),
       fetchDatastoreRecords<WarningMunicipalityRecord>(
         RESOURCE_IDS.municipalitiesByWarning,
+        fresh,
       ),
+      // Municipality names barely change; the cached copy is fine.
       fetchDatastoreRecords<MunicipalityRecord>(RESOURCE_IDS.municipalities),
     ]);
 
