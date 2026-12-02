@@ -1,4 +1,4 @@
-import { addHours } from "date-fns";
+import { addDays, addHours, format } from "date-fns";
 import type { HourlyForecast } from "./types";
 import {
   formatLatviaTime,
@@ -35,9 +35,17 @@ export interface RainWindowSummary {
   maxPrecipitationProbability: number | null;
 }
 
+/** A calendar day in Latvia, so the model never has to work out weekdays from UTC timestamps. */
+export interface AssistantDay {
+  date: string;
+  weekday: string;
+  relative: "today" | "tomorrow" | "day after tomorrow" | "in 3 days";
+}
+
 export interface AssistantTimingContext {
   nowLatvia: string;
   nowLocalTime: string;
+  days: AssistantDay[];
   currentHourBucketStart: string;
   nextHourWindowEnd: string;
   nextHour: NextHourRainSummary;
@@ -168,9 +176,30 @@ export function buildAssistantTimingContext(
   return {
     nowLatvia: now.toISOString(),
     nowLocalTime: formatLatviaTime(now, "HH:mm"),
+    days: getAssistantDays(now),
     currentHourBucketStart: currentHourBucketStart.toISOString(),
     nextHourWindowEnd: nextHourWindowEnd.toISOString(),
     nextHour: summarizeNextHourRain(forecasts, now),
     upcomingRainWindows: getUpcomingRainWindows(forecasts, now),
   };
+}
+
+const RELATIVE_DAYS: AssistantDay["relative"][] = [
+  "today",
+  "tomorrow",
+  "day after tomorrow",
+  "in 3 days",
+];
+
+/** Today and the next three days in Latvia, with English weekday names. */
+export function getAssistantDays(now: Date): AssistantDay[] {
+  const today = getLatviaWallClock(now);
+  return RELATIVE_DAYS.map((relative, offset) => {
+    const day = addDays(today, offset);
+    return {
+      date: format(day, "yyyy-MM-dd"),
+      weekday: format(day, "EEEE"),
+      relative,
+    };
+  });
 }

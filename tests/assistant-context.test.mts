@@ -95,3 +95,14 @@ test("buildAssistantTimingContext exposes now and upcoming rain windows", () => 
   assert.equal(context.upcomingRainWindows[0]?.startLocalTime, "17:00");
   assert.equal(context.upcomingRainWindows[0]?.endLocalTime, "19:00");
 });
+
+test("buildAssistantTimingContext names Latvia days with their weekday", () => {
+  // 23:30 UTC on Sunday 29 November 2026 is already Monday 01:30 in Rīga.
+  const timing = buildAssistantTimingContext([], new Date("2026-11-29T23:30:00Z"));
+  assert.deepEqual(timing.days.slice(0, 2), [
+    { date: "2026-11-30", weekday: "Monday", relative: "today" },
+    { date: "2026-12-01", weekday: "Tuesday", relative: "tomorrow" },
+  ]);
+  const midday = buildAssistantTimingContext([], new Date("2026-11-29T10:00:00Z"));
+  assert.deepEqual(midday.days[1], { date: "2026-11-30", weekday: "Monday", relative: "tomorrow" });
+});

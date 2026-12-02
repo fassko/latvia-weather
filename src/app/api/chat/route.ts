@@ -304,6 +304,7 @@ export async function POST(request: Request) {
         getLocaleInstructions(locale),
         "Keep answers practical and cite forecast times as Latvia local time. Treat Europe/Riga as an internal timezone identifier only; do not write it in user-facing answers.",
         "Forecast tool output includes timing.nowLocalTime (authoritative current Latvia time), timing.nextHour (precomputed rain for the next 60 minutes), and timing.upcomingRainWindows.",
+        "timing.days lists today and the next three days as Latvia dates with their weekday. Take every weekday name and every 'today' or 'tomorrow' from timing.days; never work a weekday out from a timestamp.",
         "'Next hour' always means the next 60 minutes from timing.nowLocalTime, not the previous calendar hour bucket.",
         "When the user asks whether it will rain in the next hour, base the bold headline on timing.nextHour.willRain and keep the timing paragraph consistent with that answer.",
         "If timing.nextHour.willRain is true, do not claim it is dry in the next hour, even when the current hour bucket is mostly dry.",
