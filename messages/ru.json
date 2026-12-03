@@ -485,6 +485,7 @@
     "legendScale": "Цветовая шкала от {min}°C (синий) до {max}°C (красный)",
     "layer": "Слой карты",
     "layerTemperature": "Температура",
+    "layerConditions": "Погодные условия",
     "layerWind": "Ветер",
     "layerRain": "Осадки",
     "layerRadar": "Радар",

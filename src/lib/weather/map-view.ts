@@ -41,19 +41,87 @@ export function latviaOverviewForWidth(_mapWidth: number): LatviaOverview {
 /** LVĢMC's rank for places it doesn't rank, such as the data.gov.lv fallback. */
 export const DEFAULT_PLACE_RANK = 4;
 
-/** Highest place rank (0 is Rīga, 5 a village) whose label shows at a zoom. */
-export function maxLabelRankForZoom(zoom: number): number {
-  const level = Math.floor(zoom);
-  if (level <= 7) return 1;
-  if (level === 8) return 2;
-  if (level === 9) return 3;
-  if (level === 10) return 4;
-  return Number.POSITIVE_INFINITY;
+/** A place label's box in map pixels at the current zoom, centred on the place. */
+export interface PlaceLabelBox {
+  id: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  /** LVĢMC place rank: 0 is Rīga, 5 a village. Lower ranks win where labels overlap. */
+  rank: number | null | undefined;
+  /** Always shown, and placed first (the selected place, an open pop-up). */
+  pinned?: boolean;
 }
 
-export function isPlaceLabelVisible(
-  rank: number | null | undefined,
-  zoom: number,
-): boolean {
-  return (rank ?? DEFAULT_PLACE_RANK) <= maxLabelRankForZoom(zoom);
+/** Space kept between neighbouring labels, in pixels. */
+export const PLACE_LABEL_GAP_PX = 2;
+
+const GRID_CELL_PX = 64;
+
+/**
+ * Which labels to show: as many as fit without overlapping, the way MapKit hides colliding annotations. Pinned
+ * labels go first, then bigger places (lower rank), then list order; a label that would overlap one already
+ * placed is hidden until the map zooms in far enough to give it room.
+ */
+export function pickVisiblePlaceLabels(
+  boxes: readonly PlaceLabelBox[],
+  gap = PLACE_LABEL_GAP_PX,
+): Set<string> {
+  const order = boxes
+    .map((box, index) => ({ box, index }))
+    .toSorted(
+      (a, b) =>
+        Number(Boolean(b.box.pinned)) - Number(Boolean(a.box.pinned)) ||
+        (a.box.rank ?? DEFAULT_PLACE_RANK) - (b.box.rank ?? DEFAULT_PLACE_RANK) ||
+        a.index - b.index,
+    );
+  const visible = new Set<string>();
+  // Placed boxes bucketed by grid cell, so each check looks only at nearby labels.
+  const grid = new Map<string, Array<{ left: number; top: number; right: number; bottom: number }>>();
+
+  for (const { box } of order) {
+    const rect = {
+      left: box.x - box.width / 2 - gap / 2,
+      top: box.y - box.height / 2 - gap / 2,
+      right: box.x + box.width / 2 + gap / 2,
+      bottom: box.y + box.height / 2 + gap / 2,
+    };
+    const minCol = Math.floor(rect.left / GRID_CELL_PX);
+    const maxCol = Math.floor(rect.right / GRID_CELL_PX);
+    const minRow = Math.floor(rect.top / GRID_CELL_PX);
+    const maxRow = Math.floor(rect.bottom / GRID_CELL_PX);
+
+    let overlaps = false;
+    if (!box.pinned) {
+      search: for (let col = minCol; col <= maxCol; col += 1) {
+        for (let row = minRow; row <= maxRow; row += 1) {
+          for (const other of grid.get(`${col}:${row}`) ?? []) {
+            if (
+              rect.left < other.right &&
+              rect.right > other.left &&
+              rect.top < other.bottom &&
+              rect.bottom > other.top
+            ) {
+              overlaps = true;
+              break search;
+            }
+          }
+        }
+      }
+    }
+    if (overlaps) continue;
+
+    visible.add(box.id);
+    for (let col = minCol; col <= maxCol; col += 1) {
+      for (let row = minRow; row <= maxRow; row += 1) {
+        const key = `${col}:${row}`;
+        const cell = grid.get(key);
+        if (cell) cell.push(rect);
+        else grid.set(key, [rect]);
+      }
+    }
+  }
+
+  return visible;
 }

@@ -485,6 +485,7 @@
     "legendScale": "Colour scale from {min}°C (blue) to {max}°C (red)",
     "layer": "Map layer",
     "layerTemperature": "Temperature",
+    "layerConditions": "Conditions",
     "layerWind": "Wind",
     "layerRain": "Rain",
     "layerRadar": "Radar",

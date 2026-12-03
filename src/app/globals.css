@@ -142,7 +142,8 @@ body {
   pointer-events: none;
 }
 
-.weather-map-label {
+/* Leaflet's stylesheet sets `display: block` on markers; outrank it so chips and dots centre on the place. */
+.leaflet-marker-icon.weather-map-label {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -198,12 +199,36 @@ body {
   border-color: rgb(15 23 42 / 0.9);
 }
 
+/* Conditions layer: weather emoji and temperature on a neutral chip, so the emoji carries the colour. */
+.weather-map-label__chip--conditions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.14rem 0.4rem 0.14rem 0.28rem;
+  background: rgb(255 255 255 / 0.96);
+  color: #0f172a;
+}
+
+.weather-map-label__emoji {
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.dark .weather-map-label__chip--conditions {
+  background: rgb(15 23 42 / 0.94);
+  color: #f8fafc;
+}
+
 /* The dark basemap is close to the chip fills; a light ring keeps chips apart. */
 .dark .weather-map-label__chip {
   box-shadow:
     0 1px 3px rgb(0 0 0 / 0.5),
     0 0 0 1.5px rgb(248 250 252 / 0.9);
   filter: brightness(1.15) saturate(1.1);
+}
+
+.dark .weather-map-label__chip--conditions {
+  filter: none;
 }
 
 .weather-map .leaflet-popup-content {
@@ -745,7 +770,7 @@ body {
     color 120ms ease;
 }
 
-/* Six layers don't fit a phone's width at full size: tighten them and let the row scroll sideways. */
+/* Seven layers don't fit a phone's width at full size: tighten them and let the row scroll sideways. */
 @media (max-width: 639px) {
   .weather-map-layer-switch {
     max-width: 100%;
@@ -1327,7 +1352,7 @@ body {
 }
 
 /* Road weather (Latvijas Valsts ceļi): surface temperature chips and camera markers */
-.road-weather-marker {
+.leaflet-marker-icon.road-weather-marker {
   display: flex;
   align-items: center;
   justify-content: center;

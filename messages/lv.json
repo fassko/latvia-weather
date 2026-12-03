@@ -373,6 +373,7 @@
     "legendScale": "Krāsu skala no {min}°C (zils) līdz {max}°C (sarkans)",
     "layer": "Kartes slānis",
     "layerTemperature": "Temperatūra",
+    "layerConditions": "Laikapstākļi",
     "layerWind": "Vējš",
     "layerRain": "Nokrišņi",
     "layerRadar": "Radars",

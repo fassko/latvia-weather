@@ -160,6 +160,7 @@ describe("map layer in the URL", () => {
     assert.equal(parseMapLayer("rain"), "rain");
     assert.equal(parseMapLayer("none"), "none");
     assert.equal(parseMapLayer("roads"), "roads");
+    assert.equal(parseMapLayer("conditions"), "conditions");
     assert.equal(parseMapLayer(["rain", "wind"]), "rain");
     assert.equal(parseMapLayer("temperature"), "temperature");
     assert.equal(parseMapLayer("snow"), "temperature");
@@ -173,5 +174,6 @@ describe("map layer in the URL", () => {
     assert.equal(mapLayerSearch("?layer=rain", "temperature"), "");
     assert.equal(mapLayerSearch("", "none"), "?layer=none");
     assert.equal(mapLayerSearch("", "temperature"), "");
+    assert.equal(mapLayerSearch("?alarms=0", "conditions"), "?alarms=0&layer=conditions");
   });
 });

@@ -44,7 +44,8 @@ import {
   LATVIA_CENTER,
   DEFAULT_PLACE_RANK,
   MOBILE_DEFAULT_ZOOM,
-  isPlaceLabelVisible,
+  pickVisiblePlaceLabels,
+  type PlaceLabelBox,
   latviaOverviewForWidth,
 } from "@/lib/weather/map-view";
 import { resolveMapTiles } from "@/lib/weather/map-tiles";
@@ -136,6 +137,12 @@ function labelChipHtml(
     return `<span class="weather-map-label__dot"></span>`;
   }
 
+  if (layer === "conditions") {
+    const emoji = getConditionEmoji(location.iconCode);
+    const temp = formatMapTemperatureLabel(location.temperature);
+    return `<span class="weather-map-label__chip weather-map-label__chip--conditions"><span class="weather-map-label__emoji" aria-hidden="true">${emoji}</span>${temp}</span>`;
+  }
+
   if (layer === "wind") {
     const rgb = windFieldColor(location.windSpeed);
     const speed = formatWindSpeed(location.windSpeed, windUnit, 0);
@@ -158,6 +165,22 @@ function labelChipHtml(
   return `<span class="weather-map-label__chip" style="background:${bg};color:${fg}">${temp}</span>`;
 }
 
+const EMOJI_PATTERN = /\p{Extended_Pictographic}/u;
+
+/** Rough on-screen size of a place's chip, for deciding which chips overlap. */
+function labelBoxSize(html: string, layer: MapLayer): { width: number; height: number } {
+  if (layer === "none" || layer === "radar" || layer === "roads") {
+    return { width: 12, height: 12 };
+  }
+
+  const text = html.replace(/<[^>]+>/g, "").replace(/\uFE0F/g, "");
+  let width = 12; // padding and ring
+  for (const char of text) {
+    width += EMOJI_PATTERN.test(char) ? 17 : 7;
+  }
+  return { width, height: layer === "conditions" ? 24 : 22 };
+}
+
 function createLabelIcon(
   location: WeatherLocationPoint,
   layer: MapLayer,
@@ -166,8 +189,9 @@ function createLabelIcon(
   return L.divIcon({
     className: "weather-map-label",
     html: labelChipHtml(location, layer, windUnit),
-    iconSize: [36, 22],
-    iconAnchor: [18, 11],
+    // Conditions chips carry an emoji as well as the temperature, so they need a wider hit area.
+    iconSize: layer === "conditions" ? [56, 24] : [36, 22],
+    iconAnchor: layer === "conditions" ? [28, 12] : [18, 11],
     popupAnchor: [0, -10],
   });
 }
@@ -415,7 +439,7 @@ async function fillTodayBrief(
   }
 }
 
-/** Open a place's popup, showing its label first if its rank hides it at this zoom. */
+/** Open a place's popup, showing its label first if a neighbour hides it at this zoom. */
 function openLabelPopup(labels: L.LayerGroup, marker: L.Marker) {
   if (!labels.hasLayer(marker)) labels.addLayer(marker);
   marker.openPopup();
@@ -452,7 +476,13 @@ function LocationMarkers({
   useEffect(() => {
     const labels = L.layerGroup();
     const markersById: MarkersById = new Map();
-    const rankByMarker = new Map<L.Marker, number | null | undefined>();
+    const labelEntries: Array<{
+      id: string;
+      marker: L.Marker;
+      latLng: L.LatLng;
+      rank: number | null | undefined;
+      size: { width: number; height: number };
+    }> = [];
 
     for (const location of locations) {
       if (!Number.isFinite(location.lat) || !Number.isFinite(location.lon)) {
@@ -500,18 +530,39 @@ function LocationMarkers({
         { maxWidth: 280, className: "weather-map-popup-pane" },
       );
 
-      rankByMarker.set(marker, location.rank);
+      labelEntries.push({
+        id: location.id,
+        marker,
+        latLng: marker.getLatLng(),
+        rank: location.rank,
+        size: labelBoxSize(labelChipHtml(location, layer, windUnit), layer),
+      });
       markersById.set(location.id, marker);
     }
 
+    // Show every chip that fits without overlapping, bigger places first. Positions are in pixels at this zoom,
+    // so panning doesn't change the result and it's only worked out again when the zoom changes.
     function syncLabels() {
       const zoom = map.getZoom();
+      const visibleIds = showAllLabels
+        ? null
+        : pickVisiblePlaceLabels(
+            labelEntries.map(({ id, marker, latLng, rank, size }): PlaceLabelBox => {
+              const point = map.project(latLng, zoom);
+              return {
+                id,
+                x: point.x,
+                y: point.y,
+                width: size.width,
+                height: size.height,
+                rank,
+                pinned: id === selectedId || marker.isPopupOpen(),
+              };
+            }),
+          );
 
-      for (const [marker, rank] of rankByMarker) {
-        const visible =
-          showAllLabels ||
-          isPlaceLabelVisible(rank, zoom) ||
-          marker.isPopupOpen();
+      for (const { id, marker } of labelEntries) {
+        const visible = visibleIds === null || visibleIds.has(id);
 
         if (visible && !labels.hasLayer(marker)) labels.addLayer(marker);
         else if (!visible && labels.hasLayer(marker)) labels.removeLayer(marker);
@@ -830,45 +881,53 @@ function AlarmPolygons({
 const RADAR_OPACITY = 0.75;
 
 /**
- * One radar image over fixed bounds. Changing frames loads the next image first and then swaps it in, so the
- * animation doesn't flash empty between frames.
+ * One radar image over fixed bounds. Each frame is loaded first and only then put on the map, so the animation
+ * doesn't flash empty between frames, and a frame that fails to load (the source lists it before the image is
+ * there, or the request drops) leaves the last good frame showing instead of a broken image.
  */
 function RadarOverlay({ frame }: { frame: RadarOverlayFrame }) {
   const map = useMap();
   const overlayRef = useRef<L.ImageOverlay | null>(null);
   const boundsKey = JSON.stringify(frame.bounds);
 
+  // A new source (other bounds or attribution) starts with no image until its first frame loads.
   useEffect(() => {
-    ensurePane(map, FIELD_PANE, FIELD_PANE_Z_INDEX);
-    const overlay = L.imageOverlay(frame.url, JSON.parse(boundsKey) as RadarBounds, {
-      opacity: RADAR_OPACITY,
-      interactive: false,
-      pane: FIELD_PANE,
-      className: "weather-map-radar",
-      attribution: frame.attribution,
-    });
-    overlay.addTo(map);
-    overlayRef.current = overlay;
-
     return () => {
-      map.removeLayer(overlay);
+      if (overlayRef.current) map.removeLayer(overlayRef.current);
       overlayRef.current = null;
     };
-    // The url is swapped in by the effect below; re-creating the overlay would flash.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [boundsKey, frame.attribution, map]);
 
   useEffect(() => {
     let cancelled = false;
     const image = new Image();
     image.onload = () => {
-      if (!cancelled) overlayRef.current?.setUrl(frame.url);
+      if (cancelled) return;
+      if (overlayRef.current) {
+        overlayRef.current.setUrl(frame.url);
+        return;
+      }
+      ensurePane(map, FIELD_PANE, FIELD_PANE_Z_INDEX);
+      const overlay = L.imageOverlay(frame.url, JSON.parse(boundsKey) as RadarBounds, {
+        opacity: RADAR_OPACITY,
+        interactive: false,
+        pane: FIELD_PANE,
+        className: "weather-map-radar",
+        attribution: frame.attribution,
+      });
+      overlay.addTo(map);
+      overlayRef.current = overlay;
+    };
+    image.onerror = () => {
+      if (!cancelled) console.warn("Radar frame failed to load", frame.url);
     };
     image.src = frame.url;
     return () => {
       cancelled = true;
+      image.onload = null;
+      image.onerror = null;
     };
-  }, [frame.url]);
+  }, [boundsKey, frame.attribution, frame.url, map]);
 
   return null;
 }
@@ -1253,7 +1312,7 @@ export function WeatherMap({
       <FitLocations locations={locations} enabled={shouldFitLocations} />
       <InvalidateSizeOnContainerResize />
       {layer === "radar" && radarFrame ? <RadarOverlay frame={radarFrame} /> : null}
-      {layer !== "none" && layer !== "radar" && layer !== "roads" ? (
+      {layer === "temperature" || layer === "wind" || layer === "rain" ? (
         <WeatherFieldLayer locations={fieldLocations ?? locations} layer={layer} />
       ) : null}
       {layer === "wind" ? (
