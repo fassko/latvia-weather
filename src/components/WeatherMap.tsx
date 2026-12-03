@@ -191,14 +191,16 @@ function createLabelIcon(
   layer: MapLayer,
   windUnit: WindUnit,
   clusterSize = 0,
+  clusterLabel = "",
 ): L.DivIcon {
   const chip = labelChipHtml(location, layer, windUnit);
   return L.divIcon({
     className: "weather-map-label",
-    // A chip that stands for nearby hidden places shows how many; tapping the count zooms into them.
+    // A chip that stands for nearby hidden places sits on a stack and shows how many (no "+", which would read as
+    // a temperature); tapping the count zooms into them.
     html:
       clusterSize > 0 && !isDotLayer(layer)
-        ? `<span class="weather-map-label__cluster">${chip}<span class="weather-map-label__count" role="button">+${clusterSize}</span></span>`
+        ? `<span class="weather-map-label__cluster">${chip}<span class="weather-map-label__count" role="button" aria-label="${clusterLabel}" title="${clusterLabel}">${clusterSize}</span></span>`
         : chip,
     // Conditions chips carry an emoji as well as the temperature, so they need a wider hit area.
     iconSize: layer === "conditions" ? [56, 24] : [36, 22],
@@ -613,7 +615,9 @@ function LocationMarkers({
 
         if (visible && (clusterSizes.get(id) ?? 0) !== size) {
           const location = locationsById.get(id);
-          if (location) marker.setIcon(createLabelIcon(location, layer, windUnit, size));
+          if (location) marker.setIcon(
+              createLabelIcon(location, layer, windUnit, size, tMap("clusterPlaces", { count: size })),
+            );
           clusterSizes.set(id, size);
           if (labels.hasLayer(marker)) wireClusterCount(id, marker);
         }

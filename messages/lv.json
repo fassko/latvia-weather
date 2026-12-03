@@ -362,6 +362,7 @@
     "range": "Tagad: no {min}°C līdz {max}°C",
     "loading": "Ielādē karti…",
     "openForecast": "Atvērt prognozi",
+    "clusterPlaces": "{count, plural, zero {Vēl # vietas, pietuvini} one {Vēl # vieta, pietuvini} other {Vēl # vietas, pietuvini}}",
     "wind": "Vējš",
     "today": "Šodien",
     "todayLoading": "Ielādē…",
