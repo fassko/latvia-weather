@@ -236,6 +236,35 @@ body {
   filter: none;
 }
 
+/* A chip standing for a cluster of places: a count badge on its top-right corner. */
+.weather-map-label__cluster {
+  position: relative;
+  display: inline-flex;
+}
+
+.weather-map-label__count {
+  position: absolute;
+  top: -0.5rem;
+  right: -0.6rem;
+  min-width: 1.05rem;
+  padding: 0.12rem 0.24rem;
+  border-radius: 9999px;
+  background: #2563eb;
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.95);
+  cursor: zoom-in;
+}
+
+.dark .weather-map-label__count {
+  background: #3b82f6;
+  box-shadow: 0 0 0 1.5px rgb(15 23 42 / 0.95);
+}
+
 .weather-map .leaflet-popup-content {
   margin: 10px 14px 10px 12px;
   line-height: 1.35;

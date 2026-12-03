@@ -57,6 +57,9 @@ export interface PlaceLabelBox {
 /** Space kept between neighbouring labels, in pixels. */
 export const PLACE_LABEL_GAP_PX = 2;
 
+/** Space kept between clustered labels, in pixels: wide enough that the overview map doesn't fill with chips. */
+export const PLACE_CLUSTER_GAP_PX = 28;
+
 const GRID_CELL_PX = 64;
 
 /**
@@ -124,4 +127,35 @@ export function pickVisiblePlaceLabels(
   }
 
   return visible;
+}
+
+/**
+ * Group places into clusters: the labels {@link pickVisiblePlaceLabels} shows with `gap` stand for their
+ * clusters, and every hidden place joins the cluster of the nearest shown label. Returns the hidden places'
+ * ids for each shown label (empty when it stands alone).
+ */
+export function clusterPlaceLabels(
+  boxes: readonly PlaceLabelBox[],
+  gap = PLACE_CLUSTER_GAP_PX,
+): Map<string, string[]> {
+  const visible = pickVisiblePlaceLabels(boxes, gap);
+  const leaders = boxes.filter((box) => visible.has(box.id));
+  const clusters = new Map<string, string[]>(leaders.map((box) => [box.id, []]));
+
+  for (const box of boxes) {
+    if (visible.has(box.id)) continue;
+
+    let nearest: PlaceLabelBox | null = null;
+    let nearestDistance = Infinity;
+    for (const leader of leaders) {
+      const distance = (leader.x - box.x) ** 2 + (leader.y - box.y) ** 2;
+      if (distance < nearestDistance) {
+        nearest = leader;
+        nearestDistance = distance;
+      }
+    }
+    if (nearest) clusters.get(nearest.id)?.push(box.id);
+  }
+
+  return clusters;
 }
