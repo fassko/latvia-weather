@@ -5,8 +5,7 @@ import {
   LATVIA_FIT_PADDING,
   MOBILE_MAP_MAX_WIDTH,
   isMobileMapWidth,
-  isPlaceLabelVisible,
-  maxLabelRankForZoom,
+  pickVisiblePlaceLabels,
   latviaOverviewForWidth,
 } from "../src/lib/weather/map-view.ts";
 
@@ -37,20 +36,38 @@ describe("map overview helpers", () => {
 });
 
 describe("map place labels", () => {
-  it("shows more ranks as the map zooms in", () => {
-    assert.equal(maxLabelRankForZoom(6), 1);
-    assert.equal(maxLabelRankForZoom(7), 1);
-    assert.equal(maxLabelRankForZoom(8), 2);
-    assert.equal(maxLabelRankForZoom(9), 3);
-    assert.equal(maxLabelRankForZoom(10), 4);
-    assert.equal(maxLabelRankForZoom(11), Number.POSITIVE_INFINITY);
+  const box = (id: string, x: number, y: number, rank?: number | null, pinned = false) => ({
+    id,
+    x,
+    y,
+    width: 40,
+    height: 20,
+    rank,
+    pinned,
+  });
+
+  it("shows every label that doesn't overlap another", () => {
+    const visible = pickVisiblePlaceLabels([box("a", 0, 0, 5), box("b", 100, 0, 5), box("c", 0, 100, 5)]);
+    assert.deepEqual([...visible].toSorted(), ["a", "b", "c"]);
+  });
+
+  it("keeps the bigger place where labels overlap", () => {
+    const visible = pickVisiblePlaceLabels([box("village", 0, 0, 5), box("city", 10, 5, 1)]);
+    assert.deepEqual([...visible], ["city"]);
   });
 
   it("treats an unknown rank as 4", () => {
-    assert.equal(isPlaceLabelVisible(null, 9), false);
-    assert.equal(isPlaceLabelVisible(undefined, 10), true);
-    assert.equal(isPlaceLabelVisible(0, 6), true);
-    assert.equal(isPlaceLabelVisible(5, 10), false);
-    assert.equal(isPlaceLabelVisible(5, 11), true);
+    assert.deepEqual([...pickVisiblePlaceLabels([box("unknown", 0, 0, null), box("town", 5, 0, 3)])], ["town"]);
+    assert.deepEqual([...pickVisiblePlaceLabels([box("unknown", 0, 0, null), box("village", 5, 0, 5)])], ["unknown"]);
+  });
+
+  it("always shows pinned labels first", () => {
+    const visible = pickVisiblePlaceLabels([box("riga", 0, 0, 0), box("selected", 5, 0, 5, true)]);
+    assert.deepEqual([...visible], ["selected"]);
+  });
+
+  it("keeps a gap between neighbours", () => {
+    assert.equal(pickVisiblePlaceLabels([box("a", 0, 0, 1), box("b", 41, 0, 2)]).size, 1);
+    assert.equal(pickVisiblePlaceLabels([box("a", 0, 0, 1), box("b", 43, 0, 2)]).size, 2);
   });
 });

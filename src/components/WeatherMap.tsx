@@ -44,7 +44,8 @@ import {
   LATVIA_CENTER,
   DEFAULT_PLACE_RANK,
   MOBILE_DEFAULT_ZOOM,
-  isPlaceLabelVisible,
+  pickVisiblePlaceLabels,
+  type PlaceLabelBox,
   latviaOverviewForWidth,
 } from "@/lib/weather/map-view";
 import { resolveMapTiles } from "@/lib/weather/map-tiles";
@@ -162,6 +163,22 @@ function labelChipHtml(
   const fg = temperatureTextColor(location.temperature);
   const temp = formatMapTemperatureLabel(location.temperature);
   return `<span class="weather-map-label__chip" style="background:${bg};color:${fg}">${temp}</span>`;
+}
+
+const EMOJI_PATTERN = /\p{Extended_Pictographic}/u;
+
+/** Rough on-screen size of a place's chip, for deciding which chips overlap. */
+function labelBoxSize(html: string, layer: MapLayer): { width: number; height: number } {
+  if (layer === "none" || layer === "radar" || layer === "roads") {
+    return { width: 12, height: 12 };
+  }
+
+  const text = html.replace(/<[^>]+>/g, "").replace(/\uFE0F/g, "");
+  let width = 12; // padding and ring
+  for (const char of text) {
+    width += EMOJI_PATTERN.test(char) ? 17 : 7;
+  }
+  return { width, height: layer === "conditions" ? 24 : 22 };
 }
 
 function createLabelIcon(
@@ -422,7 +439,7 @@ async function fillTodayBrief(
   }
 }
 
-/** Open a place's popup, showing its label first if its rank hides it at this zoom. */
+/** Open a place's popup, showing its label first if a neighbour hides it at this zoom. */
 function openLabelPopup(labels: L.LayerGroup, marker: L.Marker) {
   if (!labels.hasLayer(marker)) labels.addLayer(marker);
   marker.openPopup();
@@ -459,7 +476,13 @@ function LocationMarkers({
   useEffect(() => {
     const labels = L.layerGroup();
     const markersById: MarkersById = new Map();
-    const rankByMarker = new Map<L.Marker, number | null | undefined>();
+    const labelEntries: Array<{
+      id: string;
+      marker: L.Marker;
+      latLng: L.LatLng;
+      rank: number | null | undefined;
+      size: { width: number; height: number };
+    }> = [];
 
     for (const location of locations) {
       if (!Number.isFinite(location.lat) || !Number.isFinite(location.lon)) {
@@ -507,18 +530,39 @@ function LocationMarkers({
         { maxWidth: 280, className: "weather-map-popup-pane" },
       );
 
-      rankByMarker.set(marker, location.rank);
+      labelEntries.push({
+        id: location.id,
+        marker,
+        latLng: marker.getLatLng(),
+        rank: location.rank,
+        size: labelBoxSize(labelChipHtml(location, layer, windUnit), layer),
+      });
       markersById.set(location.id, marker);
     }
 
+    // Show every chip that fits without overlapping, bigger places first. Positions are in pixels at this zoom,
+    // so panning doesn't change the result and it's only worked out again when the zoom changes.
     function syncLabels() {
       const zoom = map.getZoom();
+      const visibleIds = showAllLabels
+        ? null
+        : pickVisiblePlaceLabels(
+            labelEntries.map(({ id, marker, latLng, rank, size }): PlaceLabelBox => {
+              const point = map.project(latLng, zoom);
+              return {
+                id,
+                x: point.x,
+                y: point.y,
+                width: size.width,
+                height: size.height,
+                rank,
+                pinned: id === selectedId || marker.isPopupOpen(),
+              };
+            }),
+          );
 
-      for (const [marker, rank] of rankByMarker) {
-        const visible =
-          showAllLabels ||
-          isPlaceLabelVisible(rank, zoom) ||
-          marker.isPopupOpen();
+      for (const { id, marker } of labelEntries) {
+        const visible = visibleIds === null || visibleIds.has(id);
 
         if (visible && !labels.hasLayer(marker)) labels.addLayer(marker);
         else if (!visible && labels.hasLayer(marker)) labels.removeLayer(marker);
