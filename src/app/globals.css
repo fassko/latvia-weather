@@ -142,7 +142,8 @@ body {
   pointer-events: none;
 }
 
-.weather-map-label {
+/* Leaflet's stylesheet sets `display: block` on markers; outrank it so chips and dots centre on the place. */
+.leaflet-marker-icon.weather-map-label {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1351,7 +1352,7 @@ body {
 }
 
 /* Road weather (Latvijas Valsts ceļi): surface temperature chips and camera markers */
-.road-weather-marker {
+.leaflet-marker-icon.road-weather-marker {
   display: flex;
   align-items: center;
   justify-content: center;

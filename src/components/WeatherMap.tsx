@@ -881,45 +881,53 @@ function AlarmPolygons({
 const RADAR_OPACITY = 0.75;
 
 /**
- * One radar image over fixed bounds. Changing frames loads the next image first and then swaps it in, so the
- * animation doesn't flash empty between frames.
+ * One radar image over fixed bounds. Each frame is loaded first and only then put on the map, so the animation
+ * doesn't flash empty between frames, and a frame that fails to load (the source lists it before the image is
+ * there, or the request drops) leaves the last good frame showing instead of a broken image.
  */
 function RadarOverlay({ frame }: { frame: RadarOverlayFrame }) {
   const map = useMap();
   const overlayRef = useRef<L.ImageOverlay | null>(null);
   const boundsKey = JSON.stringify(frame.bounds);
 
+  // A new source (other bounds or attribution) starts with no image until its first frame loads.
   useEffect(() => {
-    ensurePane(map, FIELD_PANE, FIELD_PANE_Z_INDEX);
-    const overlay = L.imageOverlay(frame.url, JSON.parse(boundsKey) as RadarBounds, {
-      opacity: RADAR_OPACITY,
-      interactive: false,
-      pane: FIELD_PANE,
-      className: "weather-map-radar",
-      attribution: frame.attribution,
-    });
-    overlay.addTo(map);
-    overlayRef.current = overlay;
-
     return () => {
-      map.removeLayer(overlay);
+      if (overlayRef.current) map.removeLayer(overlayRef.current);
       overlayRef.current = null;
     };
-    // The url is swapped in by the effect below; re-creating the overlay would flash.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [boundsKey, frame.attribution, map]);
 
   useEffect(() => {
     let cancelled = false;
     const image = new Image();
     image.onload = () => {
-      if (!cancelled) overlayRef.current?.setUrl(frame.url);
+      if (cancelled) return;
+      if (overlayRef.current) {
+        overlayRef.current.setUrl(frame.url);
+        return;
+      }
+      ensurePane(map, FIELD_PANE, FIELD_PANE_Z_INDEX);
+      const overlay = L.imageOverlay(frame.url, JSON.parse(boundsKey) as RadarBounds, {
+        opacity: RADAR_OPACITY,
+        interactive: false,
+        pane: FIELD_PANE,
+        className: "weather-map-radar",
+        attribution: frame.attribution,
+      });
+      overlay.addTo(map);
+      overlayRef.current = overlay;
+    };
+    image.onerror = () => {
+      if (!cancelled) console.warn("Radar frame failed to load", frame.url);
     };
     image.src = frame.url;
     return () => {
       cancelled = true;
+      image.onload = null;
+      image.onerror = null;
     };
-  }, [frame.url]);
+  }, [boundsKey, frame.attribution, frame.url, map]);
 
   return null;
 }
