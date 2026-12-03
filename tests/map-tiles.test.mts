@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  CARTO_DARK_TILE_URL,
   CARTO_TILE_ATTRIBUTION,
   CARTO_VOYAGER_TILE_URL,
   OSM_FRANCE_TILE_ATTRIBUTION,
@@ -20,6 +21,14 @@ describe("resolveMapTiles", () => {
     const tiles = resolveMapTiles("dark", {});
     assert.equal(tiles.provider, "osm-fr");
     assert.equal(tiles.url, OSM_FRANCE_TILE_URL);
+    assert.equal(tiles.invertInDark, true);
+  });
+
+  it("uses CARTO Dark Matter in dark mode without CSS invert", () => {
+    const tiles = resolveMapTiles("dark", { NEXT_PUBLIC_CARTO_API_KEY: "k" });
+    assert.equal(tiles.provider, "carto");
+    assert.equal(tiles.url, `${CARTO_DARK_TILE_URL}?key=k`);
+    assert.equal(tiles.invertInDark, false);
   });
 
   it("ignores blank CARTO keys and still uses OSM France", () => {

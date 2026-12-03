@@ -155,7 +155,7 @@ describe("rain layer", () => {
 });
 
 describe("map layer in the URL", () => {
-  it("parses the layer and defaults to temperature", () => {
+  it("parses the layer and defaults to conditions", () => {
     assert.equal(parseMapLayer("wind"), "wind");
     assert.equal(parseMapLayer("rain"), "rain");
     assert.equal(parseMapLayer("none"), "none");
@@ -163,17 +163,18 @@ describe("map layer in the URL", () => {
     assert.equal(parseMapLayer("conditions"), "conditions");
     assert.equal(parseMapLayer(["rain", "wind"]), "rain");
     assert.equal(parseMapLayer("temperature"), "temperature");
-    assert.equal(parseMapLayer("snow"), "temperature");
-    assert.equal(parseMapLayer(undefined), "temperature");
-    assert.equal(parseMapLayer(null), "temperature");
+    assert.equal(parseMapLayer("snow"), "conditions");
+    assert.equal(parseMapLayer(undefined), "conditions");
+    assert.equal(parseMapLayer(null), "conditions");
   });
 
   it("writes the layer and keeps other parameters", () => {
     assert.equal(mapLayerSearch("?alarms=0", "wind"), "?alarms=0&layer=wind");
     assert.equal(mapLayerSearch("?layer=wind&alarms=0", "rain"), "?layer=rain&alarms=0");
-    assert.equal(mapLayerSearch("?layer=rain", "temperature"), "");
+    assert.equal(mapLayerSearch("?layer=rain", "conditions"), "");
     assert.equal(mapLayerSearch("", "none"), "?layer=none");
-    assert.equal(mapLayerSearch("", "temperature"), "");
-    assert.equal(mapLayerSearch("?alarms=0", "conditions"), "?alarms=0&layer=conditions");
+    assert.equal(mapLayerSearch("", "conditions"), "");
+    assert.equal(mapLayerSearch("", "temperature"), "?layer=temperature");
+    assert.equal(mapLayerSearch("?alarms=0", "temperature"), "?alarms=0&layer=temperature");
   });
 });

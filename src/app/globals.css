@@ -71,13 +71,18 @@ body {
   background: #dbe4ee;
 }
 
-.weather-map .leaflet-tile-pane {
+.weather-map .weather-map-basemap {
   /* OSM / Voyager light tiles — bump contrast for map reading. */
   filter: brightness(0.94) contrast(1.18) saturate(1.18);
 }
 
-.dark .weather-map .leaflet-tile-pane {
-  /* Invert the light basemap for dark mode (keeps road/label contrast). */
+.dark .weather-map .weather-map-basemap {
+  /* Lift CARTO Dark Matter off near-black so land, sea and roads read. */
+  filter: brightness(1.9) contrast(0.85) saturate(1.2);
+}
+
+.dark .weather-map .weather-map-basemap--invert {
+  /* Light-only tiles (OSM France, custom): invert for dark mode. */
   filter: invert(1) hue-rotate(180deg) brightness(1.12) contrast(0.98) saturate(0.95);
 }
 
@@ -473,10 +478,13 @@ body {
 }
 
 .dark .weather-map-layer-toggle__button[data-active="true"] {
-  color: #fef3c7;
+  /* Light mode's pale amber fill would hide the pale icon — use a dark amber. */
+  background: #451a03;
+  color: #fcd34d;
 }
 
 .dark .weather-map-layer-toggle__button[data-active="true"]:hover {
+  background: #78350f;
   color: #fde68a;
 }
 
