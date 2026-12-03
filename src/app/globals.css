@@ -77,8 +77,8 @@ body {
 }
 
 .dark .weather-map .weather-map-basemap {
-  /* CARTO Dark Matter is already dark — show it as designed. */
-  filter: none;
+  /* Lift CARTO Dark Matter off near-black so land, sea and roads read. */
+  filter: brightness(1.9) contrast(0.85) saturate(1.2);
 }
 
 .dark .weather-map .weather-map-basemap--invert {
