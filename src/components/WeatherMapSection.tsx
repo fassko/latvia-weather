@@ -415,8 +415,17 @@ function ForecastTimeControl({
 
 function layerLabelKey(
   layer: MapLayer,
-): "layerTemperature" | "layerWind" | "layerRain" | "layerRadar" | "layerRoads" | "layerNone" {
+):
+  | "layerTemperature"
+  | "layerConditions"
+  | "layerWind"
+  | "layerRain"
+  | "layerRadar"
+  | "layerRoads"
+  | "layerNone" {
   switch (layer) {
+    case "conditions":
+      return "layerConditions";
     case "wind":
       return "layerWind";
     case "rain":
@@ -625,7 +634,8 @@ function LayerLegend({
   const tMap = useTranslations("map");
   const windUnit = useWindUnit();
 
-  if (layer === "none") return null;
+  // Conditions shows emoji on the places themselves, so like "none" it has no colour scale.
+  if (layer === "none" || layer === "conditions") return null;
 
   if (layer === "roads") return <RoadLegend />;
 

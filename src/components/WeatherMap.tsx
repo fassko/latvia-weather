@@ -136,6 +136,12 @@ function labelChipHtml(
     return `<span class="weather-map-label__dot"></span>`;
   }
 
+  if (layer === "conditions") {
+    const emoji = getConditionEmoji(location.iconCode);
+    const temp = formatMapTemperatureLabel(location.temperature);
+    return `<span class="weather-map-label__chip weather-map-label__chip--conditions"><span class="weather-map-label__emoji" aria-hidden="true">${emoji}</span>${temp}</span>`;
+  }
+
   if (layer === "wind") {
     const rgb = windFieldColor(location.windSpeed);
     const speed = formatWindSpeed(location.windSpeed, windUnit, 0);
@@ -166,8 +172,9 @@ function createLabelIcon(
   return L.divIcon({
     className: "weather-map-label",
     html: labelChipHtml(location, layer, windUnit),
-    iconSize: [36, 22],
-    iconAnchor: [18, 11],
+    // Conditions chips carry an emoji as well as the temperature, so they need a wider hit area.
+    iconSize: layer === "conditions" ? [56, 24] : [36, 22],
+    iconAnchor: layer === "conditions" ? [28, 12] : [18, 11],
     popupAnchor: [0, -10],
   });
 }
@@ -1253,7 +1260,7 @@ export function WeatherMap({
       <FitLocations locations={locations} enabled={shouldFitLocations} />
       <InvalidateSizeOnContainerResize />
       {layer === "radar" && radarFrame ? <RadarOverlay frame={radarFrame} /> : null}
-      {layer !== "none" && layer !== "radar" && layer !== "roads" ? (
+      {layer === "temperature" || layer === "wind" || layer === "rain" ? (
         <WeatherFieldLayer locations={fieldLocations ?? locations} layer={layer} />
       ) : null}
       {layer === "wind" ? (
