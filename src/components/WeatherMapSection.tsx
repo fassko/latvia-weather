@@ -20,6 +20,7 @@ import {
 import { filterLocationsByFavoriteIds } from "@/lib/weather/filter-favorite-locations";
 import { MOBILE_MAP_MAX_WIDTH } from "@/lib/weather/map-view";
 import {
+  DEFAULT_MAP_LAYER,
   MAP_LAYERS,
   mapLayerSearch,
   type MapLayer,
@@ -723,7 +724,7 @@ export function WeatherMapSection({
   selectedId,
   focusLocationId,
   initialShowAlarms = true,
-  initialLayer = "temperature",
+  initialLayer = DEFAULT_MAP_LAYER,
 }: WeatherMapSectionProps) {
   const tMap = useTranslations("map");
   const [layer, setLayer] = useState<MapLayer>(initialLayer);

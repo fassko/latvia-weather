@@ -57,7 +57,7 @@ import {
   rgbToHex,
   textColorOn,
 } from "@/lib/weather/map-field";
-import type { MapLayer } from "@/lib/weather/map-layer";
+import { DEFAULT_MAP_LAYER, type MapLayer } from "@/lib/weather/map-layer";
 import type { RadarBounds } from "@/lib/weather/radar";
 import {
   TEMPERATURE_FIELD_OPACITY,
@@ -451,7 +451,7 @@ function LocationMarkers({
   selectedId,
   focusLocationId,
   showAllLabels = false,
-  layer = "temperature",
+  layer = DEFAULT_MAP_LAYER,
   markersByIdRef,
   labelsRef,
 }: Pick<
@@ -1259,7 +1259,7 @@ export function WeatherMap({
   fitToLocations = false,
   fieldLocations,
   showAllLabels = false,
-  layer = "temperature",
+  layer = DEFAULT_MAP_LAYER,
   radarFrame,
   onRoadWeatherStatusChange,
 }: WeatherMapProps) {
