@@ -6,6 +6,7 @@ import {
   MOBILE_MAP_MAX_WIDTH,
   isMobileMapWidth,
   pickVisiblePlaceLabels,
+  clusterPlaceLabels,
   latviaOverviewForWidth,
 } from "../src/lib/weather/map-view.ts";
 
@@ -69,5 +70,19 @@ describe("map place labels", () => {
   it("keeps a gap between neighbours", () => {
     assert.equal(pickVisiblePlaceLabels([box("a", 0, 0, 1), box("b", 41, 0, 2)]).size, 1);
     assert.equal(pickVisiblePlaceLabels([box("a", 0, 0, 1), box("b", 43, 0, 2)]).size, 2);
+  });
+
+  it("adds hidden places to the nearest shown label's cluster", () => {
+    const clusters = clusterPlaceLabels(
+      [box("riga", 0, 0, 0), box("jurmala", 30, 0, 2), box("cesis", 300, 0, 2), box("valmiera", 320, 10, 3)],
+      28,
+    );
+    assert.deepEqual(Object.fromEntries(clusters), { riga: ["jurmala"], cesis: ["valmiera"] });
+  });
+
+  it("clusters with a wider gap than plain label collision", () => {
+    const boxes = [box("a", 0, 0, 1), box("b", 60, 0, 2)];
+    assert.equal(pickVisiblePlaceLabels(boxes).size, 2);
+    assert.deepEqual(Object.fromEntries(clusterPlaceLabels(boxes, 28)), { a: ["b"] });
   });
 });

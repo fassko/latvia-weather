@@ -44,7 +44,7 @@ import {
   LATVIA_CENTER,
   DEFAULT_PLACE_RANK,
   MOBILE_DEFAULT_ZOOM,
-  pickVisiblePlaceLabels,
+  clusterPlaceLabels,
   type PlaceLabelBox,
   latviaOverviewForWidth,
 } from "@/lib/weather/map-view";
@@ -128,12 +128,17 @@ function forecastHref(locale: string, locationId: string, locationName: string):
   );
 }
 
+/** Layers that mark places with a plain dot rather than a weather chip. */
+function isDotLayer(layer: MapLayer): boolean {
+  return layer === "none" || layer === "radar" || layer === "roads";
+}
+
 function labelChipHtml(
   location: WeatherLocationPoint,
   layer: MapLayer,
   windUnit: WindUnit,
 ): string {
-  if (layer === "none" || layer === "radar" || layer === "roads") {
+  if (isDotLayer(layer)) {
     return `<span class="weather-map-label__dot"></span>`;
   }
 
@@ -169,7 +174,7 @@ const EMOJI_PATTERN = /\p{Extended_Pictographic}/u;
 
 /** Rough on-screen size of a place's chip, for deciding which chips overlap. */
 function labelBoxSize(html: string, layer: MapLayer): { width: number; height: number } {
-  if (layer === "none" || layer === "radar" || layer === "roads") {
+  if (isDotLayer(layer)) {
     return { width: 12, height: 12 };
   }
 
@@ -185,10 +190,16 @@ function createLabelIcon(
   location: WeatherLocationPoint,
   layer: MapLayer,
   windUnit: WindUnit,
+  clusterSize = 0,
 ): L.DivIcon {
+  const chip = labelChipHtml(location, layer, windUnit);
   return L.divIcon({
     className: "weather-map-label",
-    html: labelChipHtml(location, layer, windUnit),
+    // A chip that stands for nearby hidden places shows how many; tapping the count zooms into them.
+    html:
+      clusterSize > 0 && !isDotLayer(layer)
+        ? `<span class="weather-map-label__cluster">${chip}<span class="weather-map-label__count" role="button">+${clusterSize}</span></span>`
+        : chip,
     // Conditions chips carry an emoji as well as the temperature, so they need a wider hit area.
     iconSize: layer === "conditions" ? [56, 24] : [36, 22],
     iconAnchor: layer === "conditions" ? [28, 12] : [18, 11],
@@ -540,13 +551,47 @@ function LocationMarkers({
       markersById.set(location.id, marker);
     }
 
-    // Show every chip that fits without overlapping, bigger places first. Positions are in pixels at this zoom,
-    // so panning doesn't change the result and it's only worked out again when the zoom changes.
+    const entriesById = new Map(labelEntries.map((entry) => [entry.id, entry]));
+    const locationsById = new Map(locations.map((location) => [location.id, location]));
+    const clusterSizes = new Map<string, number>();
+    let clusterMembers = new Map<string, string[]>();
+
+    /** Zoom so a cluster's places spread out, instead of opening the leader's pop-up. */
+    function zoomIntoCluster(id: string) {
+      const members = clusterMembers.get(id) ?? [];
+      const points = [id, ...members]
+        .map((memberId) => entriesById.get(memberId)?.latLng)
+        .filter((latLng): latLng is L.LatLng => latLng !== undefined);
+      if (points.length < 2) return;
+      const bounds = L.latLngBounds(points);
+      const zoom = Math.min(
+        Math.max(map.getBoundsZoom(bounds, false, L.point(80, 80)), map.getZoom() + 1),
+        map.getMaxZoom(),
+      );
+      map.flyTo(bounds.getCenter(), zoom, { duration: 0.5 });
+    }
+
+    function wireClusterCount(id: string, marker: L.Marker) {
+      const count = marker.getElement()?.querySelector<HTMLElement>(".weather-map-label__count");
+      if (!count) return;
+      L.DomEvent.on(count, "click", (event) => {
+        L.DomEvent.stop(event);
+        zoomIntoCluster(id);
+      });
+    }
+
+    for (const { id, marker } of labelEntries) {
+      marker.on("add", () => wireClusterCount(id, marker));
+    }
+
+    // Group places into clusters, bigger places leading: a chip shows for each cluster, with a count of the
+    // places it hides. Positions are in pixels at this zoom, so panning doesn't change the result and it's only
+    // worked out again when the zoom changes.
     function syncLabels() {
       const zoom = map.getZoom();
-      const visibleIds = showAllLabels
-        ? null
-        : pickVisiblePlaceLabels(
+      clusterMembers = showAllLabels
+        ? new Map(labelEntries.map(({ id }) => [id, []]))
+        : clusterPlaceLabels(
             labelEntries.map(({ id, marker, latLng, rank, size }): PlaceLabelBox => {
               const point = map.project(latLng, zoom);
               return {
@@ -562,7 +607,16 @@ function LocationMarkers({
           );
 
       for (const { id, marker } of labelEntries) {
-        const visible = visibleIds === null || visibleIds.has(id);
+        const members = clusterMembers.get(id);
+        const visible = members !== undefined;
+        const size = members?.length ?? 0;
+
+        if (visible && (clusterSizes.get(id) ?? 0) !== size) {
+          const location = locationsById.get(id);
+          if (location) marker.setIcon(createLabelIcon(location, layer, windUnit, size));
+          clusterSizes.set(id, size);
+          if (labels.hasLayer(marker)) wireClusterCount(id, marker);
+        }
 
         if (visible && !labels.hasLayer(marker)) labels.addLayer(marker);
         else if (!visible && labels.hasLayer(marker)) labels.removeLayer(marker);
