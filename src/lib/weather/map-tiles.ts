@@ -21,6 +21,9 @@ export const OSM_FRANCE_TILE_URL =
 export const CARTO_VOYAGER_TILE_URL =
   "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png";
 
+export const CARTO_DARK_TILE_URL =
+  "https://{s}.basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}{r}.png";
+
 export const OSM_FRANCE_TILE_ATTRIBUTION =
   '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://www.openstreetmap.fr/">OSM France</a>';
 
@@ -33,6 +36,8 @@ export type MapTileConfig = {
   url: string;
   attribution: string;
   provider: MapTileProvider;
+  /** True when the tiles are light-only and dark mode must CSS-invert them. */
+  invertInDark: boolean;
 };
 
 type TileEnv = {
@@ -47,10 +52,20 @@ function trimEnv(value: string | undefined): string | undefined {
   return trimmed ? trimmed : undefined;
 }
 
+/**
+ * Next only inlines literal `process.env.NEXT_PUBLIC_*` reads into client
+ * bundles, so list each one here instead of passing `process.env` around.
+ */
+const PUBLIC_TILE_ENV: TileEnv = {
+  NEXT_PUBLIC_CARTO_API_KEY: process.env.NEXT_PUBLIC_CARTO_API_KEY,
+  NEXT_PUBLIC_MAP_TILE_URL: process.env.NEXT_PUBLIC_MAP_TILE_URL,
+  NEXT_PUBLIC_MAP_TILE_ATTRIBUTION: process.env.NEXT_PUBLIC_MAP_TILE_ATTRIBUTION,
+};
+
 /** Resolve the basemap tile layer from public env (build-time for Next). */
 export function resolveMapTiles(
-  _theme: MapTheme = "light",
-  env: TileEnv | NodeJS.ProcessEnv = process.env,
+  theme: MapTheme = "light",
+  env: TileEnv = PUBLIC_TILE_ENV,
 ): MapTileConfig {
   const customUrl = trimEnv(env.NEXT_PUBLIC_MAP_TILE_URL);
   if (customUrl) {
@@ -60,15 +75,18 @@ export function resolveMapTiles(
         trimEnv(env.NEXT_PUBLIC_MAP_TILE_ATTRIBUTION) ??
         OSM_FRANCE_TILE_ATTRIBUTION,
       provider: "custom",
+      invertInDark: true,
     };
   }
 
   const cartoKey = trimEnv(env.NEXT_PUBLIC_CARTO_API_KEY);
   if (cartoKey) {
+    const base = theme === "dark" ? CARTO_DARK_TILE_URL : CARTO_VOYAGER_TILE_URL;
     return {
-      url: `${CARTO_VOYAGER_TILE_URL}?key=${encodeURIComponent(cartoKey)}`,
+      url: `${base}?key=${encodeURIComponent(cartoKey)}`,
       attribution: CARTO_TILE_ATTRIBUTION,
       provider: "carto",
+      invertInDark: false,
     };
   }
 
@@ -76,5 +94,6 @@ export function resolveMapTiles(
     url: OSM_FRANCE_TILE_URL,
     attribution: OSM_FRANCE_TILE_ATTRIBUTION,
     provider: "osm-fr",
+    invertInDark: true,
   };
 }

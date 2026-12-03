@@ -86,7 +86,7 @@ const FIELD_PANE_Z_INDEX = 350;
 const WIND_ARROWS_PANE = "windArrowsPane";
 const WIND_ARROWS_PANE_Z_INDEX = 450;
 
-/** Colorful OSM/Voyager tiles; dark mode uses CSS invert on the tile pane. */
+/** CARTO Voyager / Dark Matter when keyed; otherwise OSM tiles CSS-inverted in dark mode. */
 function mapTilesForTheme(theme: Theme) {
   return resolveMapTiles(theme);
 }
@@ -1306,6 +1306,11 @@ export function WeatherMap({
         key={`${theme}-${mapTiles.provider}`}
         attribution={mapTiles.attribution}
         url={mapTiles.url}
+        className={
+          mapTiles.invertInDark
+            ? "weather-map-basemap weather-map-basemap--invert"
+            : "weather-map-basemap"
+        }
         maxZoom={19}
       />
       <FitLatvia enabled={!focusLocationId && !shouldFitLocations} />
