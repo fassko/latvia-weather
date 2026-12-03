@@ -478,10 +478,13 @@ body {
 }
 
 .dark .weather-map-layer-toggle__button[data-active="true"] {
-  color: #fef3c7;
+  /* Light mode's pale amber fill would hide the pale icon — use a dark amber. */
+  background: #451a03;
+  color: #fcd34d;
 }
 
 .dark .weather-map-layer-toggle__button[data-active="true"]:hover {
+  background: #78350f;
   color: #fde68a;
 }
 
