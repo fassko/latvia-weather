@@ -474,6 +474,7 @@
     "alarmsToggle": "Warnings layer",
     "loading": "Loading map…",
     "openForecast": "Open forecast",
+    "clusterPlaces": "{count, plural, one {# more place here, zoom in} other {# more places here, zoom in}}",
     "wind": "Wind",
     "today": "Today",
     "todayLoading": "Loading…",

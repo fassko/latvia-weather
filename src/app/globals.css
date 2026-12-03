@@ -236,10 +236,20 @@ body {
   filter: none;
 }
 
-/* A chip standing for a cluster of places: a count badge on its top-right corner. */
+/* A chip standing for a cluster of places: drawn as a stack of chips, with a count badge on its top-right corner. */
 .weather-map-label__cluster {
   position: relative;
   display: inline-flex;
+  border-radius: 0.45rem;
+  box-shadow:
+    3px 3px 0 -1px rgb(255 255 255 / 0.85),
+    3px 3px 0 0 rgb(15 23 42 / 0.25);
+}
+
+.dark .weather-map-label__cluster {
+  box-shadow:
+    3px 3px 0 -1px rgb(15 23 42 / 0.94),
+    3px 3px 0 0.5px rgb(248 250 252 / 0.7);
 }
 
 .weather-map-label__count {
