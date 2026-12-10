@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useState, type PointerEvent } from "react";
 import { useTranslations } from "next-intl";
 import { METRIC_TEXT_CLASS_NAMES } from "@/lib/weather/metric-styles";
 import { formatOptionalPercent } from "@/lib/weather/optional-metrics";
@@ -233,76 +233,137 @@ function DailyTrendGraph({
     coordinates.length > 1
       ? `${line}L${coordinates[coordinates.length - 1][0].toFixed(1)} ${TREND_HEIGHT}L${coordinates[0][0].toFixed(1)} ${TREND_HEIGHT}Z`
       : "";
+  const [hoverIndex, setHoverIndex] = useState<number | null>(null);
+  const hovered = hoverIndex === null ? null : points[hoverIndex];
+
+  // Mouse only: on touch a tap opens the day, which already lists every hour.
+  function handlePointerMove(event: PointerEvent<HTMLDivElement>) {
+    if (event.pointerType !== "mouse" || points.length === 0) return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const hour = ((event.clientX - bounds.left) / bounds.width) * 24;
+    let nearest = 0;
+    points.forEach((point, index) => {
+      if (Math.abs(point.hour - hour) < Math.abs(points[nearest].hour - hour)) {
+        nearest = index;
+      }
+    });
+    setHoverIndex(nearest);
+  }
+
+  const hoverLeft = hovered ? (x(hovered.hour) / TREND_WIDTH) * 100 : 0;
+  const hoverTop = hovered ? (y(hovered.temperature) / TREND_HEIGHT) * 100 : 0;
+  // Keep the label inside the row at the start and end of the day.
+  const labelShift = hoverLeft < 15 ? "0%" : hoverLeft > 85 ? "-100%" : "-50%";
 
   return (
-    <svg
-      viewBox={`0 0 ${TREND_WIDTH} ${TREND_HEIGHT}`}
-      preserveAspectRatio="none"
-      className="h-8 w-0 min-w-0 flex-1 overflow-visible sm:h-10"
-      aria-hidden="true"
+    <div
+      className="relative h-8 w-0 min-w-0 flex-1 sm:h-10"
+      onPointerMove={handlePointerMove}
+      onPointerLeave={() => setHoverIndex(null)}
     >
-      <defs>
-        {/* User-space units: a flat line has a zero-height bounding box. */}
-        <linearGradient
-          id={fillId}
-          gradientUnits="userSpaceOnUse"
+      <svg
+        viewBox={`0 0 ${TREND_WIDTH} ${TREND_HEIGHT}`}
+        preserveAspectRatio="none"
+        className="absolute inset-0 h-full w-full overflow-visible"
+        aria-hidden="true"
+      >
+        <defs>
+          {/* User-space units: a flat line has a zero-height bounding box. */}
+          <linearGradient
+            id={fillId}
+            gradientUnits="userSpaceOnUse"
+            x1="0"
+            y1="0"
+            x2="0"
+            y2={TREND_HEIGHT}
+          >
+            <stop offset="0%" stopColor="#f97316" stopOpacity="0.22" />
+            <stop offset="100%" stopColor="#f97316" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <line
           x1="0"
-          y1="0"
-          x2="0"
-          y2={TREND_HEIGHT}
-        >
-          <stop offset="0%" stopColor="#f97316" stopOpacity="0.22" />
-          <stop offset="100%" stopColor="#f97316" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <line
-        x1="0"
-        y1={TREND_HEIGHT - 0.5}
-        x2={TREND_WIDTH}
-        y2={TREND_HEIGHT - 0.5}
-        className="stroke-slate-200 dark:stroke-slate-700"
-        strokeWidth="1"
-        vectorEffect="non-scaling-stroke"
-      />
-      {points.map((point, index) => {
-        if (point.precipitation <= 0) return null;
-        // Each bar spans until the next reading, so 3- and 6-hourly days don't become slivers.
-        const next = points[index + 1]?.hour ?? Math.min(24, point.hour + 1);
-        const left = x(point.hour);
-        const width = Math.max(1, x(next) - left - 0.5);
-        const height = Math.max(
-          2,
-          Math.min(point.precipitation / precipitationPeak, 1) *
-            TREND_HEIGHT *
-            TREND_RAIN_SHARE,
-        );
-        return (
-          <rect
-            key={point.hour}
-            x={left}
-            y={TREND_HEIGHT - height}
-            width={width}
-            height={height}
-            className="fill-sky-400/30 dark:fill-sky-400/25"
+          y1={TREND_HEIGHT - 0.5}
+          x2={TREND_WIDTH}
+          y2={TREND_HEIGHT - 0.5}
+          className="stroke-slate-200 dark:stroke-slate-700"
+          strokeWidth="1"
+          vectorEffect="non-scaling-stroke"
+        />
+        {points.map((point, index) => {
+          if (point.precipitation <= 0) return null;
+          // Each bar spans until the next reading, so 3- and 6-hourly days don't become slivers.
+          const next = points[index + 1]?.hour ?? Math.min(24, point.hour + 1);
+          const left = x(point.hour);
+          const width = Math.max(1, x(next) - left - 0.5);
+          const height = Math.max(
+            2,
+            Math.min(point.precipitation / precipitationPeak, 1) *
+              TREND_HEIGHT *
+              TREND_RAIN_SHARE,
+          );
+          return (
+            <rect
+              key={point.hour}
+              x={left}
+              y={TREND_HEIGHT - height}
+              width={width}
+              height={height}
+              className="fill-sky-400/30 dark:fill-sky-400/25"
+            />
+          );
+        })}
+        {coordinates.length > 1 ? (
+          <g className="text-orange-500 dark:text-orange-400">
+            <path d={area} fill={`url(#${fillId})`} />
+            <path
+              d={line}
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              vectorEffect="non-scaling-stroke"
+            />
+          </g>
+        ) : null}
+      </svg>
+      {hovered ? (
+        <>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 w-px bg-slate-400/60 dark:bg-slate-500/60"
+            style={{ left: `${hoverLeft}%` }}
           />
-        );
-      })}
-      {coordinates.length > 1 ? (
-        <g className="text-orange-500 dark:text-orange-400">
-          <path d={area} fill={`url(#${fillId})`} />
-          <path
-            d={line}
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            vectorEffect="non-scaling-stroke"
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-orange-500 ring-2 ring-white dark:bg-orange-400 dark:ring-slate-900"
+            style={{ left: `${hoverLeft}%`, top: `${hoverTop}%` }}
           />
-        </g>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-full z-10 mb-1.5 flex items-center gap-2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs font-medium text-white tabular-nums shadow-md dark:bg-slate-100 dark:text-slate-900"
+            style={{ left: `${hoverLeft}%`, transform: `translateX(${labelShift})` }}
+          >
+            <span className="text-slate-300 dark:text-slate-500">{formatTrendHour(hovered.hour)}</span>
+            <span className="text-orange-300 dark:text-orange-600">
+              {Math.round(hovered.temperature)}°C
+            </span>
+            <span className="text-sky-300 dark:text-sky-600">
+              {hovered.precipitation.toFixed(1)} mm
+            </span>
+          </span>
+        </>
       ) : null}
-    </svg>
+    </div>
   );
+}
+
+function formatTrendHour(hour: number): string {
+  const totalMinutes = Math.round(hour * 60);
+  const hours = Math.floor(totalMinutes / 60) % 24;
+  const minutes = totalMinutes % 60;
+  return `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}`;
 }
 
 function asDate(value: Date | string): Date {
