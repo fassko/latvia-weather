@@ -14,6 +14,16 @@ import {
   rainFieldLegendPosition,
 } from "../src/lib/weather/rain-field.ts";
 import {
+  formatSnowDepth,
+  hasAnySnowCover,
+  hasSnowData,
+  SNOW_FIELD_STOPS,
+  snowChip,
+  snowFieldAlpha,
+  snowFieldColor,
+  snowFieldLegendPosition,
+} from "../src/lib/weather/snow-field.ts";
+import {
   WIND_FIELD_STOPS,
   windArrowLength,
   windArrowRotation,
@@ -154,6 +164,55 @@ describe("rain layer", () => {
   });
 });
 
+describe("snow layer", () => {
+  it("matches every colour stop and clamps at the ends", () => {
+    for (const stop of SNOW_FIELD_STOPS) {
+      assert.deepEqual(snowFieldColor(stop.value), hexToRgb(stop.color));
+    }
+    assert.deepEqual(snowFieldColor(0), hexToRgb("#e0f2fe"));
+    assert.deepEqual(snowFieldColor(200), hexToRgb("#c084fc"));
+  });
+
+  it("leaves bare ground transparent and fades a dusting", () => {
+    assert.equal(snowFieldAlpha(0, 1), 0);
+    assert.equal(snowFieldAlpha(0.4, 1), 0);
+    assert.equal(snowFieldAlpha(Number.NaN, 1), 0);
+    assert.ok(Math.abs(snowFieldAlpha(1, 1) - 0.55) < 1e-9);
+    assert.equal(snowFieldAlpha(30, 0.5), 0.5);
+  });
+
+  it("places legend ticks in order", () => {
+    assert.equal(snowFieldLegendPosition(0.5), 0);
+    assert.equal(snowFieldLegendPosition(80), 1);
+    assert.ok(snowFieldLegendPosition(5) < snowFieldLegendPosition(20));
+  });
+
+  it("formats depth like LVĢMC", () => {
+    assert.equal(formatSnowDepth(0.13), "0.1 cm");
+    assert.equal(formatSnowDepth(0.86), "0.9 cm");
+    assert.equal(formatSnowDepth(0.97), "1 cm");
+    assert.equal(formatSnowDepth(1.26), "1 cm");
+    assert.equal(formatSnowDepth(12.6), "13 cm");
+    assert.equal(formatSnowDepth(null), null);
+    assert.equal(formatSnowDepth(undefined), null);
+  });
+
+  it("labels depth, bare ground and missing data", () => {
+    assert.deepEqual(snowChip({ snowCoverCm: 4.2 }), { kind: "depth", text: "4 cm", cm: 4.2 });
+    assert.deepEqual(snowChip({ snowCoverCm: 0.04 }), { kind: "none", text: "0" });
+    assert.deepEqual(snowChip({ snowCoverCm: 0 }), { kind: "none", text: "0" });
+    assert.deepEqual(snowChip({ snowCoverCm: null }), { kind: "unknown", text: "—" });
+    assert.deepEqual(snowChip({}), { kind: "unknown", text: "—" });
+  });
+
+  it("notices when nowhere has snow cover or no depth is known", () => {
+    assert.equal(hasAnySnowCover([{ snowCoverCm: 0 }, { snowCoverCm: 0.4 }, {}]), false);
+    assert.equal(hasAnySnowCover([{ snowCoverCm: 0 }, { snowCoverCm: 0.5 }]), true);
+    assert.equal(hasSnowData([{ snowCoverCm: null }, {}]), false);
+    assert.equal(hasSnowData([{ snowCoverCm: 0 }]), true);
+  });
+});
+
 describe("map layer in the URL", () => {
   it("parses the layer and defaults to conditions", () => {
     assert.equal(parseMapLayer("wind"), "wind");
@@ -163,7 +222,8 @@ describe("map layer in the URL", () => {
     assert.equal(parseMapLayer("conditions"), "conditions");
     assert.equal(parseMapLayer(["rain", "wind"]), "rain");
     assert.equal(parseMapLayer("temperature"), "temperature");
-    assert.equal(parseMapLayer("snow"), "conditions");
+    assert.equal(parseMapLayer("snow"), "snow");
+    assert.equal(parseMapLayer("hail"), "conditions");
     assert.equal(parseMapLayer(undefined), "conditions");
     assert.equal(parseMapLayer(null), "conditions");
   });

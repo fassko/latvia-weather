@@ -754,4 +754,30 @@ test("getLocationPoints uses data.gov.lv values for the requested hour", async (
   assert.equal(points.length, 1);
   assert.equal(points[0].temperature, 19);
   assert.equal(points[0].iconCode, "1101");
+  assert.equal(points[0].snowCoverCm, null);
+});
+
+test("getLocationPoints reads LVĢMC snow depth", async () => {
+  const time = new Date("2026-12-10T18:00:00.000Z");
+  const base = {
+    nosaukums: "Rīga",
+    novads: "Rīga",
+    lat: "56.95",
+    lon: "24.10",
+    temperatura: "-1",
+    veja_atrums: "2",
+    veja_virziens: "180",
+    laika_apstaklu_ikona: "1601",
+  };
+  globalThis.fetch = async () =>
+    Response.json([
+      { ...base, punkts: "P269", sniegs: "12.4" },
+      { ...base, punkts: "P28", nosaukums: "Ainaži", sniegs: null },
+      { ...base, punkts: "P100", nosaukums: "Liepāja", sniegs: "-0.01" },
+    ]);
+
+  const points = await getLocationPoints(time);
+  assert.equal(points.find((point) => point.id === "P269")?.snowCoverCm, 12.4);
+  assert.equal(points.find((point) => point.id === "P28")?.snowCoverCm, null);
+  assert.equal(points.find((point) => point.id === "P100")?.snowCoverCm, 0);
 });

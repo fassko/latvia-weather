@@ -76,6 +76,12 @@ import {
   rainFieldAlpha,
   rainFieldColor,
 } from "@/lib/weather/rain-field";
+import {
+  SNOW_FIELD_OPACITY,
+  snowChip,
+  snowFieldAlpha,
+  snowFieldColor,
+} from "@/lib/weather/snow-field";
 import "leaflet/dist/leaflet.css";
 
 const LOCATE_ZOOM = 11;
@@ -164,6 +170,15 @@ function labelChipHtml(
     return `<span class="weather-map-label__chip weather-map-label__chip--muted">${chip.text}</span>`;
   }
 
+  if (layer === "snow") {
+    const chip = snowChip(location);
+    if (chip.kind === "depth") {
+      const rgb = snowFieldColor(chip.cm);
+      return `<span class="weather-map-label__chip" style="background:${rgbToHex(rgb)};color:${textColorOn(rgb)}">${chip.text}</span>`;
+    }
+    return `<span class="weather-map-label__chip weather-map-label__chip--muted">${chip.text}</span>`;
+  }
+
   const bg = temperatureMarkerColor(location.temperature);
   const fg = temperatureTextColor(location.temperature);
   const temp = formatMapTemperatureLabel(location.temperature);
@@ -226,6 +241,7 @@ function createPopupContent(
     formatGusts: (speed: string) => string;
     formatRainNow: (amount: string) => string;
     formatRainChanceNow: (chance: number) => string;
+    formatSnowCover: (depth: string) => string;
   },
   windUnit: WindUnit,
 ): HTMLElement {
@@ -291,6 +307,14 @@ function createPopupContent(
         ? labels.formatRainNow(rain.mm.toFixed(1))
         : labels.formatRainChanceNow(Math.round(location.precipitationProbability ?? 0));
     root.appendChild(rainLine);
+  }
+
+  const snow = snowChip(location);
+  if (snow.kind === "depth") {
+    const snowLine = document.createElement("p");
+    snowLine.className = "weather-map-popup__rain";
+    snowLine.textContent = labels.formatSnowCover(snow.text);
+    root.appendChild(snowLine);
   }
 
   const today = document.createElement("p");
@@ -537,6 +561,7 @@ function LocationMarkers({
               formatRainNow: (amount) => tMap("rainNow", { amount }),
               formatRainChanceNow: (chance) =>
                 tMap("rainChanceNow", { chance }),
+              formatSnowCover: (depth) => tMap("snowCoverNow", { depth }),
             },
             windUnit,
           ),
@@ -711,6 +736,12 @@ function fieldPixel(
     return [...rainFieldColor(value), alpha];
   }
 
+  if (layer === "snow") {
+    const alpha = snowFieldAlpha(value, fadeAlpha);
+    if (alpha <= 0) return null;
+    return [...snowFieldColor(value), alpha];
+  }
+
   const color =
     layer === "wind" ? windFieldColor(value) : temperatureFieldColor(value);
   return [...color, fadeAlpha];
@@ -724,6 +755,8 @@ function fieldValue(
       return (location) => location.windSpeed;
     case "rain":
       return (location) => location.precipitation;
+    case "snow":
+      return (location) => location.snowCoverCm;
     default:
       return (location) => location.temperature;
   }
@@ -735,6 +768,8 @@ function fieldOpacity(layer: MapLayer): number {
       return WIND_FIELD_OPACITY;
     case "rain":
       return RAIN_FIELD_OPACITY;
+    case "snow":
+      return SNOW_FIELD_OPACITY;
     default:
       return TEMPERATURE_FIELD_OPACITY;
   }
@@ -1375,7 +1410,7 @@ export function WeatherMap({
       <FitLocations locations={locations} enabled={shouldFitLocations} />
       <InvalidateSizeOnContainerResize />
       {layer === "radar" && radarFrame ? <RadarOverlay frame={radarFrame} /> : null}
-      {layer === "temperature" || layer === "wind" || layer === "rain" ? (
+      {layer === "temperature" || layer === "wind" || layer === "rain" || layer === "snow" ? (
         <WeatherFieldLayer locations={fieldLocations ?? locations} layer={layer} />
       ) : null}
       {layer === "wind" ? (

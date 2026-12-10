@@ -179,6 +179,7 @@ export async function getDataGovLocationPoints(time: Date): Promise<WeatherLocat
       windGust: numeric(values, 6) ?? 0,
       precipitation: numeric(values, 7) ?? 0,
       precipitationProbability: null,
+      snowCoverCm: null,
       iconCode: String(required(values, 1)),
       rank: null,
       source: "data.gov.lv" as const,

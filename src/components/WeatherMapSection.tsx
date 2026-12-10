@@ -41,6 +41,13 @@ import {
   rainFieldGradientCss,
   rainFieldLegendPosition,
 } from "@/lib/weather/rain-field";
+import {
+  hasAnySnowCover,
+  hasSnowData,
+  SNOW_LEGEND_TICKS_CM,
+  snowFieldGradientCss,
+  snowFieldLegendPosition,
+} from "@/lib/weather/snow-field";
 import { useWindUnit } from "@/lib/weather/use-wind-unit";
 import {
   radarLegend,
@@ -421,6 +428,7 @@ function layerLabelKey(
   | "layerConditions"
   | "layerWind"
   | "layerRain"
+  | "layerSnow"
   | "layerRadar"
   | "layerRoads"
   | "layerNone" {
@@ -431,6 +439,8 @@ function layerLabelKey(
       return "layerWind";
     case "rain":
       return "layerRain";
+    case "snow":
+      return "layerSnow";
     case "radar":
       return "layerRadar";
     case "roads":
@@ -701,6 +711,20 @@ function LayerLegend({
     );
   }
 
+  if (layer === "snow") {
+    return (
+      <MapLegend
+        title={tMap("legendSnow")}
+        description={tMap("legendSnowScale")}
+        gradient={snowFieldGradientCss()}
+        ticks={SNOW_LEGEND_TICKS_CM.map((cm) => ({
+          label: String(cm),
+          position: snowFieldLegendPosition(cm),
+        }))}
+      />
+    );
+  }
+
   return (
     <MapLegend
       title={tMap("legend")}
@@ -780,6 +804,14 @@ export function WeatherMapSection({
     hasCachedForecast &&
     !showFavoritesEmpty &&
     !hasAnyRain(allDisplayLocations);
+  const snowNote =
+    layer === "snow" && hasCachedForecast && !showFavoritesEmpty
+      ? !hasSnowData(allDisplayLocations)
+        ? tMap("noSnowData")
+        : !hasAnySnowCover(allDisplayLocations)
+          ? tMap("noSnow")
+          : null
+      : null;
 
   useEffect(() => {
     mobileMapHeightRef.current = mobileMapHeightPx;
@@ -1066,6 +1098,11 @@ export function WeatherMapSection({
         {showNoRain ? (
           <p className="weather-map-note" role="status">
             {tMap("noRain")}
+          </p>
+        ) : null}
+        {snowNote ? (
+          <p className="weather-map-note" role="status">
+            {snowNote}
           </p>
         ) : null}
       </div>
