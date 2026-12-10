@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { useTranslations } from "next-intl";
 import { METRIC_TEXT_CLASS_NAMES } from "@/lib/weather/metric-styles";
 import { formatOptionalPercent } from "@/lib/weather/optional-metrics";
@@ -23,6 +23,12 @@ export interface SerializableSunTimes {
   sunset: string;
 }
 
+export interface DailyTrendPoint {
+  hour: number;
+  temperature: number;
+  precipitation: number;
+}
+
 export interface DailyForecastDayRow {
   dayKey: string;
   weekday: string;
@@ -31,8 +37,8 @@ export interface DailyForecastDayRow {
   isToday: boolean;
   low: number;
   high: number;
-  barLeft: number;
-  barWidth: number;
+  /** Hour of the Latvia day (0–24) with that hour's temperature and precipitation. */
+  trend: DailyTrendPoint[];
   iconCode: string;
   precipMm: number;
   rainChance: number | null;
@@ -63,6 +69,18 @@ export function DailyForecastAccordion({
   const t = useTranslations("dailyList");
   const [openDayKeys, setOpenDayKeys] = useState<string[]>([]);
   const fadedBefore = fadedBeforeIso ? new Date(fadedBeforeIso) : undefined;
+  // One scale for every day, so a warmer or wetter day reads that way next to the others.
+  const trendTemperatures = days.flatMap((day) => [
+    day.low,
+    day.high,
+    ...day.trend.map((point) => point.temperature),
+  ]);
+  const rangeLow = Math.min(...trendTemperatures);
+  const rangeHigh = Math.max(...trendTemperatures);
+  const precipitationPeak = Math.max(
+    1,
+    ...days.flatMap((day) => day.trend.map((point) => point.precipitation)),
+  );
 
   function toggleDay(dayKey: string) {
     setOpenDayKeys((prev) =>
@@ -129,12 +147,12 @@ export function DailyForecastAccordion({
                     <span className="w-8 shrink-0 text-right text-sm text-slate-400 tabular-nums dark:text-slate-500">
                       {day.low}°C
                     </span>
-                    <div className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700">
-                      <div
-                        className="absolute inset-y-0 rounded-full bg-gradient-to-r from-lime-400 to-green-500"
-                        style={{ left: `${day.barLeft}%`, width: `${day.barWidth}%` }}
-                      />
-                    </div>
+                    <DailyTrendGraph
+                      points={day.trend}
+                      rangeLow={rangeLow}
+                      rangeHigh={rangeHigh}
+                      precipitationPeak={precipitationPeak}
+                    />
                     <span className="w-8 shrink-0 text-left text-sm font-semibold text-slate-900 tabular-nums dark:text-slate-100">
                       {day.high}°C
                     </span>
@@ -176,6 +194,102 @@ export function DailyForecastAccordion({
         })}
       </ul>
     </section>
+  );
+}
+
+const TREND_WIDTH = 240;
+const TREND_HEIGHT = 32;
+const TREND_INSET = 2.5;
+
+/**
+ * A day's hourly temperature line over its precipitation bars, on a
+ * midnight-to-midnight axis so today's partial day lines up with full ones.
+ * Mirrors the mini graph in the iOS and Android apps.
+ */
+function DailyTrendGraph({
+  points,
+  rangeLow,
+  rangeHigh,
+  precipitationPeak,
+}: {
+  points: DailyTrendPoint[];
+  rangeLow: number;
+  rangeHigh: number;
+  precipitationPeak: number;
+}) {
+  const gradientId = useId();
+  const span = Math.max(1, rangeHigh - rangeLow);
+  const x = (hour: number) => Math.min(Math.max(hour / 24, 0), 1) * TREND_WIDTH;
+  const y = (temperature: number) =>
+    TREND_INSET +
+    (1 - (temperature - rangeLow) / span) * (TREND_HEIGHT - TREND_INSET * 2);
+  const linePoints = points
+    .map((point) => `${x(point.hour).toFixed(1)},${y(point.temperature).toFixed(1)}`)
+    .join(" ");
+
+  return (
+    <svg
+      viewBox={`0 0 ${TREND_WIDTH} ${TREND_HEIGHT}`}
+      preserveAspectRatio="none"
+      className="h-7 w-0 min-w-0 flex-1 overflow-visible sm:h-9"
+      aria-hidden="true"
+    >
+      <defs>
+        {/* User-space units: a flat line has a zero-height bounding box. */}
+        <linearGradient
+          id={gradientId}
+          gradientUnits="userSpaceOnUse"
+          x1="0"
+          y1="0"
+          x2="0"
+          y2={TREND_HEIGHT}
+        >
+          <stop offset="0%" stopColor="#f97316" />
+          <stop offset="100%" stopColor="#facc15" />
+        </linearGradient>
+      </defs>
+      {/* Faint baseline and a midday tick for orientation. */}
+      <path
+        d={`M0 ${TREND_HEIGHT - 0.5}H${TREND_WIDTH}M${x(12)} ${TREND_HEIGHT}V${TREND_HEIGHT - 4}`}
+        className="stroke-slate-300 dark:stroke-slate-600"
+        strokeWidth="1"
+        vectorEffect="non-scaling-stroke"
+        fill="none"
+      />
+      {points.map((point, index) => {
+        if (point.precipitation <= 0) return null;
+        // Each bar spans until the next reading, so 3- and 6-hourly days don't become slivers.
+        const next = points[index + 1]?.hour ?? Math.min(24, point.hour + 1);
+        const left = x(point.hour);
+        const width = Math.max(1.5, x(next) - left - 1);
+        const height = Math.max(
+          1.5,
+          Math.min(point.precipitation / precipitationPeak, 1) * TREND_HEIGHT,
+        );
+        return (
+          <rect
+            key={point.hour}
+            x={left}
+            y={TREND_HEIGHT - height}
+            width={width}
+            height={height}
+            rx="1"
+            className="fill-sky-400/60 dark:fill-sky-400/50"
+          />
+        );
+      })}
+      {points.length > 1 ? (
+        <polyline
+          points={linePoints}
+          fill="none"
+          stroke={`url(#${gradientId})`}
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          vectorEffect="non-scaling-stroke"
+        />
+      ) : null}
+    </svg>
   );
 }
 
