@@ -110,7 +110,7 @@ export function DailyForecastAccordion({
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => toggleDay(day.dayKey)}
-                  className="flex w-full cursor-pointer list-none items-center gap-3 rounded-xl px-3 py-3 text-left transition-colors hover:bg-slate-50 sm:gap-4 dark:hover:bg-slate-800/60"
+                  className="flex w-full cursor-pointer list-none items-center gap-3 rounded-xl px-3 py-4 text-left transition-colors hover:bg-slate-50 sm:gap-4 dark:hover:bg-slate-800/60"
                 >
                   <ChevronIcon open={isOpen} />
                   <div className="w-14 shrink-0 sm:w-16">
@@ -257,7 +257,7 @@ function DailyTrendGraph({
 
   return (
     <div
-      className="relative h-8 w-0 min-w-0 flex-1 sm:h-10"
+      className="relative h-10 w-0 min-w-0 flex-1 sm:h-12"
       onPointerMove={handlePointerMove}
       onPointerLeave={() => setHoverIndex(null)}
     >
