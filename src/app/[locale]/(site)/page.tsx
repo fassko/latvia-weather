@@ -26,6 +26,7 @@ import {
   getHourlyForecast,
   getLocationPoints,
   getWeatherWarnings,
+  mergeForecastLocation,
 } from "@/lib/weather/fetch";
 import { getLocationCookie } from "@/lib/weather/location-cookie.server";
 import { getSourceCaption } from "@/lib/weather/source-caption";
@@ -228,7 +229,13 @@ export default async function Home({ params, searchParams }: HomeProps) {
   let data;
 
   try {
-    data = await getHourlyForecast(locationId);
+    // The hourly feed has no coordinates; the station list fills them in for
+    // sunrise/sunset, the climate comparison and structured data.
+    const [forecast, locations] = await Promise.all([
+      getHourlyForecast(locationId),
+      getLocationPoints().catch(() => []),
+    ]);
+    data = mergeForecastLocation(forecast, locations);
   } catch (error) {
     const message = error instanceof Error ? error.message : t("loadWeatherData");
     return <ForecastError message={message} />;
