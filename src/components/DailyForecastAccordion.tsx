@@ -198,8 +198,10 @@ export function DailyForecastAccordion({
 }
 
 const TREND_WIDTH = 240;
-const TREND_HEIGHT = 32;
-const TREND_INSET = 2.5;
+const TREND_HEIGHT = 40;
+const TREND_INSET = 4;
+/** Rain stays in the lower part so it reads as a backdrop, not a second chart. */
+const TREND_RAIN_SHARE = 0.55;
 
 /**
  * A day's hourly temperature line over its precipitation bars, on a
@@ -217,54 +219,62 @@ function DailyTrendGraph({
   rangeHigh: number;
   precipitationPeak: number;
 }) {
-  const gradientId = useId();
+  const fillId = useId();
   const span = Math.max(1, rangeHigh - rangeLow);
   const x = (hour: number) => Math.min(Math.max(hour / 24, 0), 1) * TREND_WIDTH;
   const y = (temperature: number) =>
     TREND_INSET +
     (1 - (temperature - rangeLow) / span) * (TREND_HEIGHT - TREND_INSET * 2);
-  const linePoints = points
-    .map((point) => `${x(point.hour).toFixed(1)},${y(point.temperature).toFixed(1)}`)
-    .join(" ");
+  const coordinates = points.map((point) => [x(point.hour), y(point.temperature)] as const);
+  const line = coordinates
+    .map(([px, py], index) => `${index === 0 ? "M" : "L"}${px.toFixed(1)} ${py.toFixed(1)}`)
+    .join("");
+  const area =
+    coordinates.length > 1
+      ? `${line}L${coordinates[coordinates.length - 1][0].toFixed(1)} ${TREND_HEIGHT}L${coordinates[0][0].toFixed(1)} ${TREND_HEIGHT}Z`
+      : "";
 
   return (
     <svg
       viewBox={`0 0 ${TREND_WIDTH} ${TREND_HEIGHT}`}
       preserveAspectRatio="none"
-      className="h-7 w-0 min-w-0 flex-1 overflow-visible sm:h-9"
+      className="h-8 w-0 min-w-0 flex-1 overflow-visible sm:h-10"
       aria-hidden="true"
     >
       <defs>
         {/* User-space units: a flat line has a zero-height bounding box. */}
         <linearGradient
-          id={gradientId}
+          id={fillId}
           gradientUnits="userSpaceOnUse"
           x1="0"
           y1="0"
           x2="0"
           y2={TREND_HEIGHT}
         >
-          <stop offset="0%" stopColor="#f97316" />
-          <stop offset="100%" stopColor="#facc15" />
+          <stop offset="0%" stopColor="#f97316" stopOpacity="0.22" />
+          <stop offset="100%" stopColor="#f97316" stopOpacity="0" />
         </linearGradient>
       </defs>
-      {/* Faint baseline and a midday tick for orientation. */}
-      <path
-        d={`M0 ${TREND_HEIGHT - 0.5}H${TREND_WIDTH}M${x(12)} ${TREND_HEIGHT}V${TREND_HEIGHT - 4}`}
-        className="stroke-slate-300 dark:stroke-slate-600"
+      <line
+        x1="0"
+        y1={TREND_HEIGHT - 0.5}
+        x2={TREND_WIDTH}
+        y2={TREND_HEIGHT - 0.5}
+        className="stroke-slate-200 dark:stroke-slate-700"
         strokeWidth="1"
         vectorEffect="non-scaling-stroke"
-        fill="none"
       />
       {points.map((point, index) => {
         if (point.precipitation <= 0) return null;
         // Each bar spans until the next reading, so 3- and 6-hourly days don't become slivers.
         const next = points[index + 1]?.hour ?? Math.min(24, point.hour + 1);
         const left = x(point.hour);
-        const width = Math.max(1.5, x(next) - left - 1);
+        const width = Math.max(1, x(next) - left - 0.5);
         const height = Math.max(
-          1.5,
-          Math.min(point.precipitation / precipitationPeak, 1) * TREND_HEIGHT,
+          2,
+          Math.min(point.precipitation / precipitationPeak, 1) *
+            TREND_HEIGHT *
+            TREND_RAIN_SHARE,
         );
         return (
           <rect
@@ -273,21 +283,23 @@ function DailyTrendGraph({
             y={TREND_HEIGHT - height}
             width={width}
             height={height}
-            rx="1"
-            className="fill-sky-400/60 dark:fill-sky-400/50"
+            className="fill-sky-400/30 dark:fill-sky-400/25"
           />
         );
       })}
-      {points.length > 1 ? (
-        <polyline
-          points={linePoints}
-          fill="none"
-          stroke={`url(#${gradientId})`}
-          strokeWidth="1.75"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          vectorEffect="non-scaling-stroke"
-        />
+      {coordinates.length > 1 ? (
+        <g className="text-orange-500 dark:text-orange-400">
+          <path d={area} fill={`url(#${fillId})`} />
+          <path
+            d={line}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
+          />
+        </g>
       ) : null}
     </svg>
   );
