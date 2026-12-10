@@ -41,6 +41,9 @@ export interface DailyForecastDayRow {
   trend: DailyTrendPoint[];
   iconCode: string;
   precipMm: number;
+  /** Strongest wind of the day in m/s, with the direction it blows from. */
+  maxWindSpeed: number;
+  maxWindDirection: number;
   rainChance: number | null;
   sunriseLabel: string | null;
   sunsetLabel: string | null;
@@ -67,6 +70,7 @@ export function DailyForecastAccordion({
   fadedBeforeIso,
 }: DailyForecastAccordionProps) {
   const t = useTranslations("dailyList");
+  const tWind = useTranslations("wind");
   const [openDayKeys, setOpenDayKeys] = useState<string[]>([]);
   const fadedBefore = fadedBeforeIso ? new Date(fadedBeforeIso) : undefined;
   // One scale for every day, so a warmer or wetter day reads that way next to the others.
@@ -158,12 +162,25 @@ export function DailyForecastAccordion({
                     </span>
                   </div>
 
-                  <span
-                    className="flex w-12 shrink-0 items-center justify-end gap-0.5 text-xs text-sky-600 tabular-nums dark:text-sky-400"
-                    aria-label={day.rainChance === null ? undefined : t("rainChance", { value: day.rainChance })}
-                  >
-                    <RainChanceIcon />
-                    <span aria-hidden="true">{formatOptionalPercent(day.rainChance)}</span>
+                  {/* Rain chance over the day's strongest wind, like the mobile apps. */}
+                  <span className="flex w-16 shrink-0 flex-col items-end gap-1.5 text-xs tabular-nums">
+                    <span
+                      className="flex items-center gap-0.5 text-sky-600 dark:text-sky-400"
+                      aria-label={day.rainChance === null ? undefined : t("rainChance", { value: day.rainChance })}
+                    >
+                      <RainChanceIcon />
+                      <span aria-hidden="true">{formatOptionalPercent(day.rainChance)}</span>
+                    </span>
+                    <span
+                      className={`flex items-center gap-1 whitespace-nowrap ${METRIC_TEXT_CLASS_NAMES.wind}`}
+                      aria-label={t("maxWind", {
+                        speed: formatWindSpeed(day.maxWindSpeed, windUnit, 0),
+                        direction: tWind(`directions.${getWindDirection(day.maxWindDirection)}`),
+                      })}
+                    >
+                      <span aria-hidden="true">{formatWindSpeed(day.maxWindSpeed, windUnit, 0)}</span>
+                      <WindArrow degrees={day.maxWindDirection} />
+                    </span>
                   </span>
                   {day.sunriseLabel && day.sunsetLabel ? (
                     <span className="hidden shrink-0 items-center gap-1.5 text-[11px] font-medium tabular-nums text-amber-700 sm:flex dark:text-amber-300">

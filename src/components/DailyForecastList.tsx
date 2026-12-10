@@ -78,6 +78,8 @@ export async function DailyForecastList({
       }),
       iconCode: summary.representativeIconCode,
       precipMm: summary.totalPrecipitation,
+      maxWindSpeed: summary.maxWindSpeed,
+      maxWindDirection: summary.windDirectionAtMaxWind,
       rainChance: summary.maxPrecipitationProbability === null
         ? null : Math.round(summary.maxPrecipitationProbability),
       sunriseLabel: sunTimes ? formatLatviaTime(sunTimes.sunrise, "HH:mm") : null,

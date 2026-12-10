@@ -621,7 +621,8 @@
   "dailyList": {
     "title": "10 dienu prognoze",
     "today": "Šodien",
-    "rainChance": "Lietus iespēja {value}%"
+    "rainChance": "Lietus iespēja {value}%",
+    "maxWind": "Stiprākais vējš {speed}, {direction}"
   },
   "nearbyPlaces": {
     "nearbyTitle": "Tuvākās vietas",
