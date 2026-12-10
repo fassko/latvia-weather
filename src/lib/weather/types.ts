@@ -64,7 +64,7 @@ export interface WeatherPointForecastRaw {
   laika_apstaklu_ikona: string;
   spiediens: string;
   sajutu_temperatura: string;
-  sniegs: string;
+  sniegs: string | null;
   makoni: string;
   nokrisnu_varbutiba: string;
   uvi_indekss: string;
@@ -82,6 +82,8 @@ export interface WeatherLocationPoint extends WeatherLocation {
   precipitation?: number;
   /** Percent, or null when the source doesn't have it. */
   precipitationProbability?: number | null;
+  /** LVĢMC `sniegs`: snow depth on the ground (cm), or null when the source doesn't have it. */
+  snowCoverCm?: number | null;
   /** LVĢMC's place ranking: 0 is Rīga, 1 the other big cities, up to 5 for villages. Null when unknown. */
   rank?: number | null;
   source?: "data.gov.lv";

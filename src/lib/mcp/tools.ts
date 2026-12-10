@@ -68,7 +68,7 @@ export function registerMcpTools(server: McpServer) {
 
   server.tool(
     "get_forecast",
-    'Get hourly weather forecast for a location. Use punkts ID (e.g. "P269" for Rīga). Dates in response are ISO 8601 strings.',
+    'Get hourly weather forecast for a location. Use punkts ID (e.g. "P269" for Rīga). Dates in response are ISO 8601 strings. In each hour, snow is snowfall during that hour (cm) and snowCoverCm is snow depth on the ground (cm); never add snowCoverCm up across hours.',
     { punkts: z.string() },
     async ({ punkts }) => {
       if (!isValidLocationId(punkts)) {

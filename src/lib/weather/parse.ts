@@ -32,6 +32,15 @@ function parseNullableNumber(value: string | null | undefined): number | null {
 }
 
 /**
+ * LVĢMC `sniegs` (snow depth on the ground, cm). The model sometimes gives a
+ * tiny negative depth such as -0.01 on bare ground, so it's clamped to 0.
+ */
+export function parseSnowDepth(value: string | null | undefined): number | null {
+  const cm = parseNullableNumber(value);
+  return cm === null ? null : Math.max(0, cm);
+}
+
+/**
  * Cover changes below this are LVĢMC rounding noise (e.g. 0.12 → 0.13 cm under
  * an overcast sky), not snowfall.
  */
@@ -57,7 +66,7 @@ export function parseHourlyForecast(
   raw: HourlyForecastRaw,
   time = parseLaiks(raw.laiks),
 ): HourlyForecast {
-  const snowCoverCm = parseNullableNumber(raw.sniegs);
+  const snowCoverCm = parseSnowDepth(raw.sniegs);
   return {
     time,
     temperature: parseNumber(raw.temperatura),

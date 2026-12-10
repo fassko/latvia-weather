@@ -10,6 +10,7 @@ import {
 } from "@/lib/weather/metric-descriptors";
 import { getWindDirection } from "@/lib/weather/parse";
 import { formatOptionalPercent } from "@/lib/weather/optional-metrics";
+import { snowChip } from "@/lib/weather/snow-field";
 import type { SunTimesByDay } from "@/lib/weather/sun";
 import { formatLatviaTime, getLatviaDayKey } from "@/lib/weather/timezone";
 import { formatWindSpeed } from "@/lib/weather/wind-units";
@@ -27,7 +28,8 @@ interface MetricCardsProps {
   sunTimesByDay: SunTimesByDay;
 }
 
-const MOBILE_PRIMARY_ORDER = ["feels", "wind", "rain", "uv", "humidity"] as const;
+// Snow cover only exists when there is snow on the ground, and then it matters more than UV.
+const MOBILE_PRIMARY_ORDER = ["feels", "wind", "rain", "snow", "uv", "humidity"] as const;
 
 export async function MetricCards({ forecasts, sunTimesByDay }: MetricCardsProps) {
   const t = await getTranslations("metrics");
@@ -87,6 +89,17 @@ export async function MetricCards({ forecasts, sunTimesByDay }: MetricCardsProps
       sub: current.cloudCover === null ? "" : t(`cloudBand.${getCloudBandKey(current.cloudCover)}`),
     },
   ];
+
+  const snow = snowChip(current);
+  if (snow.kind === "depth") {
+    cards.push({
+      key: "snow",
+      label: t("snowCover"),
+      icon: <SnowIcon />,
+      value: snow.text,
+      sub: t("snowOnGround"),
+    });
+  }
 
   if (sunTimes) {
     cards.push(
@@ -227,6 +240,14 @@ function RainIcon() {
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={iconClass} aria-hidden="true">
       <path d="M7 15a4.5 4.5 0 0 1-.5-8.97A6 6 0 0 1 18 7a3.5 3.5 0 0 1 0 7" />
       <path d="M8 18.5 7 20M12 18.5 11 20M16 18.5 15 20" />
+    </svg>
+  );
+}
+
+function SnowIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={iconClass} aria-hidden="true">
+      <path d="M12 2v20M4.5 6.5l15 11M19.5 6.5l-15 11M9.5 3.5 12 6l2.5-2.5M9.5 20.5 12 18l2.5 2.5" />
     </svg>
   );
 }

@@ -1,6 +1,11 @@
 import { LOCATION_POINT_IDS } from "./locations";
 import { getDataGovHourlyForecast, getDataGovLocationPoints } from "./data-gov";
-import { parseHourlyForecasts, parseLaiks, parseNumber } from "./parse";
+import {
+  parseHourlyForecasts,
+  parseLaiks,
+  parseNumber,
+  parseSnowDepth,
+} from "./parse";
 import { formatLaiks } from "./timezone";
 import type {
   HourlyForecastRaw,
@@ -126,6 +131,7 @@ export async function getLocationPoints(time?: Date): Promise<WeatherLocationPoi
         windGust: parseNumber(point.brazmas),
         precipitation: parseNumber(point.nokrisni_1h),
         precipitationProbability: parseNumber(point.nokrisnu_varbutiba),
+        snowCoverCm: parseSnowDepth(point.sniegs),
         iconCode: point.laika_apstaklu_ikona,
         rank: Number.isFinite(point.svars) ? point.svars : null,
       }))

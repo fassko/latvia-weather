@@ -105,10 +105,26 @@ Deployed on [Vercel](https://vercel.com). Production URL: [latvia-weather.com](h
 | --- | --- |
 | `GET /api/weather` | Hourly forecast for a `punkts` / `location` id |
 | `GET /api/locations` | All forecast locations with current conditions |
+| `GET /api/map-weather` | All forecast locations for one forecast hour (`offsetHours` 0–72) |
 | `GET /api/historical` | Last complete month vs climate normals for a point |
 | `GET /api/alarms` | Active LVĢMC weather alarms/warnings |
 | `GET /api/road-weather` | Road weather stations and traffic cameras (Latvijas Valsts ceļi) |
 | `GET /api/road-weather/image/{station\|camera}-{id}` | Latest photo from one station or camera (JPEG) |
+
+### Snow depth
+
+Snow depth is LVĢMC's `sniegs` value: centimetres of snow lying on the ground, not snowfall.
+
+| Endpoint | Field | Meaning |
+| --- | --- | --- |
+| `GET /api/weather` | `forecasts[].snowCoverCm` | Snow depth on the ground (cm) for that hour |
+| `GET /api/weather` | `forecasts[].snow` | Snowfall during that hour (cm): the rise in snow depth since the previous hour |
+| `GET /api/locations` | `[].snowCoverCm` | Snow depth (cm) now at each place |
+| `GET /api/map-weather` | `locations[].snowCoverCm` | Snow depth (cm) at each place for that forecast hour |
+
+`snowCoverCm` is `null` when the source has no snow depth. That happens on the data.gov.lv fallback. The value
+repeats every hour, so never add it up. To match LVĢMC, show one decimal under 1 cm (`0.4 cm`) and whole
+centimetres from 1 cm (`12 cm`). The map's snow layer colour stops are in `src/lib/weather/snow-field.ts`.
 
 ### Road weather
 
