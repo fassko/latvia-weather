@@ -15,6 +15,7 @@ import {
   formatLatviaTime,
   getLatviaDayKey,
   getLatviaStartOfHour,
+  getLatviaWallClock,
 } from "@/lib/weather/timezone";
 import { getWindUnitsCookie } from "@/lib/weather/wind-units-cookie.server";
 import type { HourlyForecast } from "@/lib/weather/types";
@@ -44,10 +45,6 @@ export async function DailyForecastList({
 
   if (rows.length === 0) return null;
 
-  const overallMin = Math.min(...rows.map((row) => row.summary.minTemperature));
-  const overallMax = Math.max(...rows.map((row) => row.summary.maxTemperature));
-  const span = Math.max(overallMax - overallMin, 1);
-
   const days: DailyForecastDayRow[] = rows.map((row) => {
     const { summary } = row;
     const isToday = row.dayKey === todayKey;
@@ -71,13 +68,18 @@ export async function DailyForecastList({
       isToday,
       low: Math.round(summary.minTemperature),
       high: Math.round(summary.maxTemperature),
-      barLeft: ((summary.minTemperature - overallMin) / span) * 100,
-      barWidth: Math.max(
-        ((summary.maxTemperature - summary.minTemperature) / span) * 100,
-        6,
-      ),
+      trend: breakdownForecasts.map((forecast) => {
+        const wallClock = getLatviaWallClock(forecast.time);
+        return {
+          hour: wallClock.getHours() + wallClock.getMinutes() / 60,
+          temperature: forecast.temperature,
+          precipitation: forecast.precipitation,
+        };
+      }),
       iconCode: summary.representativeIconCode,
       precipMm: summary.totalPrecipitation,
+      maxWindSpeed: summary.maxWindSpeed,
+      maxWindDirection: summary.windDirectionAtMaxWind,
       rainChance: summary.maxPrecipitationProbability === null
         ? null : Math.round(summary.maxPrecipitationProbability),
       sunriseLabel: sunTimes ? formatLatviaTime(sunTimes.sunrise, "HH:mm") : null,

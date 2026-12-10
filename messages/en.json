@@ -732,7 +732,8 @@
   "dailyList": {
     "title": "10-day forecast",
     "today": "Today",
-    "rainChance": "Rain chance {value}%"
+    "rainChance": "Rain chance {value}%",
+    "maxWind": "Strongest wind {speed}, {direction}"
   },
   "notFound": {
     "code": "Error 404",

@@ -732,7 +732,8 @@
   "dailyList": {
     "title": "Прогноз на 10 дней",
     "today": "Сегодня",
-    "rainChance": "Вероятность дождя {value}%"
+    "rainChance": "Вероятность дождя {value}%",
+    "maxWind": "Самый сильный ветер {speed}, {direction}"
   },
   "notFound": {
     "code": "Ошибка 404",

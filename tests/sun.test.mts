@@ -30,6 +30,11 @@ describe("getSunTimes", () => {
     assert.equal(getSunTimes(new Date(), Number.NaN, RIGA.lon), null);
   });
 
+  it("treats the 0,0 placeholder as missing coordinates", async () => {
+    assert.equal(getSunTimes(new Date(), 0, 0), null);
+    assert.deepEqual(await getAuthoritativeSunTimesByDay(["2026-12-10"], 0, 0), {});
+  });
+
   it("anchors Latvia day calculations to the requested local date", () => {
     const times = getSunTimesForLatviaDay("2026-08-19", RIGA.lat, RIGA.lon);
 

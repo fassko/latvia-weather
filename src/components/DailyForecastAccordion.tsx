@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState, type PointerEvent } from "react";
 import { useTranslations } from "next-intl";
 import { METRIC_TEXT_CLASS_NAMES } from "@/lib/weather/metric-styles";
 import { formatOptionalPercent } from "@/lib/weather/optional-metrics";
@@ -23,6 +23,12 @@ export interface SerializableSunTimes {
   sunset: string;
 }
 
+export interface DailyTrendPoint {
+  hour: number;
+  temperature: number;
+  precipitation: number;
+}
+
 export interface DailyForecastDayRow {
   dayKey: string;
   weekday: string;
@@ -31,10 +37,13 @@ export interface DailyForecastDayRow {
   isToday: boolean;
   low: number;
   high: number;
-  barLeft: number;
-  barWidth: number;
+  /** Hour of the Latvia day (0–24) with that hour's temperature and precipitation. */
+  trend: DailyTrendPoint[];
   iconCode: string;
   precipMm: number;
+  /** Strongest wind of the day in m/s, with the direction it blows from. */
+  maxWindSpeed: number;
+  maxWindDirection: number;
   rainChance: number | null;
   sunriseLabel: string | null;
   sunsetLabel: string | null;
@@ -61,8 +70,21 @@ export function DailyForecastAccordion({
   fadedBeforeIso,
 }: DailyForecastAccordionProps) {
   const t = useTranslations("dailyList");
+  const tWind = useTranslations("wind");
   const [openDayKeys, setOpenDayKeys] = useState<string[]>([]);
   const fadedBefore = fadedBeforeIso ? new Date(fadedBeforeIso) : undefined;
+  // One scale for every day, so a warmer or wetter day reads that way next to the others.
+  const trendTemperatures = days.flatMap((day) => [
+    day.low,
+    day.high,
+    ...day.trend.map((point) => point.temperature),
+  ]);
+  const rangeLow = Math.min(...trendTemperatures);
+  const rangeHigh = Math.max(...trendTemperatures);
+  const precipitationPeak = Math.max(
+    1,
+    ...days.flatMap((day) => day.trend.map((point) => point.precipitation)),
+  );
 
   function toggleDay(dayKey: string) {
     setOpenDayKeys((prev) =>
@@ -92,7 +114,7 @@ export function DailyForecastAccordion({
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => toggleDay(day.dayKey)}
-                  className="flex w-full cursor-pointer list-none items-center gap-3 rounded-xl px-3 py-3 text-left transition-colors hover:bg-slate-50 sm:gap-4 dark:hover:bg-slate-800/60"
+                  className="flex w-full cursor-pointer list-none items-center gap-3 rounded-xl px-3 py-4 text-left transition-colors hover:bg-slate-50 sm:gap-4 dark:hover:bg-slate-800/60"
                 >
                   <ChevronIcon open={isOpen} />
                   <div className="w-14 shrink-0 sm:w-16">
@@ -129,23 +151,37 @@ export function DailyForecastAccordion({
                     <span className="w-8 shrink-0 text-right text-sm text-slate-400 tabular-nums dark:text-slate-500">
                       {day.low}°C
                     </span>
-                    <div className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700">
-                      <div
-                        className="absolute inset-y-0 rounded-full bg-gradient-to-r from-lime-400 to-green-500"
-                        style={{ left: `${day.barLeft}%`, width: `${day.barWidth}%` }}
-                      />
-                    </div>
+                    <DailyTrendGraph
+                      points={day.trend}
+                      rangeLow={rangeLow}
+                      rangeHigh={rangeHigh}
+                      precipitationPeak={precipitationPeak}
+                      fromMidnight={!day.isToday}
+                    />
                     <span className="w-8 shrink-0 text-left text-sm font-semibold text-slate-900 tabular-nums dark:text-slate-100">
                       {day.high}°C
                     </span>
                   </div>
 
-                  <span
-                    className="flex w-12 shrink-0 items-center justify-end gap-0.5 text-xs text-sky-600 tabular-nums dark:text-sky-400"
-                    aria-label={day.rainChance === null ? undefined : t("rainChance", { value: day.rainChance })}
-                  >
-                    <RainChanceIcon />
-                    <span aria-hidden="true">{formatOptionalPercent(day.rainChance)}</span>
+                  {/* Rain chance over the day's strongest wind, like the mobile apps. */}
+                  <span className="flex w-16 shrink-0 flex-col items-end gap-1.5 text-xs tabular-nums">
+                    <span
+                      className="flex items-center gap-0.5 text-sky-600 dark:text-sky-400"
+                      aria-label={day.rainChance === null ? undefined : t("rainChance", { value: day.rainChance })}
+                    >
+                      <RainChanceIcon />
+                      <span aria-hidden="true">{formatOptionalPercent(day.rainChance)}</span>
+                    </span>
+                    <span
+                      className={`flex items-center gap-1 whitespace-nowrap ${METRIC_TEXT_CLASS_NAMES.wind}`}
+                      aria-label={t("maxWind", {
+                        speed: formatWindSpeed(day.maxWindSpeed, windUnit, 0),
+                        direction: tWind(`directions.${getWindDirection(day.maxWindDirection)}`),
+                      })}
+                    >
+                      <span aria-hidden="true">{formatWindSpeed(day.maxWindSpeed, windUnit, 0)}</span>
+                      <WindArrow degrees={day.maxWindDirection} />
+                    </span>
                   </span>
                   {day.sunriseLabel && day.sunsetLabel ? (
                     <span className="hidden shrink-0 items-center gap-1.5 text-[11px] font-medium tabular-nums text-amber-700 sm:flex dark:text-amber-300">
@@ -177,6 +213,191 @@ export function DailyForecastAccordion({
       </ul>
     </section>
   );
+}
+
+const TREND_WIDTH = 240;
+const TREND_HEIGHT = 40;
+const TREND_INSET = 4;
+/** Rain stays in the lower part so it reads as a backdrop, not a second chart. */
+const TREND_RAIN_SHARE = 0.55;
+
+/**
+ * A day's hourly temperature line over its precipitation bars, on a
+ * midnight-to-midnight axis so today's partial day lines up with full ones.
+ * Mirrors the mini graph in the iOS and Android apps.
+ */
+function DailyTrendGraph({
+  points,
+  rangeLow,
+  rangeHigh,
+  precipitationPeak,
+  fromMidnight,
+}: {
+  points: DailyTrendPoint[];
+  rangeLow: number;
+  rangeHigh: number;
+  precipitationPeak: number;
+  /** Draw from midnight; off for today, whose earlier hours are gone. */
+  fromMidnight: boolean;
+}) {
+  const fillId = useId();
+  const span = Math.max(1, rangeHigh - rangeLow);
+  const x = (hour: number) => Math.min(Math.max(hour / 24, 0), 1) * TREND_WIDTH;
+  const y = (temperature: number) =>
+    TREND_INSET +
+    (1 - (temperature - rangeLow) / span) * (TREND_HEIGHT - TREND_INSET * 2);
+  // 3- and 6-hourly days start after midnight and stop before the next one. Hold
+  // the first and last readings out to the edges so every full day spans the width.
+  const first = points[0];
+  const last = points[points.length - 1];
+  const drawn =
+    points.length > 1
+      ? [
+          ...(fromMidnight && first.hour > 0 ? [{ ...first, hour: 0 }] : []),
+          ...points,
+          ...(last.hour < 24 ? [{ ...last, hour: 24 }] : []),
+        ]
+      : points;
+  const coordinates = drawn.map((point) => [x(point.hour), y(point.temperature)] as const);
+  const line = coordinates
+    .map(([px, py], index) => `${index === 0 ? "M" : "L"}${px.toFixed(1)} ${py.toFixed(1)}`)
+    .join("");
+  const area =
+    coordinates.length > 1
+      ? `${line}L${coordinates[coordinates.length - 1][0].toFixed(1)} ${TREND_HEIGHT}L${coordinates[0][0].toFixed(1)} ${TREND_HEIGHT}Z`
+      : "";
+  const [hoverIndex, setHoverIndex] = useState<number | null>(null);
+  const hovered = hoverIndex === null ? null : points[hoverIndex];
+
+  // Mouse only: on touch a tap opens the day, which already lists every hour.
+  function handlePointerMove(event: PointerEvent<HTMLDivElement>) {
+    if (event.pointerType !== "mouse" || points.length === 0) return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const hour = ((event.clientX - bounds.left) / bounds.width) * 24;
+    let nearest = 0;
+    points.forEach((point, index) => {
+      if (Math.abs(point.hour - hour) < Math.abs(points[nearest].hour - hour)) {
+        nearest = index;
+      }
+    });
+    setHoverIndex(nearest);
+  }
+
+  const hoverLeft = hovered ? (x(hovered.hour) / TREND_WIDTH) * 100 : 0;
+  const hoverTop = hovered ? (y(hovered.temperature) / TREND_HEIGHT) * 100 : 0;
+  // Keep the label inside the row at the start and end of the day.
+  const labelShift = hoverLeft < 15 ? "0%" : hoverLeft > 85 ? "-100%" : "-50%";
+
+  return (
+    <div
+      className="relative h-10 w-0 min-w-0 flex-1 sm:h-12"
+      onPointerMove={handlePointerMove}
+      onPointerLeave={() => setHoverIndex(null)}
+    >
+      <svg
+        viewBox={`0 0 ${TREND_WIDTH} ${TREND_HEIGHT}`}
+        preserveAspectRatio="none"
+        className="absolute inset-0 h-full w-full overflow-visible"
+        aria-hidden="true"
+      >
+        <defs>
+          {/* User-space units: a flat line has a zero-height bounding box. */}
+          <linearGradient
+            id={fillId}
+            gradientUnits="userSpaceOnUse"
+            x1="0"
+            y1="0"
+            x2="0"
+            y2={TREND_HEIGHT}
+          >
+            <stop offset="0%" stopColor="#f97316" stopOpacity="0.22" />
+            <stop offset="100%" stopColor="#f97316" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <line
+          x1="0"
+          y1={TREND_HEIGHT - 0.5}
+          x2={TREND_WIDTH}
+          y2={TREND_HEIGHT - 0.5}
+          className="stroke-slate-200 dark:stroke-slate-700"
+          strokeWidth="1"
+          vectorEffect="non-scaling-stroke"
+        />
+        {points.map((point, index) => {
+          if (point.precipitation <= 0) return null;
+          // Each bar spans until the next reading, so 3- and 6-hourly days don't become slivers.
+          // The last reading's bar runs to midnight like the line does.
+          const next = points[index + 1]?.hour ?? 24;
+          const left = x(point.hour);
+          const width = Math.max(1, x(next) - left - 0.5);
+          const height = Math.max(
+            2,
+            Math.min(point.precipitation / precipitationPeak, 1) *
+              TREND_HEIGHT *
+              TREND_RAIN_SHARE,
+          );
+          return (
+            <rect
+              key={point.hour}
+              x={left}
+              y={TREND_HEIGHT - height}
+              width={width}
+              height={height}
+              className="fill-sky-400/30 dark:fill-sky-400/25"
+            />
+          );
+        })}
+        {coordinates.length > 1 ? (
+          <g className="text-orange-500 dark:text-orange-400">
+            <path d={area} fill={`url(#${fillId})`} />
+            <path
+              d={line}
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              vectorEffect="non-scaling-stroke"
+            />
+          </g>
+        ) : null}
+      </svg>
+      {hovered ? (
+        <>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 w-px bg-slate-300 dark:bg-slate-600"
+            style={{ left: `${hoverLeft}%` }}
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-orange-500 ring-2 ring-white dark:bg-orange-400 dark:ring-slate-900"
+            style={{ left: `${hoverLeft}%`, top: `${hoverTop}%` }}
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-full z-10 mb-1.5 flex items-center gap-2 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-medium tabular-nums shadow-md dark:border-slate-700 dark:bg-slate-800"
+            style={{ left: `${hoverLeft}%`, transform: `translateX(${labelShift})` }}
+          >
+            <span className="text-slate-500 dark:text-slate-400">{formatTrendHour(hovered.hour)}</span>
+            <span className="text-orange-600 dark:text-orange-400">
+              {Math.round(hovered.temperature)}°C
+            </span>
+            <span className="text-sky-600 dark:text-sky-400">
+              {hovered.precipitation.toFixed(1)} mm
+            </span>
+          </span>
+        </>
+      ) : null}
+    </div>
+  );
+}
+
+function formatTrendHour(hour: number): string {
+  const totalMinutes = Math.round(hour * 60);
+  const hours = Math.floor(totalMinutes / 60) % 24;
+  const minutes = totalMinutes % 60;
+  return `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}`;
 }
 
 function asDate(value: Date | string): Date {

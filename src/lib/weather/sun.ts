@@ -98,8 +98,13 @@ function getSetJulian(
   return solarTransitJ(transit, meanAnomaly, eclipticLongitudeValue);
 }
 
+/** The hourly feed reports 0,0 when the station list could not fill in coordinates. */
+function hasCoordinates(lat: number, lon: number): boolean {
+  return Number.isFinite(lat) && Number.isFinite(lon) && !(lat === 0 && lon === 0);
+}
+
 export function getSunTimes(date: Date, lat: number, lon: number): SunTimes | null {
-  if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
+  if (!hasCoordinates(lat, lon)) return null;
 
   const longitude = RAD * -lon;
   const latitude = RAD * lat;
@@ -156,11 +161,7 @@ export async function getAuthoritativeSunTimesByDay(
 ): Promise<SunTimesByDay> {
   const uniqueDayKeys = Array.from(new Set(dayKeys)).sort();
 
-  if (
-    uniqueDayKeys.length === 0 ||
-    !Number.isFinite(lat) ||
-    !Number.isFinite(lon)
-  ) {
+  if (uniqueDayKeys.length === 0 || !hasCoordinates(lat, lon)) {
     return {};
   }
 
