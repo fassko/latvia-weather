@@ -156,6 +156,7 @@ export function DailyForecastAccordion({
                       rangeLow={rangeLow}
                       rangeHigh={rangeHigh}
                       precipitationPeak={precipitationPeak}
+                      fromMidnight={!day.isToday}
                     />
                     <span className="w-8 shrink-0 text-left text-sm font-semibold text-slate-900 tabular-nums dark:text-slate-100">
                       {day.high}°C
@@ -230,11 +231,14 @@ function DailyTrendGraph({
   rangeLow,
   rangeHigh,
   precipitationPeak,
+  fromMidnight,
 }: {
   points: DailyTrendPoint[];
   rangeLow: number;
   rangeHigh: number;
   precipitationPeak: number;
+  /** Draw from midnight; off for today, whose earlier hours are gone. */
+  fromMidnight: boolean;
 }) {
   const fillId = useId();
   const span = Math.max(1, rangeHigh - rangeLow);
@@ -242,7 +246,19 @@ function DailyTrendGraph({
   const y = (temperature: number) =>
     TREND_INSET +
     (1 - (temperature - rangeLow) / span) * (TREND_HEIGHT - TREND_INSET * 2);
-  const coordinates = points.map((point) => [x(point.hour), y(point.temperature)] as const);
+  // 3- and 6-hourly days start after midnight and stop before the next one. Hold
+  // the first and last readings out to the edges so every full day spans the width.
+  const first = points[0];
+  const last = points[points.length - 1];
+  const drawn =
+    points.length > 1
+      ? [
+          ...(fromMidnight && first.hour > 0 ? [{ ...first, hour: 0 }] : []),
+          ...points,
+          ...(last.hour < 24 ? [{ ...last, hour: 24 }] : []),
+        ]
+      : points;
+  const coordinates = drawn.map((point) => [x(point.hour), y(point.temperature)] as const);
   const line = coordinates
     .map(([px, py], index) => `${index === 0 ? "M" : "L"}${px.toFixed(1)} ${py.toFixed(1)}`)
     .join("");
@@ -310,7 +326,8 @@ function DailyTrendGraph({
         {points.map((point, index) => {
           if (point.precipitation <= 0) return null;
           // Each bar spans until the next reading, so 3- and 6-hourly days don't become slivers.
-          const next = points[index + 1]?.hour ?? Math.min(24, point.hour + 1);
+          // The last reading's bar runs to midnight like the line does.
+          const next = points[index + 1]?.hour ?? 24;
           const left = x(point.hour);
           const width = Math.max(1, x(next) - left - 0.5);
           const height = Math.max(
