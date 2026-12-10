@@ -349,7 +349,7 @@ function DailyTrendGraph({
         <>
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 w-px bg-slate-400/60 dark:bg-slate-500/60"
+            className="pointer-events-none absolute inset-y-0 w-px bg-slate-300 dark:bg-slate-600"
             style={{ left: `${hoverLeft}%` }}
           />
           <span
@@ -359,14 +359,14 @@ function DailyTrendGraph({
           />
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-full z-10 mb-1.5 flex items-center gap-2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs font-medium text-white tabular-nums shadow-md dark:bg-slate-100 dark:text-slate-900"
+            className="pointer-events-none absolute bottom-full z-10 mb-1.5 flex items-center gap-2 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-medium tabular-nums shadow-md dark:border-slate-700 dark:bg-slate-800"
             style={{ left: `${hoverLeft}%`, transform: `translateX(${labelShift})` }}
           >
-            <span className="text-slate-300 dark:text-slate-500">{formatTrendHour(hovered.hour)}</span>
-            <span className="text-orange-300 dark:text-orange-600">
+            <span className="text-slate-500 dark:text-slate-400">{formatTrendHour(hovered.hour)}</span>
+            <span className="text-orange-600 dark:text-orange-400">
               {Math.round(hovered.temperature)}°C
             </span>
-            <span className="text-sky-300 dark:text-sky-600">
+            <span className="text-sky-600 dark:text-sky-400">
               {hovered.precipitation.toFixed(1)} mm
             </span>
           </span>
