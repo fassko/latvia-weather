@@ -74,6 +74,7 @@ export async function DailyForecastList({
           hour: wallClock.getHours() + wallClock.getMinutes() / 60,
           temperature: forecast.temperature,
           precipitation: forecast.precipitation,
+          iconCode: forecast.iconCode,
         };
       }),
       iconCode: summary.representativeIconCode,

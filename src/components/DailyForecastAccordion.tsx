@@ -27,6 +27,7 @@ export interface DailyTrendPoint {
   hour: number;
   temperature: number;
   precipitation: number;
+  iconCode: string;
 }
 
 export interface DailyForecastDayRow {
@@ -380,6 +381,7 @@ function DailyTrendGraph({
             style={{ left: `${hoverLeft}%`, transform: `translateX(${labelShift})` }}
           >
             <span className="text-slate-500 dark:text-slate-400">{formatTrendHour(hovered.hour)}</span>
+            <span className="text-sm leading-none">{getConditionEmoji(hovered.iconCode)}</span>
             <span className="text-orange-600 dark:text-orange-400">
               {Math.round(hovered.temperature)}°C
             </span>
