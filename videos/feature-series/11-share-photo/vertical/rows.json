@@ -1,0 +1,28 @@
+{
+  "rows": [
+    {
+      "name": "11-share-photo-en-vertical",
+      "lang": "en",
+      "footage": "assets/footage-en.mp4",
+      "footageBlur": "assets/footage-en-blur.mp4",
+      "appStore": "assets/app-store-en.svg",
+      "googlePlay": "assets/google-play-en.png",
+      "still3_5": "assets/still-3.5-en.png",
+      "still3_5Blur": "assets/still-3.5-en-blur.png",
+      "still10_4": "assets/still-10.4-en.png",
+      "still10_4Blur": "assets/still-10.4-en-blur.png"
+    },
+    {
+      "name": "11-share-photo-lv-vertical",
+      "lang": "lv",
+      "footage": "assets/footage-lv.mp4",
+      "footageBlur": "assets/footage-lv-blur.mp4",
+      "appStore": "assets/app-store-lv.png",
+      "googlePlay": "assets/google-play-lv.png",
+      "still3_5": "assets/still-3.5-lv.png",
+      "still3_5Blur": "assets/still-3.5-lv-blur.png",
+      "still10_4": "assets/still-10.4-lv.png",
+      "still10_4Blur": "assets/still-10.4-lv-blur.png"
+    }
+  ]
+}

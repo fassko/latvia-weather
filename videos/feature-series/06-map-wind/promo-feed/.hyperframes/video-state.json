@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "historyId": "3302991d-0eb4-49dc-9c99-3e4fb1be9e1f",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "assets/app-store-en.svg": {
+      "hash": "e7ac1cf17a044f0da642213ed07261a4582b4bb52085ba477b2118161dac457a",
+      "content": "/Users/fassko/.cache/hyperframes/history/3302991d-0eb4-49dc-9c99-3e4fb1be9e1f/blobs/e7/e7ac1cf17a044f0da642213ed07261a4582b4bb52085ba477b2118161dac457a"
+    },
+    "assets/app-store-lv.png": {
+      "hash": "22416a195fd6f62057dca7675aa0cbc44452d8652acc6b8649d527dc3fc6f566",
+      "content": "/Users/fassko/.cache/hyperframes/history/3302991d-0eb4-49dc-9c99-3e4fb1be9e1f/blobs/22/22416a195fd6f62057dca7675aa0cbc44452d8652acc6b8649d527dc3fc6f566"
+    },
+    "assets/footage-en-blur.mp4": {
+      "hash": "a92ac81e8285f9cf404a47754eb0a6573d4256ad01c7523ab35c683d2015e4a1",
+      "content": "/Users/fassko/.cache/hyperframes/history/3302991d-0eb4-49dc-9c99-3e4fb1be9e1f/blobs/a9/a92ac81e8285f9cf404a47754eb0a6573d4256ad01c7523ab35c683d2015e4a1"
+    },
+    "assets/footage-lv-blur.mp4": {
+      "hash": "1faa6149b7df69ac635ab20fd7e40b2606dc005d0915f2595c6d40de3adf7724",
+      "content": "/Users/fassko/.cache/hyperframes/history/3302991d-0eb4-49dc-9c99-3e4fb1be9e1f/blobs/1f/1faa6149b7df69ac635ab20fd7e40b2606dc005d0915f2595c6d40de3adf7724"
+    },
+    "assets/google-play-en.png": {
+      "hash": "be41979af44a319d72a9c07060acc1b5892fa436f0d7779015d89c04b91866c7",
+      "content": "/Users/fassko/.cache/hyperframes/history/3302991d-0eb4-49dc-9c99-3e4fb1be9e1f/blobs/be/be41979af44a319d72a9c07060acc1b5892fa436f0d7779015d89c04b91866c7"
+    },
+    "assets/google-play-lv.png": {
+      "hash": "85e68322542d4ddf27676c59c202a96af2478ef8c67d07bd18488e48a3abba05",
+      "content": "/Users/fassko/.cache/hyperframes/history/3302991d-0eb4-49dc-9c99-3e4fb1be9e1f/blobs/85/85e68322542d4ddf27676c59c202a96af2478ef8c67d07bd18488e48a3abba05"
+    },
+    "assets/icon.png": {
+      "hash": "334e8d10fd53720fd853b3da9c4b4f0a1a8459551b88d888816ac43fae2dc87a",
+      "content": "/Users/fassko/.cache/hyperframes/history/3302991d-0eb4-49dc-9c99-3e4fb1be9e1f/blobs/33/334e8d10fd53720fd853b3da9c4b4f0a1a8459551b88d888816ac43fae2dc87a"
+    },
+    "assets/social-facebook.svg": {
+      "hash": "c875a9d7921a13e79b9a9a8078a51e5f475ba3d7d3af06039ef8a7ea49ca2683",
+      "content": "/Users/fassko/.cache/hyperframes/history/3302991d-0eb4-49dc-9c99-3e4fb1be9e1f/blobs/c8/c875a9d7921a13e79b9a9a8078a51e5f475ba3d7d3af06039ef8a7ea49ca2683"
+    },
+    "assets/social-instagram.svg": {
+      "hash": "f1572df84fb734c14bdcd621726b34b2b766faaad3f9cb0bf5f1161c20125d92",
+      "content": "/Users/fassko/.cache/hyperframes/history/3302991d-0eb4-49dc-9c99-3e4fb1be9e1f/blobs/f1/f1572df84fb734c14bdcd621726b34b2b766faaad3f9cb0bf5f1161c20125d92"
+    },
+    "assets/social-whatsapp.svg": {
+      "hash": "698d498283a0504391e16a46b8fefac0b8c97ab00aa924525f9947c4bd851b57",
+      "content": "/Users/fassko/.cache/hyperframes/history/3302991d-0eb4-49dc-9c99-3e4fb1be9e1f/blobs/69/698d498283a0504391e16a46b8fefac0b8c97ab00aa924525f9947c4bd851b57"
+    },
+    "assets/social-x.svg": {
+      "hash": "decfa0116bf46e158f1bf423b0ac6fd5643e1c099bd83bbcb79ba2de468fc34d",
+      "content": "/Users/fassko/.cache/hyperframes/history/3302991d-0eb4-49dc-9c99-3e4fb1be9e1f/blobs/de/decfa0116bf46e158f1bf423b0ac6fd5643e1c099bd83bbcb79ba2de468fc34d"
+    },
+    "hyperframes.json": {
+      "hash": "60430047b7e49e9d03fab28f90dc75da3a0fc79900354582df181d7d2efc1509",
+      "content": "/Users/fassko/.cache/hyperframes/history/3302991d-0eb4-49dc-9c99-3e4fb1be9e1f/blobs/60/60430047b7e49e9d03fab28f90dc75da3a0fc79900354582df181d7d2efc1509"
+    },
+    "index.html": {
+      "hash": "8873ec8dad87dc2317df0103e0a70b767a9f7005be71d532acceb0d6a954dc24",
+      "content": "/Users/fassko/.cache/hyperframes/history/3302991d-0eb4-49dc-9c99-3e4fb1be9e1f/blobs/88/8873ec8dad87dc2317df0103e0a70b767a9f7005be71d532acceb0d6a954dc24"
+    },
+    "meta.json": {
+      "hash": "3dedcc3a4de9e588e3c1adb0015dd19b5cd4460f2c6f292a647ea1186b9295b2",
+      "content": "/Users/fassko/.cache/hyperframes/history/3302991d-0eb4-49dc-9c99-3e4fb1be9e1f/blobs/3d/3dedcc3a4de9e588e3c1adb0015dd19b5cd4460f2c6f292a647ea1186b9295b2"
+    },
+    "package.json": {
+      "hash": "3a4fae29521464c732b4c600d4da9581db9ba8164650ec9d2d2262cdc42b8405",
+      "content": "/Users/fassko/.cache/hyperframes/history/3302991d-0eb4-49dc-9c99-3e4fb1be9e1f/blobs/3a/3a4fae29521464c732b4c600d4da9581db9ba8164650ec9d2d2262cdc42b8405"
+    },
+    "rows.json": {
+      "hash": "5b8d39cf041c58912c1cd98eca899d2e4f26119e32a5effb5d501528f798359b",
+      "content": "/Users/fassko/.cache/hyperframes/history/3302991d-0eb4-49dc-9c99-3e4fb1be9e1f/blobs/5b/5b8d39cf041c58912c1cd98eca899d2e4f26119e32a5effb5d501528f798359b"
+    },
+    "assets/footage-en.mp4": {
+      "hash": "c0a91198c9e9a8d5ecfaa08deb1795a385eb3d24aef27ab0189a98fe77ff5f5c",
+      "content": "/Users/fassko/.cache/hyperframes/history/3302991d-0eb4-49dc-9c99-3e4fb1be9e1f/blobs/c0/c0a91198c9e9a8d5ecfaa08deb1795a385eb3d24aef27ab0189a98fe77ff5f5c"
+    },
+    "assets/footage-lv.mp4": {
+      "hash": "0d7b09091006392837928f68487dc63d125cbc75356c6f41dc267af85be5fb52",
+      "content": "/Users/fassko/.cache/hyperframes/history/3302991d-0eb4-49dc-9c99-3e4fb1be9e1f/blobs/0d/0d7b09091006392837928f68487dc63d125cbc75356c6f41dc267af85be5fb52"
+    },
+    "assets/music.wav": {
+      "hash": "c3d329527b7485a67aef6bb7cc989ed944d7c4ff2aa90c124db12c49c7f715ae",
+      "content": "/Users/fassko/.cache/hyperframes/history/3302991d-0eb4-49dc-9c99-3e4fb1be9e1f/blobs/c3/c3d329527b7485a67aef6bb7cc989ed944d7c4ff2aa90c124db12c49c7f715ae"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "d6c304e5-7725-4bbe-a7d9-a1f501143b3e",
+      "completedAt": 1796070507874,
+      "output": "/Users/fassko/Documents/projects/latvia-weather/videos/feature-series/renders/06-map-wind-lv-promo-feed.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}

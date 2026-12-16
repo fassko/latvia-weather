@@ -1,0 +1,185 @@
+{
+  "tour": "favorites",
+  "duration": 15.5,
+  "kicker": {
+    "en": "Favourite places",
+    "lv": "Izlases vietas"
+  },
+  "hook": {
+    "en": "Home, work, the summer house?",
+    "lv": "Mājas, darbs, vasarnīca?"
+  },
+  "footage": [
+    {
+      "start": 0,
+      "dur": 15.5,
+      "from": 1.5
+    }
+  ],
+  "cams": [
+    {
+      "t": 1.2,
+      "z": 1.3,
+      "fy": 760
+    }
+  ],
+  "gestures": [
+    {
+      "t": 1.2,
+      "from": [
+        925,
+        270
+      ]
+    },
+    {
+      "t": 3.5,
+      "d": 0.45,
+      "from": [
+        1050,
+        700
+      ],
+      "to": [
+        300,
+        700
+      ]
+    },
+    {
+      "t": 6.1,
+      "d": 0.45,
+      "from": [
+        1050,
+        700
+      ],
+      "to": [
+        300,
+        700
+      ]
+    },
+    {
+      "t": 8.7,
+      "d": 0.45,
+      "from": [
+        1050,
+        700
+      ],
+      "to": [
+        300,
+        700
+      ]
+    },
+    {
+      "t": 11.8,
+      "from": [
+        595,
+        1075
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "t": 1.6,
+      "d": 2.2,
+      "cap": {
+        "en": "Star the places you care about",
+        "lv": "Atzīmē sev svarīgās vietas ar zvaigznīti"
+      },
+      "ring": [
+        870,
+        215,
+        110,
+        110
+      ]
+    },
+    {
+      "t": 3.8,
+      "d": 5.6,
+      "cap": {
+        "en": "Swipe to switch place",
+        "lv": "Pavelc, lai pārslēgtu vietu"
+      },
+      "ring": [
+        0,
+        380,
+        1320,
+        700
+      ]
+    },
+    {
+      "t": 9.4,
+      "d": 2.9,
+      "cap": {
+        "en": "The dots show where you are",
+        "lv": "Punktiņi rāda, kur tu esi"
+      },
+      "ring": [
+        540,
+        1040,
+        240,
+        70
+      ]
+    },
+    {
+      "t": 12.3,
+      "d": 3.2,
+      "cap": {
+        "en": "Your favourites, one tap away",
+        "lv": "Izlase – vienā pieskārienā"
+      },
+      "ring": [
+        20,
+        1205,
+        1300,
+        115
+      ]
+    }
+  ],
+  "promo": {
+    "hook": {
+      "en": "All your places. One swipe.",
+      "lv": "Visas tavas vietas. Viens pavilciens."
+    },
+    "openFrom": 2,
+    "shots": [
+      {
+        "from": 5.85,
+        "ring": [
+          0,
+          380,
+          1320,
+          700
+        ],
+        "label": {
+          "en": "Liepāja",
+          "lv": "Liepāja"
+        }
+      },
+      {
+        "from": 8.45,
+        "ring": [
+          0,
+          380,
+          1320,
+          700
+        ],
+        "label": {
+          "en": "Daugavpils",
+          "lv": "Daugavpils"
+        }
+      },
+      {
+        "from": 11.05,
+        "ring": [
+          0,
+          380,
+          1320,
+          700
+        ],
+        "label": {
+          "en": "Sigulda",
+          "lv": "Sigulda"
+        }
+      }
+    ],
+    "shotLength": 2.2
+  }
+}

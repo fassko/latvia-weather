@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "batchPath": "/Users/fassko/Documents/projects/latvia-weather/videos/feature-series/02-hourly/promo-feed/rows.json",
+  "manifestPath": "/Users/fassko/Documents/projects/latvia-weather/videos/feature-series/renders/manifest.json",
+  "total": 2,
+  "completed": 2,
+  "failed": 0,
+  "skipped": 0,
+  "rows": [
+    {
+      "index": 0,
+      "outputPath": "/Users/fassko/Documents/projects/latvia-weather/videos/feature-series/renders/02-hourly-en-promo-feed.mp4",
+      "status": "completed",
+      "durationMs": 12000,
+      "renderTimeMs": 20924,
+      "reference_background": {
+        "kind": "solid",
+        "rgb": [
+          5,
+          11,
+          24
+        ]
+      },
+      "error": null,
+      "startedAt": "2026-11-30T20:34:46.171Z",
+      "completedAt": "2026-11-30T20:35:07.779Z",
+      "variables": {
+        "name": "02-hourly-en-promo-feed",
+        "lang": "en",
+        "footage": "assets/footage-en.mp4",
+        "footageBlur": "assets/footage-en-blur.mp4",
+        "appStore": "assets/app-store-en.svg",
+        "googlePlay": "assets/google-play-en.png"
+      }
+    },
+    {
+      "index": 1,
+      "outputPath": "/Users/fassko/Documents/projects/latvia-weather/videos/feature-series/renders/02-hourly-lv-promo-feed.mp4",
+      "status": "completed",
+      "durationMs": 12000,
+      "renderTimeMs": 17140,
+      "reference_background": {
+        "kind": "solid",
+        "rgb": [
+          5,
+          11,
+          24
+        ]
+      },
+      "error": null,
+      "startedAt": "2026-11-30T20:35:07.779Z",
+      "completedAt": "2026-11-30T20:35:25.472Z",
+      "variables": {
+        "name": "02-hourly-lv-promo-feed",
+        "lang": "lv",
+        "footage": "assets/footage-lv.mp4",
+        "footageBlur": "assets/footage-lv-blur.mp4",
+        "appStore": "assets/app-store-lv.png",
+        "googlePlay": "assets/google-play-lv.png"
+      }
+    }
+  ]
+}

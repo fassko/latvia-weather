@@ -1,0 +1,115 @@
+{
+  "tour": "mapRoads",
+  "duration": 14,
+  "kicker": {
+    "en": "Road weather",
+    "lv": "Ceļu laikapstākļi"
+  },
+  "hook": {
+    "en": "Are the roads icy?",
+    "lv": "Vai ceļi ir slideni?"
+  },
+  "footage": [
+    {
+      "start": 0,
+      "dur": 1.6,
+      "still": 3.2
+    },
+    {
+      "start": 1.5,
+      "dur": 12.5,
+      "from": 2.6
+    }
+  ],
+  "beats": [
+    {
+      "t": 1.8,
+      "d": 2.2,
+      "cap": {
+        "en": "Road surface temperature, live",
+        "lv": "Ceļa seguma temperatūra reāllaikā"
+      },
+      "ring": [
+        0,
+        900,
+        1320,
+        900
+      ]
+    },
+    {
+      "t": 4,
+      "d": 7.5,
+      "cap": {
+        "en": "Tap a station for the camera and readings",
+        "lv": "Pieskaries stacijai – kamera un rādījumi"
+      },
+      "ring": [
+        60,
+        1550,
+        1200,
+        1300
+      ]
+    },
+    {
+      "t": 11.5,
+      "d": 2.5,
+      "cap": {
+        "en": "Check before you drive",
+        "lv": "Pārbaudi pirms brauciena"
+      }
+    }
+  ],
+  "promo": {
+    "hook": {
+      "en": "Icy roads?",
+      "lv": "Slideni ceļi?"
+    },
+    "openFrom": 3.2,
+    "shots": [
+      {
+        "from": 3.5,
+        "ring": [
+          0,
+          900,
+          1320,
+          900
+        ],
+        "label": {
+          "en": "Road temperature",
+          "lv": "Ceļa temperatūra"
+        }
+      },
+      {
+        "from": 8.5,
+        "ring": [
+          100,
+          1660,
+          1120,
+          880
+        ],
+        "label": {
+          "en": "Live cameras",
+          "lv": "Ceļu kameras"
+        }
+      },
+      {
+        "from": 10,
+        "ring": [
+          60,
+          2690,
+          1200,
+          120
+        ],
+        "label": {
+          "en": "Road surface",
+          "lv": "Ceļa segums"
+        }
+      }
+    ]
+  },
+  "stills": [
+    0.5,
+    3.34,
+    9.25
+  ]
+}

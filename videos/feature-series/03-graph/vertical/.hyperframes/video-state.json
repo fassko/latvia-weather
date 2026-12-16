@@ -1,0 +1,253 @@
+{
+  "version": 1,
+  "historyId": "bb735939-23be-4832-a053-a3e8ffd0ba57",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "assets/app-store-en.svg": {
+      "hash": "e7ac1cf17a044f0da642213ed07261a4582b4bb52085ba477b2118161dac457a",
+      "content": "/Users/fassko/.cache/hyperframes/history/bb735939-23be-4832-a053-a3e8ffd0ba57/blobs/e7/e7ac1cf17a044f0da642213ed07261a4582b4bb52085ba477b2118161dac457a"
+    },
+    "assets/app-store-lv.png": {
+      "hash": "22416a195fd6f62057dca7675aa0cbc44452d8652acc6b8649d527dc3fc6f566",
+      "content": "/Users/fassko/.cache/hyperframes/history/bb735939-23be-4832-a053-a3e8ffd0ba57/blobs/22/22416a195fd6f62057dca7675aa0cbc44452d8652acc6b8649d527dc3fc6f566"
+    },
+    "assets/footage-en-blur.mp4": {
+      "hash": "afed19f1f39c85a6a7039c3a6018ab9134b1d96dbb7eddc16ef7233b6e88e8cf",
+      "content": "/Users/fassko/.cache/hyperframes/history/bb735939-23be-4832-a053-a3e8ffd0ba57/blobs/af/afed19f1f39c85a6a7039c3a6018ab9134b1d96dbb7eddc16ef7233b6e88e8cf"
+    },
+    "assets/footage-lv-blur.mp4": {
+      "hash": "f4f351e8fc3300350f846dc93b271ad564b96ed8c6a03927aa361ba60d94a802",
+      "content": "/Users/fassko/.cache/hyperframes/history/bb735939-23be-4832-a053-a3e8ffd0ba57/blobs/f4/f4f351e8fc3300350f846dc93b271ad564b96ed8c6a03927aa361ba60d94a802"
+    },
+    "assets/google-play-en.png": {
+      "hash": "be41979af44a319d72a9c07060acc1b5892fa436f0d7779015d89c04b91866c7",
+      "content": "/Users/fassko/.cache/hyperframes/history/bb735939-23be-4832-a053-a3e8ffd0ba57/blobs/be/be41979af44a319d72a9c07060acc1b5892fa436f0d7779015d89c04b91866c7"
+    },
+    "assets/google-play-lv.png": {
+      "hash": "85e68322542d4ddf27676c59c202a96af2478ef8c67d07bd18488e48a3abba05",
+      "content": "/Users/fassko/.cache/hyperframes/history/bb735939-23be-4832-a053-a3e8ffd0ba57/blobs/85/85e68322542d4ddf27676c59c202a96af2478ef8c67d07bd18488e48a3abba05"
+    },
+    "assets/icon.png": {
+      "hash": "334e8d10fd53720fd853b3da9c4b4f0a1a8459551b88d888816ac43fae2dc87a",
+      "content": "/Users/fassko/.cache/hyperframes/history/bb735939-23be-4832-a053-a3e8ffd0ba57/blobs/33/334e8d10fd53720fd853b3da9c4b4f0a1a8459551b88d888816ac43fae2dc87a"
+    },
+    "hyperframes.json": {
+      "hash": "60430047b7e49e9d03fab28f90dc75da3a0fc79900354582df181d7d2efc1509",
+      "content": "/Users/fassko/.cache/hyperframes/history/bb735939-23be-4832-a053-a3e8ffd0ba57/blobs/60/60430047b7e49e9d03fab28f90dc75da3a0fc79900354582df181d7d2efc1509"
+    },
+    "index.html": {
+      "hash": "59c72e6d408dfb4554a5261eca010ff3b533e698d0da5a84b9eb51fd1e70fde7",
+      "content": "/Users/fassko/.cache/hyperframes/history/bb735939-23be-4832-a053-a3e8ffd0ba57/blobs/59/59c72e6d408dfb4554a5261eca010ff3b533e698d0da5a84b9eb51fd1e70fde7"
+    },
+    "meta.json": {
+      "hash": "38b77347def465fb9f96620ba8d6169f9b65fd68f3fb9c9ad17d72e5984dd08b",
+      "content": "/Users/fassko/.cache/hyperframes/history/bb735939-23be-4832-a053-a3e8ffd0ba57/blobs/38/38b77347def465fb9f96620ba8d6169f9b65fd68f3fb9c9ad17d72e5984dd08b"
+    },
+    "package.json": {
+      "hash": "c05cee76bf1ef0415d20033e3eceffe927e84572427fcc7f61003edbec6cefff",
+      "content": "/Users/fassko/.cache/hyperframes/history/bb735939-23be-4832-a053-a3e8ffd0ba57/blobs/c0/c05cee76bf1ef0415d20033e3eceffe927e84572427fcc7f61003edbec6cefff"
+    },
+    "rows.json": {
+      "hash": "6b918919874ac7fb0b6d1b7e14c91056ee937c39fc4000300c31216dd9c1ccef",
+      "content": "/Users/fassko/.cache/hyperframes/history/bb735939-23be-4832-a053-a3e8ffd0ba57/blobs/6b/6b918919874ac7fb0b6d1b7e14c91056ee937c39fc4000300c31216dd9c1ccef"
+    },
+    "assets/footage-en.mp4": {
+      "hash": "e39925fa08d144ca258402d7c80cc20072e6b39e21757b7e38e6c14866f78a77",
+      "content": "/Users/fassko/.cache/hyperframes/history/bb735939-23be-4832-a053-a3e8ffd0ba57/blobs/e3/e39925fa08d144ca258402d7c80cc20072e6b39e21757b7e38e6c14866f78a77"
+    },
+    "assets/footage-lv.mp4": {
+      "hash": "83a665dc70231cfb8a14de278128259db18e8090b9086bdf8d9b1546f7070e28",
+      "content": "/Users/fassko/.cache/hyperframes/history/bb735939-23be-4832-a053-a3e8ffd0ba57/blobs/83/83a665dc70231cfb8a14de278128259db18e8090b9086bdf8d9b1546f7070e28"
+    },
+    "assets/music.wav": {
+      "hash": "4ddd6417400215ff30f767b45d37a2e25824129b41436c9b7cd241b240910b22",
+      "content": "/Users/fassko/.cache/hyperframes/history/bb735939-23be-4832-a053-a3e8ffd0ba57/blobs/4d/4ddd6417400215ff30f767b45d37a2e25824129b41436c9b7cd241b240910b22"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": {
+      "revision": null,
+      "id": "7f3ba475-5705-422b-8ae4-d7c9b2e82bcc"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "id": "7f3ba475-5705-422b-8ae4-d7c9b2e82bcc",
+        "scope": "project",
+        "report": "/Users/fassko/Documents/projects/latvia-weather/videos/feature-series/03-graph/vertical/.hyperframes/artifacts/checks/7f3ba475-5705-422b-8ae4-d7c9b2e82bcc.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1795944075336,
+        "contentHash": "9800c1a85598dffd887733194be6972caf0bf25fa06c41170d66a25e8a9833a0",
+        "revision": null,
+        "inputFingerprint": "b6246dbcc33865a5e1965fcf21a48d7c074277fc06fdd8d4befb843116897ff8",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "36dcd1e4-5b54-460f-9e49-9525ee9241cc-5"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "36dcd1e4-5b54-460f-9e49-9525ee9241cc-0",
+        "image": "/Users/fassko/Documents/projects/latvia-weather/videos/feature-series/03-graph/vertical/.hyperframes/artifacts/snapshots/40f703f6-bc1a-48a1-a08c-e3821f0e2852/frame-00-at-0.3s.png",
+        "time": 0.3,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1795944126874,
+        "contentHash": "e103f1ba104dfa9d8e7d3b78a78c80dddb8e458b6695c5fb5eb56e286e1b775d",
+        "revision": null,
+        "inputFingerprint": "b6246dbcc33865a5e1965fcf21a48d7c074277fc06fdd8d4befb843116897ff8",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "36dcd1e4-5b54-460f-9e49-9525ee9241cc-1",
+        "image": "/Users/fassko/Documents/projects/latvia-weather/videos/feature-series/03-graph/vertical/.hyperframes/artifacts/snapshots/40f703f6-bc1a-48a1-a08c-e3821f0e2852/frame-01-at-4s.png",
+        "time": 4,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1795944126874,
+        "contentHash": "fd1bb4c7122d580396456e2b59f2a612492c98ce86f7a45724fe13ea1784b174",
+        "revision": null,
+        "inputFingerprint": "b6246dbcc33865a5e1965fcf21a48d7c074277fc06fdd8d4befb843116897ff8",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "36dcd1e4-5b54-460f-9e49-9525ee9241cc-2",
+        "image": "/Users/fassko/Documents/projects/latvia-weather/videos/feature-series/03-graph/vertical/.hyperframes/artifacts/snapshots/40f703f6-bc1a-48a1-a08c-e3821f0e2852/frame-02-at-7.8s.png",
+        "time": 7.8,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1795944126874,
+        "contentHash": "776dcf9bfbe3eecb66e6226286bfee7c7aeb677883475c996cf3999ee96d073d",
+        "revision": null,
+        "inputFingerprint": "b6246dbcc33865a5e1965fcf21a48d7c074277fc06fdd8d4befb843116897ff8",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "36dcd1e4-5b54-460f-9e49-9525ee9241cc-3",
+        "image": "/Users/fassko/Documents/projects/latvia-weather/videos/feature-series/03-graph/vertical/.hyperframes/artifacts/snapshots/40f703f6-bc1a-48a1-a08c-e3821f0e2852/frame-03-at-12s.png",
+        "time": 12,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1795944126874,
+        "contentHash": "1735b7f55027f0492a1a4b469ab1911e9ac9f52fde7c722858c190435edbdc54",
+        "revision": null,
+        "inputFingerprint": "b6246dbcc33865a5e1965fcf21a48d7c074277fc06fdd8d4befb843116897ff8",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "36dcd1e4-5b54-460f-9e49-9525ee9241cc-4",
+        "image": "/Users/fassko/Documents/projects/latvia-weather/videos/feature-series/03-graph/vertical/.hyperframes/artifacts/snapshots/40f703f6-bc1a-48a1-a08c-e3821f0e2852/frame-04-at-16s.png",
+        "time": 16,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1795944126874,
+        "contentHash": "08b3ece8f6a3c798a6b7260e6c2c1ad4ae63dacdedf3c5b16cb4db64fa877669",
+        "revision": null,
+        "inputFingerprint": "b6246dbcc33865a5e1965fcf21a48d7c074277fc06fdd8d4befb843116897ff8",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "36dcd1e4-5b54-460f-9e49-9525ee9241cc-5",
+        "image": "/Users/fassko/Documents/projects/latvia-weather/videos/feature-series/03-graph/vertical/.hyperframes/artifacts/snapshots/40f703f6-bc1a-48a1-a08c-e3821f0e2852/frame-05-at-21.25s.png",
+        "time": 21.25,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1795944126874,
+        "contentHash": "69b765704aaacefb595158c7b104869e90e08eae3ca47ef684cdad37f8be7691",
+        "revision": null,
+        "inputFingerprint": "b6246dbcc33865a5e1965fcf21a48d7c074277fc06fdd8d4befb843116897ff8",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "renders": {
+    "latest": {
+      "id": "b7a837a4-5849-4c14-b35f-6c48345ec1f6",
+      "completedAt": 1795944529802,
+      "output": "/Users/fassko/Documents/projects/latvia-weather/videos/feature-series/renders/03-graph-lv-vertical.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}

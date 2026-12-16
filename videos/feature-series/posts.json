@@ -1,0 +1,172 @@
+{
+  "timezone": "Europe/Riga",
+  "posts": [
+    {
+      "n": 1,
+      "id": "01-header",
+      "title": "Header",
+      "date": "2026-12-01",
+      "manual": false,
+      "caption": "Kas redzams prognozes augšā? 🌤️\nTemperatūra un laiks tagad, sajūtu temperatūra, dienas augstākā un zemākā, vējš, saullēkts un saulriets, un kad gaidāms lietus — viss vienā skatienā. Pieskaries, lai redzētu visus rādījumus, vai meklē starp 600+ vietām Latvijā.\nLejupielādē „Latvia Weather\" App Store vai Google Play.\n#laikapstākļi #laikaprognoze #Latvija #Rīga #LatviaWeather",
+      "x": "Viss svarīgākais par laiku tagad — vienā skatienā 🌤️ Temperatūra, vējš, saullēkts, lietus un 600+ vietas. „Latvia Weather\" App Store un Google Play.",
+      "en": "What's at the top of the forecast? 🌤️ Temperature and sky right now, feels like, today's high and low, wind, sunrise and sunset, and when rain is due — all at a glance. Tap for every reading, or search 600+ places in Latvia. Get \"Latvia Weather\" on the App Store or Google Play.",
+      "ready": true,
+      "stills": 11
+    },
+    {
+      "n": 2,
+      "id": "05-map-temperature",
+      "title": "Map: temperature",
+      "date": "2026-12-05",
+      "manual": false,
+      "caption": "Cik silts ir visā Latvijā? 🗺️\nLaikapstākļu kartē redzi temperatūru katrā Latvijas nostūrī. Pieskaries vietai — vējš, brāzmas un nokrišņi. Krāsas uzreiz parāda, kur siltāks un kur aukstāks.\n„Latvia Weather\" — App Store un Google Play.\n#laikapstākļi #Latvija #laikaprognoze #karte #LatviaWeather",
+      "x": "Temperatūra visā Latvijā vienā kartē 🗺️ Pieskaries vietai, lai redzētu vēju un brāzmas. „Latvia Weather\" App Store un Google Play.",
+      "en": "How warm is it across Latvia? 🗺️ The weather map shows the temperature in every corner of the country. Tap a place for wind and gusts; colours show warm and cold at a glance.",
+      "ready": true,
+      "stills": 4
+    },
+    {
+      "n": 3,
+      "id": "02-hourly",
+      "title": "Hourly forecast",
+      "date": "2026-12-08",
+      "manual": false,
+      "caption": "Kāds laiks būs pulksten 15? ⏱️\nStundu prognozē katrai stundai: temperatūra, laiks, lietus varbūtība, milimetri un vējš. Pavelc uz nakti un rītdienu — saullēkts un saulriets ir turpat laika joslā.\n„Latvia Weather\" — App Store un Google Play.\n#laikaprognoze #laikapstākļi #Latvija #Rīga #LatviaWeather",
+      "x": "Stunda pa stundai: temperatūra, lietus un vējš, ar saullēktu un saulrietu laika joslā ⏱️ „Latvia Weather\" App Store un Google Play.",
+      "en": "What will the weather be at 3 pm? ⏱️ Every hour: temperature, sky, chance of rain, millimetres and wind. Swipe into the night and tomorrow — sunrise and sunset sit right in the timeline.",
+      "ready": true,
+      "stills": 6
+    },
+    {
+      "n": 4,
+      "id": "09-map-roads",
+      "title": "Map: roads",
+      "date": "2026-12-12",
+      "manual": false,
+      "caption": "Vai ceļi ir slideni? 🚗❄️\nKartē redzi ceļa seguma temperatūru reāllaikā no Latvijas Valsts ceļu stacijām. Pieskaries stacijai — kameras attēls un rādījumi. Pārbaudi pirms brauciena.\n„Latvia Weather\" — App Store un Google Play.\n#ceļi #slideni #ziema #Latvija #laikapstākļi #LatviaWeather",
+      "x": "Ceļa seguma temperatūra un ceļu kameras vienā kartē 🚗❄️ Pārbaudi pirms brauciena. „Latvia Weather\" App Store un Google Play.",
+      "en": "Are the roads icy? 🚗❄️ Live road surface temperatures from Latvijas Valsts ceļi stations. Tap a station for the camera photo and readings. Check before you drive.",
+      "ready": true,
+      "stills": 3
+    },
+    {
+      "n": 5,
+      "id": "10-assistant",
+      "title": "AI assistant",
+      "date": "2026-12-15",
+      "manual": false,
+      "caption": "Jautā par laiku jebko ✨\n„Vai rīt Rīgā līs?\" Laikapstākļu palīgs izmanto LVĢMC prognozi un atbild vienkāršiem vārdiem. Atbildi vari nokopēt vai ar to dalīties.\n„Latvia Weather\" — App Store un Google Play.\n#laikapstākļi #mākslīgaisintelekts #Latvija #laikaprognoze #LatviaWeather",
+      "x": "„Vai rīt Rīgā līs?\" — vienkārši pajautā ✨ Atbildes no LVĢMC prognozes. „Latvia Weather\" App Store un Google Play.",
+      "en": "Ask the weather anything ✨ \"Will it rain in Rīga tomorrow?\" The assistant reads the LVĢMC forecast and answers in plain words. Copy or share the answer.",
+      "ready": true,
+      "stills": 5
+    },
+    {
+      "n": 6,
+      "id": "03-graph",
+      "title": "Forecast chart",
+      "date": "2026-12-19",
+      "manual": false,
+      "caption": "Vai vakarā kļūs vēsāk? 📈\nGrafikā vienuviet temperatūra, nokrišņi un vējš. Pieskaries jebkurai stundai, lai redzētu sīkāk, un pārslēdz uz 3 dienām vai visu nedēļu.\n„Latvia Weather\" — App Store un Google Play.\n#laikaprognoze #laikapstākļi #Latvija #Ziemassvētki #LatviaWeather",
+      "x": "Temperatūra, nokrišņi un vējš vienā grafikā — 24 stundas, 3 dienas vai nedēļa 📈 „Latvia Weather\" App Store un Google Play.",
+      "en": "Will it get colder tonight? 📈 Temperature, rain and wind in one chart. Touch any hour for the details, then switch to 3 days or the whole week.",
+      "ready": true,
+      "stills": 6
+    },
+    {
+      "n": 7,
+      "id": "12-widgets",
+      "title": "Widgets",
+      "date": "2026-12-22",
+      "manual": false,
+      "caption": "Laiks tavā sākuma ekrānā 📱\nLogrīki rāda laiku tagad, tuvākās stundas un nedēļu. Izvēlies sev tīkamos — arī bloķēšanas ekrānā un vadības centrā.\n„Latvia Weather\" — App Store un Google Play.\n#logrīki #iPhone #laikapstākļi #Latvija #LatviaWeather",
+      "x": "Laiks sākuma ekrānā, bloķēšanas ekrānā un vadības centrā 📱 „Latvia Weather\" logrīki iPhone un Android telefonos.",
+      "en": "Weather on your Home Screen 📱 Widgets for now, the next hours and the week. Pick the ones you like — on the Lock Screen and in Control Centre too.",
+      "ready": true,
+      "stills": 5
+    },
+    {
+      "n": 8,
+      "id": "11-share-photo",
+      "title": "Share with your photo",
+      "date": "2026-12-29",
+      "manual": false,
+      "caption": "Dalies ar laiku savā bildē 📸\nIzvēlies savu foto, un „Latvia Weather\" uzliek tam virsū pašreizējo laiku: vietu, temperatūru, vēju. Teksts augšā vai apakšā — un dalies Facebook, Instagram, X vai WhatsApp.\n„Latvia Weather\" — App Store un Google Play.\nFoto: Daniels Joffe, Unsplash\n#laikapstākļi #foto #Latvija #ziema #LatviaWeather",
+      "x": "Tava bilde + šī brīža laiks vienā attēlā 📸 „Latvia Weather\" App Store un Google Play.",
+      "en": "Share the weather on your own photo 📸 Pick a picture and the app puts the current weather on it — place, temperature, wind. Text at the top or bottom, then share. Photo: Daniels Joffe on Unsplash.",
+      "ready": true,
+      "stills": 5
+    },
+    {
+      "n": 9,
+      "id": "04-ten-day",
+      "title": "10-day forecast",
+      "date": "2027-01-02",
+      "manual": false,
+      "caption": "Plāno nedēļu? 🗓️\n10 dienu prognozē temperatūra un nokrišņi katrai dienai. Atver dienu, lai redzētu katru stundu — ar saullēktu un saulrietu.\n„Latvia Weather\" — App Store un Google Play.\n#laikaprognoze #laikapstākļi #Latvija #jaunsgads #LatviaWeather",
+      "x": "10 dienas uz priekšu, katra diena stundu pa stundai 🗓️ „Latvia Weather\" App Store un Google Play.",
+      "en": "Planning the week ahead? 🗓️ Ten days of highs, lows and rain. Open a day to see every hour, with sunrise and sunset.",
+      "ready": true,
+      "stills": 6
+    },
+    {
+      "n": 10,
+      "id": "06-map-wind",
+      "title": "Map: wind",
+      "date": "2027-01-05",
+      "manual": false,
+      "caption": "Kur šodien pūš visstiprāk? 💨\nVēja kartē redzi vēja ātrumu un virzienu visā Latvijā — šodien un rīt. Pieskaries vietai, lai redzētu brāzmas.\n„Latvia Weather\" — App Store un Google Play.\n#vējš #laikapstākļi #Latvija #laikaprognoze #LatviaWeather",
+      "x": "Vēja ātrums, virziens un brāzmas visā Latvijā 💨 „Latvia Weather\" App Store un Google Play.",
+      "en": "Where is it windy today? 💨 Wind speed and direction everywhere in Latvia, today and tomorrow. Tap a place to see gusts.",
+      "ready": true,
+      "stills": 5
+    },
+    {
+      "n": 11,
+      "id": "08-map-radar",
+      "title": "Map: radar",
+      "date": null,
+      "manual": true,
+      "caption": "Kur līst tieši tagad? 🌧️\nRadars reāllaikā virs Latvijas — atskaņo pēdējās stundas un redzi, kurp virzās nokrišņi. Radari no Latvijas, Igaunijas un Lietuvas.\n„Latvia Weather\" — App Store un Google Play.\n#radars #lietus #sniegs #Latvija #laikapstākļi #LatviaWeather",
+      "x": "Nokrišņu radars reāllaikā virs Latvijas 🌧️ „Latvia Weather\" App Store un Google Play.",
+      "en": "Where is it raining right now? 🌧️ Live radar over Latvia — play back the last hours and see where the showers are heading. Radar from Latvia, Estonia and Lithuania.",
+      "ready": false
+    },
+    {
+      "n": 12,
+      "id": "07-map-precipitation",
+      "title": "Map: precipitation",
+      "date": "2027-01-12",
+      "manual": false,
+      "caption": "Vai rīt līs? ☔\nNokrišņu kartē redzi prognozi visā Latvijā un lietus varbūtību katrai vietai. Paskaties uz rītdienu vai pieskaries vietai, lai redzētu sīkāk.\n„Latvia Weather\" — App Store un Google Play.\n#lietus #laikaprognoze #Latvija #laikapstākļi #LatviaWeather",
+      "x": "Nokrišņu prognoze un lietus varbūtība katrai vietai Latvijā ☔ „Latvia Weather\" App Store un Google Play.",
+      "en": "Will it rain tomorrow? ☔ The precipitation map shows the forecast across Latvia and the chance of rain for every place. Look ahead to tomorrow, or tap a place for the details.",
+      "ready": true,
+      "stills": 5
+    },
+    {
+      "n": 13,
+      "id": "14-favourites",
+      "title": "Favourite places",
+      "date": "2027-01-16",
+      "manual": false,
+      "caption": "Mājas, darbs, vasarnīca? ⭐\nAtzīmē sev svarīgās vietas ar zvaigznīti un pārslēdzies starp tām, pavelkot prognozi pa labi vai pa kreisi. Punktiņi rāda, kur tu esi, un izlase vienmēr ir vienā pieskārienā.\n„Latvia Weather\" — App Store un Google Play.\n#laikapstākļi #Latvija #Liepāja #Daugavpils #Sigulda #LatviaWeather",
+      "x": "Visas tavas vietas vienā pavilcienā ⭐ Rīga, Liepāja, Daugavpils, Sigulda — „Latvia Weather\" App Store un Google Play.",
+      "en": "Home, work, the summer house? ⭐ Star the places you care about and swipe between them. The dots show where you are, and your favourites are one tap away.",
+      "ready": true,
+      "stills": 5
+    },
+    {
+      "n": 14,
+      "id": "13-morning-notification",
+      "title": "Morning forecast notification",
+      "date": "2027-01-19",
+      "manual": false,
+      "caption": "Rīts sākas ar laika prognozi ☕\nKatru rītu plkst. 8:00 — šodienas prognoze tavai vietai. Arī laika brīdinājumi un brīdinājumi par salu. Laiku un vietu izvēlies iestatījumos.\n„Latvia Weather\" — App Store un Google Play.\n#laikapstākļi #rīts #Latvija #laikaprognoze #LatviaWeather",
+      "x": "Šodienas prognoze katru rītu plkst. 8:00, plus brīdinājumi un sals ☕ „Latvia Weather\" App Store un Google Play.",
+      "en": "Wake up to today's forecast ☕ Every morning at 8:00 for the place you choose, plus weather warnings and frost alerts. Pick the time in Settings.",
+      "ready": true,
+      "stills": 6
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "tour": "sharePhoto",
+  "duration": 13.8,
+  "kicker": {
+    "en": "Photo sharing",
+    "lv": "Dalies ar bildi"
+  },
+  "hook": {
+    "en": "Your photo + today's weather",
+    "lv": "Tava bilde + šodienas laiks"
+  },
+  "footage": [
+    {
+      "start": 0,
+      "dur": 1.6,
+      "still": 3.5
+    },
+    {
+      "start": 1.5,
+      "dur": 6.8,
+      "from": 3.7
+    },
+    {
+      "start": 8.2,
+      "dur": 5.6,
+      "still": 10.4
+    }
+  ],
+  "beats": [
+    {
+      "t": 1.6,
+      "d": 1.4,
+      "cap": {
+        "en": "Pick any photo",
+        "lv": "Izvēlies jebkuru bildi"
+      },
+      "ring": [
+        50,
+        700,
+        1220,
+        1640
+      ]
+    },
+    {
+      "t": 3,
+      "d": 2.8,
+      "cap": {
+        "en": "The weather goes on top…",
+        "lv": "Laiks uz bildes augšā…"
+      },
+      "ring": [
+        50,
+        700,
+        1220,
+        520
+      ]
+    },
+    {
+      "t": 5.8,
+      "d": 2.5,
+      "cap": {
+        "en": "…or at the bottom",
+        "lv": "…vai apakšā"
+      },
+      "ring": [
+        50,
+        1820,
+        1220,
+        520
+      ]
+    },
+    {
+      "t": 8.3,
+      "d": 5.5,
+      "cap": {
+        "en": "Share on Facebook, Instagram, X or WhatsApp",
+        "lv": "Dalies Facebook, Instagram, X vai WhatsApp"
+      }
+    }
+  ],
+  "promo": {
+    "hook": {
+      "en": "Your photo. Today's weather.",
+      "lv": "Tava bilde. Šodienas laiks."
+    },
+    "openFrom": 4,
+    "shots": [
+      {
+        "from": 3.5,
+        "ring": [
+          50,
+          700,
+          1220,
+          1640
+        ],
+        "label": {
+          "en": "Any photo",
+          "lv": "Jebkura bilde"
+        }
+      },
+      {
+        "from": 5.3,
+        "ring": [
+          50,
+          700,
+          1220,
+          520
+        ],
+        "label": {
+          "en": "Weather on top",
+          "lv": "Laiks virsū"
+        }
+      },
+      {
+        "still": 10.4,
+        "socials": true,
+        "ring": [
+          0,
+          1800,
+          1320,
+          1068
+        ],
+        "label": {
+          "en": "Share anywhere",
+          "lv": "Dalies jebkur"
+        }
+      }
+    ]
+  },
+  "socials": {
+    "t": 8.3
+  }
+}

@@ -1,0 +1,32 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #050b18;
+    }
+    #web-map-video {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+    }
+  </style>
+  <div id="root" data-composition-id="web-map" data-width="1920" data-height="1080">
+    <video
+      id="web-map-video"
+      class="clip"
+      src="assets/web-reel.mp4"
+      muted
+      playsinline
+      data-start="0"
+      data-duration="4.2"
+      data-media-start="9.1"
+      data-track-index="1"
+    ></video>
+  </div>
+  <script>
+    window.__timelines["web-map"] = gsap.timeline({ paused: true });
+  </script>
+</template>

@@ -1,0 +1,447 @@
+[hyperframes] check: the report is saved to /Users/fassko/Documents/projects/latvia-weather/videos/feature-series/09-map-roads/vertical/.hyperframes/artifacts/checks/e6ab6160-64ab-4191-8596-a31a5fd1dff5.json when the check ends, unless a warning says it could not be saved
+[hyperframes] browserGpuMode probe → hardware (WebGL renderer vendor="Google Inc. (Apple)" renderer="ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)")
+[INFO] [Compiler] Fetched 11 font face(s) for "Inter" from Google Fonts (cached to /Users/fassko/.cache/hyperframes/fonts/inter)
+[INFO] [Compiler] font_resolution mode=open families=1 resolved=1 unresolved_required=0 unresolved_optional=0 bundled_faces_only=0 css_lookups=1 css_cache_hit=0 css_failed=0 files=11 files_cache_hit=11 files_fetched=0 files_failed=0 files_errored=0
+[INFO] [Compiler] Injected deterministic @font-face rules for 1 requested font families
+[hyperframes] check: starting Chrome
+[hyperframes] check: loading the page
+[hyperframes] check: waiting for the page to be ready
+[hyperframes] check: checking samples
+[hyperframes] check: samples 1/9
+[hyperframes] check: samples 2/9
+[hyperframes] check: samples 3/9
+[hyperframes] check: samples 4/9
+[hyperframes] check: samples 5/9
+[hyperframes] check: samples 6/9
+[hyperframes] check: samples 7/9
+[hyperframes] check: samples 8/9
+[hyperframes] check: samples 9/9
+[hyperframes] check: running the overlap pass
+[hyperframes] check: craft 1/140
+[hyperframes] check: craft 2/140
+[hyperframes] check: craft 3/140
+[hyperframes] check: craft 4/140
+[hyperframes] check: craft 5/140
+[hyperframes] check: craft 6/140
+[hyperframes] check: craft 7/140
+[hyperframes] check: craft 8/140
+[hyperframes] check: craft 9/140
+[hyperframes] check: craft 10/140
+[hyperframes] check: craft 11/140
+[hyperframes] check: craft 12/140
+[hyperframes] check: craft 13/140
+[hyperframes] check: craft 14/140
+[hyperframes] check: craft 15/140
+[hyperframes] check: craft 16/140
+[hyperframes] check: craft 17/140
+[hyperframes] check: craft 18/140
+[hyperframes] check: craft 19/140
+[hyperframes] check: craft 20/140
+[hyperframes] check: craft 21/140
+[hyperframes] check: craft 22/140
+[hyperframes] check: craft 23/140
+[hyperframes] check: craft 24/140
+[hyperframes] check: craft 25/140
+[hyperframes] check: craft 26/140
+[hyperframes] check: craft 27/140
+[hyperframes] check: craft 28/140
+[hyperframes] check: craft 29/140
+[hyperframes] check: craft 30/140
+[hyperframes] check: craft 31/140
+[hyperframes] check: craft 32/140
+[hyperframes] check: craft 33/140
+[hyperframes] check: craft 34/140
+[hyperframes] check: craft 35/140
+[hyperframes] check: craft 36/140
+[hyperframes] check: craft 37/140
+[hyperframes] check: craft 38/140
+[hyperframes] check: craft 39/140
+[hyperframes] check: craft 40/140
+[hyperframes] check: craft 41/140
+[hyperframes] check: craft 42/140
+[hyperframes] check: craft 43/140
+[hyperframes] check: craft 44/140
+[hyperframes] check: craft 45/140
+[hyperframes] check: craft 46/140
+[hyperframes] check: craft 47/140
+[hyperframes] check: craft 48/140
+[hyperframes] check: craft 49/140
+[hyperframes] check: craft 50/140
+[hyperframes] check: craft 51/140
+[hyperframes] check: craft 52/140
+[hyperframes] check: craft 53/140
+[hyperframes] check: craft 54/140
+[hyperframes] check: craft 55/140
+[hyperframes] check: craft 56/140
+[hyperframes] check: craft 57/140
+[hyperframes] check: craft 58/140
+[hyperframes] check: craft 59/140
+[hyperframes] check: craft 60/140
+[hyperframes] check: craft 61/140
+[hyperframes] check: craft 62/140
+[hyperframes] check: craft 63/140
+[hyperframes] check: craft 64/140
+[hyperframes] check: craft 65/140
+[hyperframes] check: craft 66/140
+[hyperframes] check: craft 67/140
+[hyperframes] check: craft 68/140
+[hyperframes] check: craft 69/140
+[hyperframes] check: craft 70/140
+[hyperframes] check: craft 71/140
+[hyperframes] check: craft 72/140
+[hyperframes] check: craft 73/140
+[hyperframes] check: craft 74/140
+[hyperframes] check: craft 75/140
+[hyperframes] check: craft 76/140
+[hyperframes] check: craft 77/140
+[hyperframes] check: craft 78/140
+[hyperframes] check: craft 79/140
+[hyperframes] check: craft 80/140
+[hyperframes] check: craft 81/140
+[hyperframes] check: craft 82/140
+[hyperframes] check: craft 83/140
+[hyperframes] check: craft 84/140
+[hyperframes] check: craft 85/140
+[hyperframes] check: craft 86/140
+[hyperframes] check: craft 87/140
+[hyperframes] check: craft 88/140
+[hyperframes] check: craft 89/140
+[hyperframes] check: craft 90/140
+[hyperframes] check: craft 91/140
+[hyperframes] check: craft 92/140
+[hyperframes] check: craft 93/140
+[hyperframes] check: craft 94/140
+[hyperframes] check: craft 95/140
+[hyperframes] check: craft 96/140
+[hyperframes] check: craft 97/140
+[hyperframes] check: craft 98/140
+[hyperframes] check: craft 99/140
+[hyperframes] check: craft 100/140
+[hyperframes] check: craft 101/140
+[hyperframes] check: craft 102/140
+[hyperframes] check: craft 103/140
+[hyperframes] check: craft 104/140
+[hyperframes] check: craft 105/140
+[hyperframes] check: craft 106/140
+[hyperframes] check: craft 107/140
+[hyperframes] check: craft 108/140
+[hyperframes] check: craft 109/140
+[hyperframes] check: craft 110/140
+[hyperframes] check: craft 111/140
+[hyperframes] check: craft 112/140
+[hyperframes] check: craft 113/140
+[hyperframes] check: craft 114/140
+[hyperframes] check: craft 115/140
+[hyperframes] check: craft 116/140
+[hyperframes] check: craft 117/140
+[hyperframes] check: craft 118/140
+[hyperframes] check: craft 119/140
+[hyperframes] check: craft 120/140
+[hyperframes] check: craft 121/140
+[hyperframes] check: craft 122/140
+[hyperframes] check: craft 123/140
+[hyperframes] check: craft 124/140
+[hyperframes] check: craft 125/140
+[hyperframes] check: craft 126/140
+[hyperframes] check: craft 127/140
+[hyperframes] check: craft 128/140
+[hyperframes] check: craft 129/140
+[hyperframes] check: craft 130/140
+[hyperframes] check: craft 131/140
+[hyperframes] check: craft 132/140
+[hyperframes] check: craft 133/140
+[hyperframes] check: craft 134/140
+[hyperframes] check: craft 135/140
+[hyperframes] check: craft 136/140
+[hyperframes] check: craft 137/140
+[hyperframes] check: craft 138/140
+[hyperframes] check: craft 139/140
+[hyperframes] check: craft 140/140
+[hyperframes] check: overlap 1/18
+[hyperframes] check: overlap 2/18
+[hyperframes] check: overlap 3/18
+[hyperframes] check: overlap 4/18
+[hyperframes] check: overlap 5/18
+[hyperframes] check: overlap 6/18
+[hyperframes] check: overlap 7/18
+[hyperframes] check: overlap 8/18
+[hyperframes] check: overlap 9/18
+[hyperframes] check: overlap 10/18
+[hyperframes] check: overlap 11/18
+[hyperframes] check: overlap 12/18
+[hyperframes] check: overlap 13/18
+[hyperframes] check: overlap 14/18
+[hyperframes] check: overlap 15/18
+[hyperframes] check: overlap 16/18
+[hyperframes] check: overlap 17/18
+[hyperframes] check: overlap 18/18
+[hyperframes] check: checking samples
+[hyperframes] check: analyze 0/3
+[hyperframes] check: analyzing the samples
+[hyperframes] check: analyze 1/3
+[hyperframes] check: analyze 2/3
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 3,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "duplicate_media_discovery_risk",
+        "severity": "warning",
+        "message": "Detected 2 matching video entries with the same source/start/duration.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/fassko/Documents/projects/latvia-weather/videos/feature-series/09-map-roads/vertical/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 8 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/fassko/Documents/projects/latvia-weather/videos/feature-series/09-map-roads/vertical/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"end\"> is a timeline element that contains nested <div id=\"end-ground\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#end",
+        "dataAttributes": {},
+        "sourceFile": "/Users/fassko/Documents/projects/latvia-weather/videos/feature-series/09-map-roads/vertical/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"end\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 3,
+    "infoCount": 0,
+    "findings": [
+      {
+        "selector": "#end-title",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 293.72,
+          "y": 920.47,
+          "width": 492.55,
+          "height": 68
+        },
+        "time": 14.583,
+        "rect": {
+          "left": 293.72,
+          "top": 920.47,
+          "right": 786.27,
+          "bottom": 988.47,
+          "width": 492.55,
+          "height": 68
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Download the app.",
+        "message": "<p> \"Download the app.\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 14.583,
+        "lastSeen": 16.528,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          14.583,
+          16.528
+        ]
+      },
+      {
+        "selector": "#end-sub",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 228.13,
+          "y": 1014,
+          "width": 623.73,
+          "height": 44
+        },
+        "time": 16.528,
+        "rect": {
+          "left": 228.13,
+          "top": 1014,
+          "right": 851.86,
+          "bottom": 1058,
+          "width": 623.73,
+          "height": 44
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Search App Store or Google Play for",
+        "message": "<p> \"Search App Store or Google Play for\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 16.528,
+        "lastSeen": 16.528,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          16.528
+        ]
+      },
+      {
+        "selector": "#end-name",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 239.02,
+          "y": 1077,
+          "width": 601.95,
+          "height": 87
+        },
+        "time": 16.528,
+        "rect": {
+          "left": 239.02,
+          "top": 1077,
+          "right": 840.97,
+          "bottom": 1164,
+          "width": 601.95,
+          "height": 87
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "“Latvia Weather”",
+        "message": "<p> \"“Latvia Weather”\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 16.528,
+        "lastSeen": 16.528,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          16.528
+        ]
+      }
+    ],
+    "duration": 17.5,
+    "samples": [
+      0.972,
+      2.917,
+      4.861,
+      6.806,
+      8.75,
+      10.694,
+      12.639,
+      14.583,
+      16.528
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 3,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      0.972,
+      4.861,
+      8.75,
+      12.639,
+      16.528
+    ],
+    "checked": 11,
+    "passed": 11
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 140
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "e6ab6160-64ab-4191-8596-a31a5fd1dff5",
+    "revision": null,
+    "report": "/Users/fassko/Documents/projects/latvia-weather/videos/feature-series/09-map-roads/vertical/.hyperframes/artifacts/checks/e6ab6160-64ab-4191-8596-a31a5fd1dff5.json",
+    "attribution": "unversioned"
+  },
+  "_meta": {
+    "version": "0.9.106",
+    "latestVersion": "0.9.106",
+    "updateAvailable": false,
+    "checkedAt": "2026-11-29T08:17:48.158Z",
+    "skillsOutdated": 9,
+    "skillsMissing": 0,
+    "updateNotice": "For the user: 9 installed HyperFrames skills are out of date (this run is HyperFrames CLI 0.9.106). To update them, run: npx hyperframes update"
+  }
+}
+[hyperframes] check: report saved to /Users/fassko/Documents/projects/latvia-weather/videos/feature-series/09-map-roads/vertical/.hyperframes/artifacts/checks/e6ab6160-64ab-4191-8596-a31a5fd1dff5.json

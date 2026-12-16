@@ -1,0 +1,32 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #050b18;
+    }
+    #ios-forecast-video {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+    }
+  </style>
+  <div id="root" data-composition-id="ios-forecast" data-width="1080" data-height="1920">
+    <video
+      id="ios-forecast-video"
+      class="clip"
+      src="assets/ios-reel.mp4"
+      muted
+      playsinline
+      data-start="0"
+      data-duration="4.2"
+      data-media-start="2.6"
+      data-track-index="1"
+    ></video>
+  </div>
+  <script>
+    window.__timelines["ios-forecast"] = gsap.timeline({ paused: true });
+  </script>
+</template>

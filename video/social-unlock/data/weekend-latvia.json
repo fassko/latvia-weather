@@ -1,0 +1,101 @@
+{
+  "lang": "en",
+  "variant": "dark",
+  "scope": "latvia",
+  "horizon": "weekend",
+  "placeEn": "Latvia",
+  "placeLv": "Latvija",
+  "whenEn": "Saturday – Sunday",
+  "whenLv": "Sestdiena – svētdiena",
+  "emoji": "☀️",
+  "low": 6,
+  "high": 18,
+  "rainMm": 2.2,
+  "chartPlace": "Liepāja",
+  "hours": [
+    {
+      "hour": "00",
+      "temp": 13.1,
+      "rain": 0,
+      "dayEn": "Sat",
+      "dayLv": "Se"
+    },
+    {
+      "hour": "03",
+      "temp": 12.9,
+      "rain": 0
+    },
+    {
+      "hour": "06",
+      "temp": 12.1,
+      "rain": 0
+    },
+    {
+      "hour": "09",
+      "temp": 13,
+      "rain": 0
+    },
+    {
+      "hour": "12",
+      "temp": 16.2,
+      "rain": 0
+    },
+    {
+      "hour": "15",
+      "temp": 15.7,
+      "rain": 0
+    },
+    {
+      "hour": "18",
+      "temp": 14.9,
+      "rain": 0
+    },
+    {
+      "hour": "21",
+      "temp": 14.4,
+      "rain": 0
+    },
+    {
+      "hour": "00",
+      "temp": 13.8,
+      "rain": 0,
+      "dayEn": "Sun",
+      "dayLv": "Sv"
+    },
+    {
+      "hour": "03",
+      "temp": 13.7,
+      "rain": 0
+    },
+    {
+      "hour": "06",
+      "temp": 12.9,
+      "rain": 0
+    },
+    {
+      "hour": "09",
+      "temp": 13.5,
+      "rain": 0
+    },
+    {
+      "hour": "12",
+      "temp": 14.9,
+      "rain": 0
+    },
+    {
+      "hour": "15",
+      "temp": 14.8,
+      "rain": 0.2
+    },
+    {
+      "hour": "18",
+      "temp": 14.4,
+      "rain": 0.6
+    },
+    {
+      "hour": "21",
+      "temp": 14.1,
+      "rain": 1.4
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "tour": "hourly",
+  "duration": 15,
+  "kicker": {
+    "en": "Hourly forecast",
+    "lv": "Stundu prognoze"
+  },
+  "hook": {
+    "en": "What will the weather be at 3 pm?",
+    "lv": "Kāds laiks būs pulksten 15?"
+  },
+  "footage": [
+    {
+      "start": 0,
+      "dur": 15,
+      "from": 1
+    }
+  ],
+  "cams": [
+    {
+      "t": 1.6,
+      "z": 1.35,
+      "fy": 715
+    }
+  ],
+  "beats": [
+    {
+      "t": 1.8,
+      "d": 2.4,
+      "cap": {
+        "en": "Every hour: temperature and sky",
+        "lv": "Katra stunda: temperatūra un laiks"
+      },
+      "ring": [
+        40,
+        470,
+        1240,
+        495
+      ]
+    },
+    {
+      "t": 4.8,
+      "d": 1.8,
+      "cap": {
+        "en": "Chance of rain, millimetres and wind",
+        "lv": "Lietus varbūtība, milimetri un vējš"
+      },
+      "ring": [
+        40,
+        780,
+        1240,
+        140
+      ]
+    },
+    {
+      "t": 6.6,
+      "d": 5,
+      "cap": {
+        "en": "Swipe into the night and tomorrow",
+        "lv": "Pavelc uz nakti un rītdienu"
+      }
+    },
+    {
+      "t": 11.6,
+      "d": 1.8,
+      "cap": {
+        "en": "Sunrise and sunset, right in the timeline",
+        "lv": "Saullēkts un saulriets laika joslā"
+      },
+      "ring": [
+        355,
+        490,
+        230,
+        450
+      ]
+    },
+    {
+      "t": 13.4,
+      "d": 1.6,
+      "cap": {
+        "en": "Back to now in one swipe",
+        "lv": "Atpakaļ uz tagadni vienā vilcienā"
+      }
+    }
+  ],
+  "promo": {
+    "hook": {
+      "en": "Hour by hour.",
+      "lv": "Stundu pa stundai."
+    },
+    "openFrom": 3,
+    "shots": [
+      {
+        "from": 5.3,
+        "ring": [
+          40,
+          470,
+          1240,
+          495
+        ],
+        "label": {
+          "en": "Every hour",
+          "lv": "Katra stunda"
+        }
+      },
+      {
+        "from": 8.75,
+        "ring": [
+          40,
+          780,
+          1240,
+          140
+        ],
+        "label": {
+          "en": "Rain & wind",
+          "lv": "Lietus un vējš"
+        }
+      },
+      {
+        "from": 12.2,
+        "ring": [
+          355,
+          490,
+          230,
+          450
+        ],
+        "label": {
+          "en": "Sunrise",
+          "lv": "Saullēkts"
+        }
+      }
+    ],
+    "shotLength": 2.2
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "rows": [
+    {
+      "name": "09-map-roads-en-vertical",
+      "lang": "en",
+      "footage": "assets/footage-en.mp4",
+      "footageBlur": "assets/footage-en-blur.mp4",
+      "appStore": "assets/app-store-en.svg",
+      "googlePlay": "assets/google-play-en.png",
+      "still3_2": "assets/still-3.2-en.png",
+      "still3_2Blur": "assets/still-3.2-en-blur.png"
+    },
+    {
+      "name": "09-map-roads-lv-vertical",
+      "lang": "lv",
+      "footage": "assets/footage-lv.mp4",
+      "footageBlur": "assets/footage-lv-blur.mp4",
+      "appStore": "assets/app-store-lv.png",
+      "googlePlay": "assets/google-play-lv.png",
+      "still3_2": "assets/still-3.2-lv.png",
+      "still3_2Blur": "assets/still-3.2-lv-blur.png"
+    }
+  ]
+}

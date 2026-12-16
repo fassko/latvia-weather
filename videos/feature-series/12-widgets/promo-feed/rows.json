@@ -1,0 +1,24 @@
+{
+  "rows": [
+    {
+      "name": "12-widgets-en-promo-feed",
+      "lang": "en",
+      "footage": "assets/footage-en.mp4",
+      "footageBlur": "assets/footage-en-blur.mp4",
+      "appStore": "assets/app-store-en.svg",
+      "googlePlay": "assets/google-play-en.png",
+      "android": "assets/android-en.png",
+      "androidBlur": "assets/android-en-blur.png"
+    },
+    {
+      "name": "12-widgets-lv-promo-feed",
+      "lang": "lv",
+      "footage": "assets/footage-lv.mp4",
+      "footageBlur": "assets/footage-lv-blur.mp4",
+      "appStore": "assets/app-store-lv.png",
+      "googlePlay": "assets/google-play-lv.png",
+      "android": "assets/android-lv.png",
+      "androidBlur": "assets/android-lv-blur.png"
+    }
+  ]
+}

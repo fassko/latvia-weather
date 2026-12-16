@@ -1,0 +1,24 @@
+{
+  "rows": [
+    {
+      "name": "11-share-photo-en-promo-vertical",
+      "lang": "en",
+      "footage": "assets/footage-en.mp4",
+      "footageBlur": "assets/footage-en-blur.mp4",
+      "appStore": "assets/app-store-en.svg",
+      "googlePlay": "assets/google-play-en.png",
+      "still": "assets/still-en.png",
+      "stillBlur": "assets/still-en-blur.png"
+    },
+    {
+      "name": "11-share-photo-lv-promo-vertical",
+      "lang": "lv",
+      "footage": "assets/footage-lv.mp4",
+      "footageBlur": "assets/footage-lv-blur.mp4",
+      "appStore": "assets/app-store-lv.png",
+      "googlePlay": "assets/google-play-lv.png",
+      "still": "assets/still-lv.png",
+      "stillBlur": "assets/still-lv-blur.png"
+    }
+  ]
+}

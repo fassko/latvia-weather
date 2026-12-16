@@ -1,0 +1,71 @@
+{
+  "name": "Latvia Weather feature series",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 12 * * *"
+            }
+          ]
+        }
+      },
+      "id": "a1f0c6b2-6a1e-4b8f-9d1a-000000000001",
+      "name": "Daily 12:00 Europe/Riga",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Today's feature-series post, if any: Reel (FB, TikTok), stills (IG, FB feed, LinkedIn), X teaser, YouTube, Stories;\n// or the Stories reminder two days later. Logic: /home/node/tmp/feature-series/feature-series-publish.js.\n// Schedule and copy: /home/node/tmp/feature-series/posts.json, deployed from the Mac (videos/feature-series/schedule.mjs --deploy).\nconst loadFresh = require('/home/node/tmp/load-fresh.js');\nreturn await loadFresh('/home/node/tmp/feature-series/feature-series-publish.js').call(this, items, $env, {});\n"
+      },
+      "id": "a1f0c6b2-6a1e-4b8f-9d1a-000000000002",
+      "name": "Publish today's feature post",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Feature video series (Europe/Riga)\n\nEvery day at **12:00** the Code node reads `tmp/feature-series/posts.json`.\n\n**Episode day** (Tue/Sat):\n- Latvian explainer as a **Reel** → Facebook, TikTok\n- Latvian stills → **Instagram** post (1080×1350) and **Facebook** feed post (1440×1800)\n- 4:5 teaser video → **X**\n- English 16:9 stills → **LinkedIn** (link in the first comment)\n- English 16:9 explainer → **YouTube**\n- 9:16 teaser video → **Instagram + Facebook Stories**\n\n**Two days later** → the teaser to Stories again. Any other day → nothing.\n\nCaptions link to latvia-weather.com/get-app. Posted steps are kept in `feature-series-published.json`, so a re-run only retries what failed.\n\nCalendar and copy: `videos/feature-series/SOCIAL.md` in the website repo. After changing it, run `node schedule.mjs --deploy` on the Mac (copies videos, stills, covers, posts.json and the script here).\nRadar (post 11) has no date: post it by hand on the first wet day.",
+        "height": 520,
+        "width": 520
+      },
+      "id": "a1f0c6b2-6a1e-4b8f-9d1a-000000000003",
+      "name": "Sticky",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        160
+      ]
+    }
+  ],
+  "connections": {
+    "Daily 12:00 Europe/Riga": {
+      "main": [
+        [
+          {
+            "node": "Publish today's feature post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Riga"
+  },
+  "active": false
+}

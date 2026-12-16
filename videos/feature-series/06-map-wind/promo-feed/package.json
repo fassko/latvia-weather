@@ -1,0 +1,10 @@
+{
+  "name": "06-map-wind-promo-feed",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.9.106 preview",
+    "check": "npx --yes hyperframes@0.9.106 check",
+    "render": "npx --yes hyperframes@0.9.106 render --batch rows.json --output \"../../renders/{name}.mp4\""
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 9
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 27.5,
+    "samples": [
+      1.528,
+      4.583,
+      7.639,
+      10.694,
+      13.75,
+      16.806,
+      19.861,
+      22.917,
+      25.972
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.528,
+      7.639,
+      13.75,
+      19.861,
+      25.972
+    ],
+    "checked": 8,
+    "passed": 8
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 4,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"ANDROID\" renders at 22 px for 2.38 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "ANDROID",
+        "selector": "#and-forecast-kicker",
+        "dataAttributes": {},
+        "sourceFile": "compositions/and-forecast.html",
+        "bbox": {
+          "x": 474.86,
+          "y": 213.32,
+          "width": 130.27,
+          "height": 26
+        },
+        "time": 15.375,
+        "times": [
+          15.375
+        ],
+        "fontPx": 22,
+        "floorPx": 28,
+        "seconds": 2.375,
+        "elements": [
+          {
+            "selector": "#and-forecast-kicker",
+            "text": "ANDROID",
+            "fontPx": 22,
+            "time": 15.375,
+            "seconds": 2.375
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"ANDROID\" renders at 22 px for 2.38 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "ANDROID",
+        "selector": "#and-map-kicker",
+        "dataAttributes": {},
+        "sourceFile": "compositions/and-map.html",
+        "bbox": {
+          "x": 474.86,
+          "y": 213.32,
+          "width": 130.27,
+          "height": 26
+        },
+        "time": 17.875,
+        "times": [
+          17.875
+        ],
+        "fontPx": 22,
+        "floorPx": 28,
+        "seconds": 2.375,
+        "elements": [
+          {
+            "selector": "#and-map-kicker",
+            "text": "ANDROID",
+            "fontPx": 22,
+            "time": 17.875,
+            "seconds": 2.375
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"ANDROID\" renders at 22 px for 2.50 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "ANDROID",
+        "selector": "#and-ask-kicker",
+        "dataAttributes": {},
+        "sourceFile": "compositions/and-ask.html",
+        "bbox": {
+          "x": 474.86,
+          "y": 213.32,
+          "width": 130.27,
+          "height": 26
+        },
+        "time": 20.375,
+        "times": [
+          20.375
+        ],
+        "fontPx": 22,
+        "floorPx": 28,
+        "seconds": 2.5,
+        "elements": [
+          {
+            "selector": "#and-ask-kicker",
+            "text": "ANDROID",
+            "fontPx": 22,
+            "time": 20.375,
+            "seconds": 2.5
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"apps.apple.com/us/app/latvia-weather/id682090...\" renders at 22 px for 3.38 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "apps.apple.com/us/app/latvia-weather/id6820900202",
+        "selector": "#end-store-url",
+        "dataAttributes": {},
+        "sourceFile": "compositions/endcard.html",
+        "bbox": {
+          "x": 256.89,
+          "y": 1253.3,
+          "width": 566.2,
+          "height": 26
+        },
+        "time": 24.125,
+        "times": [
+          24.125
+        ],
+        "fontPx": 22,
+        "floorPx": 28,
+        "seconds": 3.375,
+        "elements": [
+          {
+            "selector": "#end-store-url",
+            "text": "apps.apple.com/us/app/latvia-weather/id6820900202",
+            "fontPx": 22,
+            "time": 24.125,
+            "seconds": 3.375
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 220
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}
