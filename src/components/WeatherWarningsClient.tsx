@@ -64,14 +64,10 @@ function warningRegionText(warning: WeatherWarning, locale: string): string {
   return regions.join(", ");
 }
 
-function warningHeadline(warning: WeatherWarning, locale: string): string {
-  const text = prefersLatvianWeatherCopy(locale)
+function warningText(warning: WeatherWarning, locale: string): string {
+  return prefersLatvianWeatherCopy(locale)
     ? warning.textLv
     : warning.textEn || warning.textLv;
-  const firstSentence = text.split(/(?<=[.!?…])\s+/)[0]?.trim() || text.trim();
-  return firstSentence.length > 110
-    ? `${firstSentence.slice(0, 107).trimEnd()}…`
-    : firstSentence;
 }
 
 export function WeatherWarningsClient({
@@ -198,8 +194,8 @@ export function WeatherWarningsClient({
 
             {!expanded ? (
               <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
-                <p className="min-w-0 flex-1 text-sm leading-5 opacity-90">
-                  {warningHeadline(primary, locale)}
+                <p className="line-clamp-3 w-full text-sm leading-5 opacity-90">
+                  {warningText(primary, locale)}
                 </p>
                 <button
                   type="button"
@@ -219,15 +215,11 @@ export function WeatherWarningsClient({
             ) : (
               <ul className="mt-1 space-y-3">
                 {visibleWarnings.map((warning) => {
-                  const text =
-                    prefersLatvianWeatherCopy(locale)
-                      ? warning.textLv
-                      : warning.textEn || warning.textLv;
                   const regions = warningRegionText(warning, locale);
 
                   return (
                     <li key={warning.id}>
-                      <p className="text-sm leading-6">{text}</p>
+                      <p className="text-sm leading-6">{warningText(warning, locale)}</p>
                       <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs opacity-75">
                         <p>
                           {t("source")} LVĢMC{regions ? ` · ${regions}` : ""}
