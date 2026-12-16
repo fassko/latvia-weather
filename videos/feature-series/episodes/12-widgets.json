@@ -1,0 +1,119 @@
+{
+  "tour": "widgets",
+  "duration": 18.5,
+  "kicker": {
+    "en": "Widgets",
+    "lv": "Logrīki"
+  },
+  "hook": {
+    "en": "Weather on your Home Screen",
+    "lv": "Laiks tavā sākuma ekrānā"
+  },
+  "footage": [
+    {
+      "start": 0,
+      "dur": 14.5,
+      "from": 1
+    }
+  ],
+  "beats": [
+    {
+      "t": 1.8,
+      "d": 4.2,
+      "cap": {
+        "en": "Now, the next hours and the week",
+        "lv": "Tagad, tuvākās stundas un nedēļa"
+      }
+    },
+    {
+      "t": 6.5,
+      "d": 4.5,
+      "cap": {
+        "en": "Pick the ones you like",
+        "lv": "Izvēlies sev tīkamos"
+      }
+    },
+    {
+      "t": 11,
+      "d": 3.5,
+      "cap": {
+        "en": "Lock Screen and Control Centre too",
+        "lv": "Arī bloķēšanas ekrānā un vadības centrā"
+      }
+    },
+    {
+      "t": 14.5,
+      "d": 4,
+      "cap": {
+        "en": "And on Android",
+        "lv": "Un arī Android tālrunī"
+      }
+    }
+  ],
+  "promo": {
+    "hook": {
+      "en": "Weather on your Home Screen.",
+      "lv": "Laiks tavā sākuma ekrānā."
+    },
+    "openFrom": 2.5,
+    "shots": [
+      {
+        "from": 2.5,
+        "ring": [
+          130,
+          370,
+          1060,
+          550
+        ],
+        "label": {
+          "en": "Now",
+          "lv": "Tagad"
+        }
+      },
+      {
+        "from": 3.8,
+        "ring": [
+          130,
+          920,
+          1060,
+          500
+        ],
+        "label": {
+          "en": "Next hours",
+          "lv": "Tuvākās stundas"
+        }
+      },
+      {
+        "from": 3.9,
+        "ring": [
+          130,
+          1480,
+          1060,
+          1090
+        ],
+        "label": {
+          "en": "The week",
+          "lv": "Nedēļa"
+        }
+      },
+      {
+        "android": true,
+        "label": {
+          "en": "Android too",
+          "lv": "Arī Android"
+        }
+      }
+    ]
+  },
+  "android": {
+    "start": 14.5,
+    "image": "05-widgets.png"
+  },
+  "stills": [
+    1.2,
+    4.74,
+    9.65,
+    13.45,
+    17.3
+  ]
+}

@@ -1,0 +1,92 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #050b18;
+      font-family: Inter, sans-serif;
+      color: #f8fafc;
+    }
+    #and-forecast-shot {
+      position: absolute;
+      inset: 0;
+    }
+    #and-forecast-kicker,
+    #and-forecast-title {
+      position: absolute;
+      left: 80px;
+      right: 80px;
+      text-align: center;
+      opacity: 0;
+    }
+    #and-forecast-kicker {
+      top: 210px;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: #7fb0ff;
+    }
+    #and-forecast-title {
+      top: 256px;
+      font-size: 68px;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.02;
+    }
+    #and-forecast-phone {
+      position: absolute;
+      left: 220px;
+      top: 500px;
+      width: 640px;
+      height: 1280px;
+      border-radius: 54px;
+      overflow: hidden;
+      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.5);
+      transform-origin: 50% 30%;
+    }
+    #and-forecast-phone img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+  </style>
+  <div id="root" data-composition-id="and-forecast" data-width="1920" data-height="1080">
+    <div
+      id="and-forecast-shot"
+      class="clip"
+      data-start="0"
+      data-duration="2.5"
+      data-track-index="1"
+      data-layout-allow-overflow
+    >
+      <p id="and-forecast-kicker">ANDROID</p>
+      <h2 id="and-forecast-title">Hour by hour</h2>
+      <div id="and-forecast-phone">
+        <img src="assets/and-forecast.png" alt="" />
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(
+      "#and-forecast-kicker",
+      { opacity: 0, y: 14 },
+      { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" },
+      0.06,
+    );
+    tl.fromTo(
+      "#and-forecast-title",
+      { opacity: 0, y: 20 },
+      { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" },
+      0.12,
+    );
+    tl.fromTo(
+      "#and-forecast-phone",
+      { scale: 1.06 },
+      { scale: 1, duration: 2.45, ease: "power1.out" },
+      0,
+    );
+    window.__timelines["and-forecast"] = tl;
+  </script>
+</template>

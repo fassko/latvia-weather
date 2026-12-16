@@ -1,0 +1,121 @@
+{
+  "tour": "mapTemperature",
+  "duration": 11,
+  "kicker": {
+    "en": "Weather map",
+    "lv": "Laikapstākļu karte"
+  },
+  "hook": {
+    "en": "How warm is it across Latvia?",
+    "lv": "Cik silts ir visā Latvijā?"
+  },
+  "footage": [
+    {
+      "start": 0,
+      "dur": 1.6,
+      "still": 3.2
+    },
+    {
+      "start": 1.5,
+      "dur": 7.8,
+      "from": 2.6
+    },
+    {
+      "start": 9.3,
+      "dur": 1.7,
+      "still": 10.3
+    }
+  ],
+  "beats": [
+    {
+      "t": 1.8,
+      "d": 2.2,
+      "cap": {
+        "en": "Temperature in every corner of Latvia",
+        "lv": "Temperatūra katrā Latvijas nostūrī"
+      },
+      "ring": [
+        40,
+        975,
+        1280,
+        825
+      ]
+    },
+    {
+      "t": 4,
+      "d": 4,
+      "cap": {
+        "en": "Tap a place for wind and gusts",
+        "lv": "Pieskaries vietai – vējš un brāzmas"
+      },
+      "ring": [
+        60,
+        1680,
+        1200,
+        1000
+      ]
+    },
+    {
+      "t": 8,
+      "d": 3,
+      "cap": {
+        "en": "Colours show warm and cold",
+        "lv": "Krāsas rāda siltumu un aukstumu"
+      },
+      "ring": [
+        40,
+        2080,
+        560,
+        140
+      ]
+    }
+  ],
+  "promo": {
+    "hook": {
+      "en": "How warm is Latvia?",
+      "lv": "Cik silta ir Latvija?"
+    },
+    "openFrom": 3.2,
+    "shots": [
+      {
+        "from": 2.4,
+        "ring": [
+          40,
+          975,
+          1280,
+          825
+        ],
+        "label": {
+          "en": "Every town",
+          "lv": "Katra pilsēta"
+        }
+      },
+      {
+        "from": 6.5,
+        "ring": [
+          60,
+          1680,
+          1200,
+          1000
+        ],
+        "label": {
+          "en": "Tap a place",
+          "lv": "Pieskaries vietai"
+        }
+      },
+      {
+        "from": 9.3,
+        "ring": [
+          40,
+          2080,
+          560,
+          140
+        ],
+        "label": {
+          "en": "Warm or cold",
+          "lv": "Silts vai auksts"
+        }
+      }
+    ]
+  }
+}

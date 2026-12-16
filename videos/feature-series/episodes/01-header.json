@@ -1,0 +1,213 @@
+{
+  "tour": "header",
+  "duration": 24,
+  "kicker": {
+    "en": "Weather now",
+    "lv": "Laiks tagad"
+  },
+  "hook": {
+    "en": "What's at the top of the forecast?",
+    "lv": "Kas redzams prognozes augšā?"
+  },
+  "footage": [
+    {
+      "start": 0,
+      "dur": 11.2,
+      "still": 2
+    },
+    {
+      "start": 11,
+      "dur": 13,
+      "from": 8
+    }
+  ],
+  "cams": [
+    {
+      "t": 1.1,
+      "z": 1.42,
+      "fy": 700
+    },
+    {
+      "t": 11.7,
+      "z": 1
+    }
+  ],
+  "beats": [
+    {
+      "t": 1.8,
+      "d": 1.8,
+      "cap": {
+        "en": "Temperature and sky right now",
+        "lv": "Temperatūra un laiks tagad"
+      },
+      "ring": [
+        29,
+        488,
+        1263,
+        213
+      ]
+    },
+    {
+      "t": 3.6,
+      "d": 1.8,
+      "cap": {
+        "en": "Feels like, today's high and low",
+        "lv": "Sajūtu temperatūra, dienas augstākā un zemākā"
+      },
+      "ring": [
+        268,
+        574,
+        414,
+        136
+      ]
+    },
+    {
+      "t": 5.4,
+      "d": 1.8,
+      "cap": {
+        "en": "Wind, sunrise and sunset",
+        "lv": "Vējš, saullēkts un saulriets"
+      },
+      "ring": [
+        33,
+        726,
+        796,
+        108
+      ]
+    },
+    {
+      "t": 7.2,
+      "d": 1.8,
+      "cap": {
+        "en": "When rain or snow is due",
+        "lv": "Kad gaidāms lietus vai sniegs"
+      },
+      "ring": [
+        33,
+        843,
+        627,
+        108
+      ],
+      "ringLv": [
+        33,
+        843,
+        926,
+        108
+      ]
+    },
+    {
+      "t": 9,
+      "d": 1.8,
+      "cap": {
+        "en": "The day in one line",
+        "lv": "Diena vienā teikumā"
+      },
+      "ring": [
+        29,
+        959,
+        972,
+        79
+      ]
+    },
+    {
+      "t": 10.8,
+      "d": 1.3,
+      "cap": {
+        "en": "Tap it for more",
+        "lv": "Pieskaries, lai redzētu vairāk"
+      },
+      "ring": [
+        29,
+        488,
+        1263,
+        213
+      ]
+    },
+    {
+      "t": 12.1,
+      "d": 4.3,
+      "cap": {
+        "en": "Gusts, humidity, pressure, UV and more",
+        "lv": "Brāzmas, mitrums, spiediens, UV un citi"
+      }
+    },
+    {
+      "t": 16.5,
+      "d": 1.5,
+      "cap": {
+        "en": "Tap the place name",
+        "lv": "Pieskaries vietas nosaukumam"
+      },
+      "ring": [
+        185,
+        209,
+        332,
+        130
+      ]
+    },
+    {
+      "t": 18,
+      "d": 4.8,
+      "cap": {
+        "en": "Search 600+ places",
+        "lv": "Meklē starp 600+ vietām"
+      }
+    },
+    {
+      "t": 22.8,
+      "d": 1.2,
+      "cap": {
+        "en": "All of it at a glance",
+        "lv": "Viss vienā skatienā"
+      }
+    }
+  ],
+  "promo": {
+    "hook": {
+      "en": "All the weather. One glance.",
+      "lv": "Viss par laiku. Vienā skatienā."
+    },
+    "openFrom": 2,
+    "shots": [
+      {
+        "from": 2,
+        "ring": [
+          29,
+          488,
+          1263,
+          213
+        ],
+        "label": {
+          "en": "Right now",
+          "lv": "Tieši tagad"
+        }
+      },
+      {
+        "from": 3.5,
+        "ring": [
+          33,
+          726,
+          796,
+          108
+        ],
+        "label": {
+          "en": "Wind & sunrise",
+          "lv": "Vējš un saullēkts"
+        }
+      },
+      {
+        "from": 10.5,
+        "ring": [
+          40,
+          1380,
+          1240,
+          1440
+        ],
+        "label": {
+          "en": "Every reading",
+          "lv": "Visi rādījumi"
+        }
+      }
+    ]
+  }
+}

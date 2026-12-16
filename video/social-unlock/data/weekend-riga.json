@@ -1,0 +1,101 @@
+{
+  "lang": "en",
+  "variant": "dark",
+  "scope": "riga",
+  "horizon": "weekend",
+  "placeEn": "Rīga",
+  "placeLv": "Rīga",
+  "whenEn": "Saturday – Sunday",
+  "whenLv": "Sestdiena – svētdiena",
+  "emoji": "☀️",
+  "low": 8,
+  "high": 18,
+  "rainMm": 0,
+  "chartPlace": "Rīga",
+  "hours": [
+    {
+      "hour": "00",
+      "temp": 12.1,
+      "rain": 0,
+      "dayEn": "Sat",
+      "dayLv": "Se"
+    },
+    {
+      "hour": "03",
+      "temp": 9,
+      "rain": 0
+    },
+    {
+      "hour": "06",
+      "temp": 7.9,
+      "rain": 0
+    },
+    {
+      "hour": "09",
+      "temp": 9.2,
+      "rain": 0
+    },
+    {
+      "hour": "12",
+      "temp": 14.4,
+      "rain": 0
+    },
+    {
+      "hour": "15",
+      "temp": 17.5,
+      "rain": 0
+    },
+    {
+      "hour": "18",
+      "temp": 16.2,
+      "rain": 0
+    },
+    {
+      "hour": "21",
+      "temp": 13.7,
+      "rain": 0
+    },
+    {
+      "hour": "00",
+      "temp": 13.5,
+      "rain": 0,
+      "dayEn": "Sun",
+      "dayLv": "Sv"
+    },
+    {
+      "hour": "03",
+      "temp": 12.2,
+      "rain": 0
+    },
+    {
+      "hour": "06",
+      "temp": 12.2,
+      "rain": 0
+    },
+    {
+      "hour": "09",
+      "temp": 11.9,
+      "rain": 0
+    },
+    {
+      "hour": "12",
+      "temp": 14.7,
+      "rain": 0
+    },
+    {
+      "hour": "15",
+      "temp": 16.1,
+      "rain": 0
+    },
+    {
+      "hour": "18",
+      "temp": 15.3,
+      "rain": 0
+    },
+    {
+      "hour": "21",
+      "temp": 12.3,
+      "rain": 0
+    }
+  ]
+}

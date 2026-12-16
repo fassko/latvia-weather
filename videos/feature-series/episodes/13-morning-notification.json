@@ -1,0 +1,139 @@
+{
+  "tour": "morningNotification",
+  "duration": 15,
+  "kicker": {
+    "en": "Morning forecast",
+    "lv": "Rīta prognoze"
+  },
+  "hook": {
+    "en": "Wake up to today's forecast",
+    "lv": "Rīts sākas ar laika prognozi"
+  },
+  "footage": [
+    {
+      "start": 0,
+      "dur": 15,
+      "from": 1
+    }
+  ],
+  "beats": [
+    {
+      "t": 1.6,
+      "d": 2.6,
+      "cap": {
+        "en": "Today's forecast at 8:00",
+        "lv": "Šodienas prognoze plkst. 8:00"
+      },
+      "ring": [
+        110,
+        1670,
+        1100,
+        210
+      ]
+    },
+    {
+      "t": 4.2,
+      "d": 1.4,
+      "cap": {
+        "en": "Weather warnings too",
+        "lv": "Arī laika brīdinājumi"
+      },
+      "ring": [
+        110,
+        1395,
+        1100,
+        215
+      ]
+    },
+    {
+      "t": 5.6,
+      "d": 1.6,
+      "cap": {
+        "en": "And frost alerts",
+        "lv": "Un brīdinājumi par salu"
+      },
+      "ring": [
+        110,
+        1935,
+        1100,
+        215
+      ]
+    },
+    {
+      "t": 7.2,
+      "d": 4,
+      "cap": {
+        "en": "Pick the time in Settings",
+        "lv": "Laiku izvēlies iestatījumos"
+      },
+      "ring": [
+        30,
+        990,
+        1260,
+        280
+      ]
+    },
+    {
+      "t": 11.2,
+      "d": 3.8,
+      "cap": {
+        "en": "For the place you choose",
+        "lv": "Vietai, ko izvēlies"
+      },
+      "ring": [
+        30,
+        540,
+        1260,
+        95
+      ]
+    }
+  ],
+  "promo": {
+    "hook": {
+      "en": "Wake up to the forecast.",
+      "lv": "Rīts ar laika prognozi."
+    },
+    "openFrom": 2.6,
+    "shots": [
+      {
+        "from": 3,
+        "ring": [
+          110,
+          1670,
+          1100,
+          210
+        ],
+        "label": {
+          "en": "Every morning",
+          "lv": "Katru rītu"
+        }
+      },
+      {
+        "from": 5,
+        "ring": [
+          110,
+          1395,
+          1100,
+          215
+        ],
+        "label": {
+          "en": "Warnings",
+          "lv": "Brīdinājumi"
+        }
+      },
+      {
+        "from": 11,
+        "ring": [
+          30,
+          990,
+          1260,
+          280
+        ],
+        "label": {
+          "en": "Your time",
+          "lv": "Tavs laiks"
+        }
+      }
+    ]
+  }
+}

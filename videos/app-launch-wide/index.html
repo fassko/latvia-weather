@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #050b18;
+        --ink: #f8fafc;
+        --font-display: Inter, sans-serif;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--ground);
+        font-family: var(--font-display);
+      }
+      .clip {
+        position: absolute;
+        inset: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="27.5"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div
+        id="ground"
+        class="clip"
+        data-start="0"
+        data-duration="27.5"
+        data-track-index="0"
+        data-track-kind="graphics"
+        style="z-index: 0; background: #050b18"
+      ></div>
+
+      <div
+        id="web-map"
+        class="clip"
+        data-composition-id="web-map"
+        data-composition-src="compositions/web-map.html"
+        data-start="0"
+        data-duration="4.2"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 1"
+      ></div>
+      <div
+        id="ios-map"
+        class="clip"
+        data-composition-id="ios-map"
+        data-composition-src="compositions/ios-map.html"
+        data-start="4.2"
+        data-duration="4.2"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 1"
+      ></div>
+      <div
+        id="ios-widgets"
+        class="clip"
+        data-composition-id="ios-widgets"
+        data-composition-src="compositions/ios-widgets.html"
+        data-start="8.4"
+        data-duration="3.4"
+        data-track-index="3"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 1"
+      ></div>
+      <div
+        id="ios-ask"
+        class="clip"
+        data-composition-id="ios-ask"
+        data-composition-src="compositions/ios-ask.html"
+        data-start="11.8"
+        data-duration="3.4"
+        data-track-index="4"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 1"
+      ></div>
+      <div
+        id="and-forecast"
+        class="clip"
+        data-composition-id="and-forecast"
+        data-composition-src="compositions/and-forecast.html"
+        data-start="15.2"
+        data-duration="2.5"
+        data-track-index="5"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 1"
+      ></div>
+      <div
+        id="and-map"
+        class="clip"
+        data-composition-id="and-map"
+        data-composition-src="compositions/and-map.html"
+        data-start="17.7"
+        data-duration="2.5"
+        data-track-index="6"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 1"
+      ></div>
+      <div
+        id="and-ask"
+        class="clip"
+        data-composition-id="and-ask"
+        data-composition-src="compositions/and-ask.html"
+        data-start="20.2"
+        data-duration="2.6"
+        data-track-index="7"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 1"
+      ></div>
+      <div
+        id="endcard"
+        class="clip"
+        data-composition-id="endcard"
+        data-composition-src="compositions/endcard.html"
+        data-start="22.8"
+        data-duration="4.7"
+        data-track-index="8"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 1"
+      ></div>
+
+      <audio
+        id="bed"
+        src="assets/music.wav"
+        data-start="0"
+        data-duration="27.5"
+        data-volume="0.55"
+        data-fade-in="0.35"
+        data-fade-out="1.1"
+        data-track-index="9"
+      ></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

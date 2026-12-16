@@ -1,0 +1,137 @@
+{
+  "tour": "assistant",
+  "duration": 15,
+  "kicker": {
+    "en": "Weather assistant",
+    "lv": "Laikapstākļu palīgs"
+  },
+  "hook": {
+    "en": "Ask the weather anything",
+    "lv": "Jautā par laiku jebko"
+  },
+  "footage": [
+    {
+      "start": 0,
+      "dur": 6,
+      "from": 1
+    },
+    {
+      "start": 6,
+      "dur": 9,
+      "from": 11.5
+    }
+  ],
+  "cams": [
+    {
+      "t": 1.2,
+      "z": 1.2,
+      "fy": 1300
+    }
+  ],
+  "beats": [
+    {
+      "t": 2,
+      "d": 2.6,
+      "cap": {
+        "en": "Type your question",
+        "lv": "Uzraksti savu jautājumu"
+      },
+      "ring": [
+        20,
+        2350,
+        1280,
+        150
+      ]
+    },
+    {
+      "t": 4.6,
+      "d": 1.4,
+      "cap": {
+        "en": "It reads the LVĢMC forecast…",
+        "lv": "Tas izmanto LVĢMC prognozi…"
+      }
+    },
+    {
+      "t": 6,
+      "d": 5,
+      "cap": {
+        "en": "…and answers in plain words",
+        "lv": "…un atbild vienkāršiem vārdiem"
+      },
+      "ring": [
+        30,
+        760,
+        1260,
+        1100
+      ]
+    },
+    {
+      "t": 11,
+      "d": 4,
+      "cap": {
+        "en": "Copy or share the answer",
+        "lv": "Kopē vai dalies ar atbildi"
+      },
+      "ring": [
+        30,
+        1835,
+        600,
+        110
+      ],
+      "ringLv": [
+        30,
+        1555,
+        600,
+        110
+      ]
+    }
+  ],
+  "promo": {
+    "hook": {
+      "en": "Just ask.",
+      "lv": "Vienkārši pajautā."
+    },
+    "openFrom": 1.5,
+    "shots": [
+      {
+        "from": 4.2,
+        "ring": [
+          20,
+          2350,
+          1280,
+          150
+        ],
+        "label": {
+          "en": "Ask anything",
+          "lv": "Jautā jebko"
+        }
+      },
+      {
+        "from": 15,
+        "ring": [
+          30,
+          760,
+          1260,
+          560
+        ],
+        "label": {
+          "en": "Clear answers",
+          "lv": "Skaidras atbildes"
+        }
+      },
+      {
+        "from": 17,
+        "ring": [
+          30,
+          760,
+          1260,
+          1100
+        ],
+        "label": {
+          "en": "From LVĢMC data",
+          "lv": "No LVĢMC datiem"
+        }
+      }
+    ]
+  }
+}

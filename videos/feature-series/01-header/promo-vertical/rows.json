@@ -1,0 +1,20 @@
+{
+  "rows": [
+    {
+      "name": "01-header-en-promo-vertical",
+      "lang": "en",
+      "footage": "assets/footage-en.mp4",
+      "footageBlur": "assets/footage-en-blur.mp4",
+      "appStore": "assets/app-store-en.svg",
+      "googlePlay": "assets/google-play-en.png"
+    },
+    {
+      "name": "01-header-lv-promo-vertical",
+      "lang": "lv",
+      "footage": "assets/footage-lv.mp4",
+      "footageBlur": "assets/footage-lv-blur.mp4",
+      "appStore": "assets/app-store-lv.png",
+      "googlePlay": "assets/google-play-lv.png"
+    }
+  ]
+}

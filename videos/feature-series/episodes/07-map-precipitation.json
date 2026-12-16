@@ -1,0 +1,135 @@
+{
+  "tour": "mapRain",
+  "duration": 12.2,
+  "kicker": {
+    "en": "Precipitation map",
+    "lv": "Nokrišņu karte"
+  },
+  "hook": {
+    "en": "Will it rain tomorrow?",
+    "lv": "Vai rīt līs?"
+  },
+  "footage": [
+    {
+      "start": 0,
+      "dur": 1.6,
+      "still": 3.2
+    },
+    {
+      "start": 1.5,
+      "dur": 2,
+      "from": 2.6
+    },
+    {
+      "start": 3.5,
+      "dur": 8.7,
+      "from": 6.3
+    }
+  ],
+  "beats": [
+    {
+      "t": 1.6,
+      "d": 1.9,
+      "cap": {
+        "en": "Precipitation forecast across Latvia",
+        "lv": "Nokrišņu prognoze visā Latvijā"
+      },
+      "ring": [
+        40,
+        975,
+        1280,
+        825
+      ]
+    },
+    {
+      "t": 3.5,
+      "d": 2.2,
+      "cap": {
+        "en": "Look ahead to tomorrow",
+        "lv": "Paskaties uz rītdienu"
+      },
+      "ring": [
+        40,
+        2270,
+        1240,
+        330
+      ]
+    },
+    {
+      "t": 5.7,
+      "d": 4,
+      "cap": {
+        "en": "Tap a place for the details",
+        "lv": "Pieskaries vietai, lai redzētu sīkāk"
+      },
+      "ring": [
+        60,
+        1680,
+        1200,
+        1000
+      ]
+    },
+    {
+      "t": 9.7,
+      "d": 2.5,
+      "cap": {
+        "en": "Chance of rain for every place",
+        "lv": "Lietus varbūtība katrai vietai"
+      },
+      "ring": [
+        40,
+        975,
+        1280,
+        825
+      ]
+    }
+  ],
+  "promo": {
+    "hook": {
+      "en": "Rain tomorrow?",
+      "lv": "Rīt līs?"
+    },
+    "openFrom": 3.2,
+    "shots": [
+      {
+        "from": 7,
+        "ring": [
+          40,
+          2270,
+          1240,
+          330
+        ],
+        "label": {
+          "en": "Look ahead",
+          "lv": "Skaties uz priekšu"
+        }
+      },
+      {
+        "from": 10.5,
+        "ring": [
+          60,
+          1680,
+          1200,
+          1000
+        ],
+        "label": {
+          "en": "Rain chance",
+          "lv": "Lietus varbūtība"
+        }
+      },
+      {
+        "from": 12.25,
+        "ring": [
+          40,
+          975,
+          1280,
+          825
+        ],
+        "label": {
+          "en": "Every place",
+          "lv": "Katra vieta"
+        }
+      }
+    ]
+  }
+}

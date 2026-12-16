@@ -1,0 +1,140 @@
+{
+  "tour": "tenDay",
+  "duration": 15,
+  "kicker": {
+    "en": "10-day forecast",
+    "lv": "10 dienu prognoze"
+  },
+  "hook": {
+    "en": "Planning the week ahead?",
+    "lv": "Plāno nedēļu?"
+  },
+  "footage": [
+    {
+      "start": 0,
+      "dur": 15,
+      "from": 1
+    }
+  ],
+  "cams": [
+    {
+      "t": 1.5,
+      "z": 1.25,
+      "fy": 1300
+    }
+  ],
+  "beats": [
+    {
+      "t": 1.8,
+      "d": 1.4,
+      "cap": {
+        "en": "Ten days: highs, lows and rain",
+        "lv": "10 dienas: temperatūra un nokrišņi"
+      },
+      "ring": [
+        50,
+        490,
+        1225,
+        545
+      ]
+    },
+    {
+      "t": 3.2,
+      "d": 1.8,
+      "cap": {
+        "en": "Open a day…",
+        "lv": "Atver dienu…"
+      },
+      "ring": [
+        50,
+        690,
+        1225,
+        190
+      ]
+    },
+    {
+      "t": 5,
+      "d": 4.5,
+      "cap": {
+        "en": "…to see every hour",
+        "lv": "…un redzi katru stundu"
+      },
+      "ring": [
+        50,
+        880,
+        1225,
+        1240
+      ]
+    },
+    {
+      "t": 10,
+      "d": 2.5,
+      "cap": {
+        "en": "Sunrise and sunset for every day",
+        "lv": "Saullēkts un saulriets katrai dienai"
+      },
+      "ring": [
+        50,
+        1810,
+        1225,
+        110
+      ]
+    },
+    {
+      "t": 12.5,
+      "d": 2.5,
+      "cap": {
+        "en": "Plan the whole week",
+        "lv": "Plāno visu nedēļu"
+      }
+    }
+  ],
+  "promo": {
+    "hook": {
+      "en": "10 days ahead.",
+      "lv": "10 dienas uz priekšu."
+    },
+    "openFrom": 3,
+    "shots": [
+      {
+        "from": 3,
+        "ring": [
+          50,
+          490,
+          1225,
+          545
+        ],
+        "label": {
+          "en": "10 days",
+          "lv": "10 dienas"
+        }
+      },
+      {
+        "from": 6.5,
+        "ring": [
+          50,
+          880,
+          1225,
+          1240
+        ],
+        "label": {
+          "en": "Every hour",
+          "lv": "Katra stunda"
+        }
+      },
+      {
+        "from": 12.5,
+        "ring": [
+          50,
+          1810,
+          1225,
+          110
+        ],
+        "label": {
+          "en": "Sunset",
+          "lv": "Saulriets"
+        }
+      }
+    ]
+  }
+}

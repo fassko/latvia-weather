@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+/*
+ * Grayscale antialiasing with geometric glyph advances keeps rasterisation
+ * identical in every render tab. Same rule as video/promo.
+ */
+* {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}

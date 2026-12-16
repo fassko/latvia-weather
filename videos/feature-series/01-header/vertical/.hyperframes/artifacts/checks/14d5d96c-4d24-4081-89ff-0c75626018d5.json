@@ -1,0 +1,311 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 4,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "duplicate_media_discovery_risk",
+        "severity": "warning",
+        "message": "Detected 2 matching img entries with the same source/start/duration.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/fassko/Documents/projects/latvia-weather/videos/feature-series/01-header/vertical/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation."
+      },
+      {
+        "code": "duplicate_media_discovery_risk",
+        "severity": "warning",
+        "message": "Detected 2 matching video entries with the same source/start/duration.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/fassko/Documents/projects/latvia-weather/videos/feature-series/01-header/vertical/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 23 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/fassko/Documents/projects/latvia-weather/videos/feature-series/01-header/vertical/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"end\"> is a timeline element that contains nested <div id=\"end-ground\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#end",
+        "dataAttributes": {},
+        "sourceFile": "/Users/fassko/Documents/projects/latvia-weather/videos/feature-series/01-header/vertical/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"end\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 4,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "warning",
+        "time": 4.583,
+        "selector": "#phone",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 88.44,
+          "top": 482.62,
+          "right": 991.56,
+          "bottom": 2385.42,
+          "width": 903.12,
+          "height": 1902.8
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "bottom": 465.42
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 88.44,
+          "y": 482.62,
+          "width": 903.12,
+          "height": 1902.8
+        },
+        "firstSeen": 1.528,
+        "lastSeen": 10.694,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          1.528,
+          4.583,
+          7.639,
+          10.694
+        ]
+      },
+      {
+        "selector": "#end-title",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 293.72,
+          "y": 917,
+          "width": 492.55,
+          "height": 68
+        },
+        "time": 25.972,
+        "rect": {
+          "left": 293.72,
+          "top": 917,
+          "right": 786.27,
+          "bottom": 985,
+          "width": 492.55,
+          "height": 68
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Download the app.",
+        "message": "<p> \"Download the app.\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 25.972,
+        "lastSeen": 25.972,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          25.972
+        ]
+      },
+      {
+        "selector": "#end-sub",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 228.13,
+          "y": 1014,
+          "width": 623.73,
+          "height": 44
+        },
+        "time": 25.972,
+        "rect": {
+          "left": 228.13,
+          "top": 1014,
+          "right": 851.86,
+          "bottom": 1058,
+          "width": 623.73,
+          "height": 44
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Search App Store or Google Play for",
+        "message": "<p> \"Search App Store or Google Play for\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 25.972,
+        "lastSeen": 25.972,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          25.972
+        ]
+      },
+      {
+        "selector": "#end-name",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 239.02,
+          "y": 1077,
+          "width": 601.95,
+          "height": 87
+        },
+        "time": 25.972,
+        "rect": {
+          "left": 239.02,
+          "top": 1077,
+          "right": 840.97,
+          "bottom": 1164,
+          "width": 601.95,
+          "height": 87
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "“Latvia Weather”",
+        "message": "<p> \"“Latvia Weather”\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 25.972,
+        "lastSeen": 25.972,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          25.972
+        ]
+      }
+    ],
+    "duration": 27.5,
+    "samples": [
+      1.528,
+      4.583,
+      7.639,
+      10.694,
+      13.75,
+      16.806,
+      19.861,
+      22.917,
+      25.972
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 4,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.528,
+      7.639,
+      13.75,
+      19.861,
+      25.972
+    ],
+    "checked": 11,
+    "passed": 11
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 220
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

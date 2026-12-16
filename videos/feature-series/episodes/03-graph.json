@@ -1,0 +1,154 @@
+{
+  "tour": "graph",
+  "duration": 18,
+  "kicker": {
+    "en": "Forecast chart",
+    "lv": "Prognozes grafiks"
+  },
+  "hook": {
+    "en": "Will it get colder tonight?",
+    "lv": "Vai vakarā kļūs vēsāk?"
+  },
+  "footage": [
+    {
+      "start": 0,
+      "dur": 18,
+      "from": 1
+    }
+  ],
+  "cams": [
+    {
+      "t": 1.5,
+      "z": 1.3,
+      "fy": 1090
+    }
+  ],
+  "beats": [
+    {
+      "t": 2.5,
+      "d": 4.5,
+      "cap": {
+        "en": "Touch any hour for the details",
+        "lv": "Pieskaries jebkurai stundai, lai redzētu sīkāk"
+      },
+      "ring": [
+        60,
+        630,
+        840,
+        140
+      ]
+    },
+    {
+      "t": 7,
+      "d": 1.6,
+      "cap": {
+        "en": "Line: temperature · Bars: rain",
+        "lv": "Līnija – temperatūra, stabiņi – nokrišņi"
+      },
+      "ring": [
+        40,
+        760,
+        1240,
+        900
+      ]
+    },
+    {
+      "t": 8.6,
+      "d": 2.4,
+      "cap": {
+        "en": "See the next 3 days",
+        "lv": "Apskati nākamās 3 dienas"
+      },
+      "ring": [
+        55,
+        505,
+        1210,
+        110
+      ]
+    },
+    {
+      "t": 11,
+      "d": 3,
+      "cap": {
+        "en": "…or the whole week",
+        "lv": "…vai visu nedēļu"
+      },
+      "ring": [
+        55,
+        505,
+        1210,
+        110
+      ]
+    },
+    {
+      "t": 14,
+      "d": 4,
+      "cap": {
+        "en": "Swipe and touch to explore",
+        "lv": "Velc un pieskaries, lai izpētītu"
+      },
+      "ring": [
+        60,
+        630,
+        840,
+        140
+      ]
+    }
+  ],
+  "promo": {
+    "hook": {
+      "en": "One chart. All of it.",
+      "lv": "Viens grafiks. Viss."
+    },
+    "openFrom": 3,
+    "shots": [
+      {
+        "from": 4.5,
+        "ring": [
+          60,
+          630,
+          840,
+          140
+        ],
+        "label": {
+          "en": "Touch any hour",
+          "lv": "Pieskaries stundai"
+        }
+      },
+      {
+        "from": 8.2,
+        "ring": [
+          40,
+          760,
+          1240,
+          900
+        ],
+        "label": {
+          "en": "Temp · rain · wind",
+          "lv": "Temperatūra · lietus · vējš"
+        }
+      },
+      {
+        "from": 13.2,
+        "ring": [
+          40,
+          760,
+          1240,
+          900
+        ],
+        "label": {
+          "en": "The whole week",
+          "lv": "Visa nedēļa"
+        }
+      }
+    ]
+  },
+  "stills": [
+    0.5,
+    5.65,
+    8.12,
+    10.28,
+    13.1,
+    15.0
+  ]
+}

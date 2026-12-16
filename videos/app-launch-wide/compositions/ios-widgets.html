@@ -1,0 +1,32 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #050b18;
+    }
+    #ios-widgets-video {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+    }
+  </style>
+  <div id="root" data-composition-id="ios-widgets" data-width="1920" data-height="1080">
+    <video
+      id="ios-widgets-video"
+      class="clip"
+      src="assets/ios-reel.mp4"
+      muted
+      playsinline
+      data-start="0"
+      data-duration="3.4"
+      data-media-start="16"
+      data-track-index="1"
+    ></video>
+  </div>
+  <script>
+    window.__timelines["ios-widgets"] = gsap.timeline({ paused: true });
+  </script>
+</template>

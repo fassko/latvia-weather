@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+/*
+ * Remotion renders frames in parallel browser tabs, and tabs can snap text to
+ * different subpixel offsets — which shows up as shivering text in the finished
+ * video. Grayscale antialiasing with geometric glyph advances keeps
+ * rasterisation identical in every tab.
+ */
+* {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}

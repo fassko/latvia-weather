@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "historyId": "7244184b-fc88-474e-84ad-e95e2a75e394",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "assets/app-store-en.svg": {
+      "hash": "e7ac1cf17a044f0da642213ed07261a4582b4bb52085ba477b2118161dac457a",
+      "content": "/Users/fassko/.cache/hyperframes/history/7244184b-fc88-474e-84ad-e95e2a75e394/blobs/e7/e7ac1cf17a044f0da642213ed07261a4582b4bb52085ba477b2118161dac457a"
+    },
+    "assets/app-store-lv.png": {
+      "hash": "22416a195fd6f62057dca7675aa0cbc44452d8652acc6b8649d527dc3fc6f566",
+      "content": "/Users/fassko/.cache/hyperframes/history/7244184b-fc88-474e-84ad-e95e2a75e394/blobs/22/22416a195fd6f62057dca7675aa0cbc44452d8652acc6b8649d527dc3fc6f566"
+    },
+    "assets/footage-en-blur.mp4": {
+      "hash": "c8c127489a1154d2856f9d3d27058051aeeaf678b373a5716653cee359abe95e",
+      "content": "/Users/fassko/.cache/hyperframes/history/7244184b-fc88-474e-84ad-e95e2a75e394/blobs/c8/c8c127489a1154d2856f9d3d27058051aeeaf678b373a5716653cee359abe95e"
+    },
+    "assets/footage-lv-blur.mp4": {
+      "hash": "3cfc040fbd3949d1d395eab98b1e297dad53216f71dffffd645c09d39cdbfce3",
+      "content": "/Users/fassko/.cache/hyperframes/history/7244184b-fc88-474e-84ad-e95e2a75e394/blobs/3c/3cfc040fbd3949d1d395eab98b1e297dad53216f71dffffd645c09d39cdbfce3"
+    },
+    "assets/google-play-en.png": {
+      "hash": "be41979af44a319d72a9c07060acc1b5892fa436f0d7779015d89c04b91866c7",
+      "content": "/Users/fassko/.cache/hyperframes/history/7244184b-fc88-474e-84ad-e95e2a75e394/blobs/be/be41979af44a319d72a9c07060acc1b5892fa436f0d7779015d89c04b91866c7"
+    },
+    "assets/google-play-lv.png": {
+      "hash": "85e68322542d4ddf27676c59c202a96af2478ef8c67d07bd18488e48a3abba05",
+      "content": "/Users/fassko/.cache/hyperframes/history/7244184b-fc88-474e-84ad-e95e2a75e394/blobs/85/85e68322542d4ddf27676c59c202a96af2478ef8c67d07bd18488e48a3abba05"
+    },
+    "assets/icon.png": {
+      "hash": "334e8d10fd53720fd853b3da9c4b4f0a1a8459551b88d888816ac43fae2dc87a",
+      "content": "/Users/fassko/.cache/hyperframes/history/7244184b-fc88-474e-84ad-e95e2a75e394/blobs/33/334e8d10fd53720fd853b3da9c4b4f0a1a8459551b88d888816ac43fae2dc87a"
+    },
+    "assets/social-facebook.svg": {
+      "hash": "c875a9d7921a13e79b9a9a8078a51e5f475ba3d7d3af06039ef8a7ea49ca2683",
+      "content": "/Users/fassko/.cache/hyperframes/history/7244184b-fc88-474e-84ad-e95e2a75e394/blobs/c8/c875a9d7921a13e79b9a9a8078a51e5f475ba3d7d3af06039ef8a7ea49ca2683"
+    },
+    "assets/social-instagram.svg": {
+      "hash": "f1572df84fb734c14bdcd621726b34b2b766faaad3f9cb0bf5f1161c20125d92",
+      "content": "/Users/fassko/.cache/hyperframes/history/7244184b-fc88-474e-84ad-e95e2a75e394/blobs/f1/f1572df84fb734c14bdcd621726b34b2b766faaad3f9cb0bf5f1161c20125d92"
+    },
+    "assets/social-x.svg": {
+      "hash": "decfa0116bf46e158f1bf423b0ac6fd5643e1c099bd83bbcb79ba2de468fc34d",
+      "content": "/Users/fassko/.cache/hyperframes/history/7244184b-fc88-474e-84ad-e95e2a75e394/blobs/de/decfa0116bf46e158f1bf423b0ac6fd5643e1c099bd83bbcb79ba2de468fc34d"
+    },
+    "hyperframes.json": {
+      "hash": "60430047b7e49e9d03fab28f90dc75da3a0fc79900354582df181d7d2efc1509",
+      "content": "/Users/fassko/.cache/hyperframes/history/7244184b-fc88-474e-84ad-e95e2a75e394/blobs/60/60430047b7e49e9d03fab28f90dc75da3a0fc79900354582df181d7d2efc1509"
+    },
+    "index.html": {
+      "hash": "a66549db9cbb633fdbd8b8db1d54aa51757334346d2487484f03667b62bcec73",
+      "content": "/Users/fassko/.cache/hyperframes/history/7244184b-fc88-474e-84ad-e95e2a75e394/blobs/a6/a66549db9cbb633fdbd8b8db1d54aa51757334346d2487484f03667b62bcec73"
+    },
+    "meta.json": {
+      "hash": "fb92819a1ee27413c51d0ea40e205ed27eb904ff1d17be553293811d051a13ae",
+      "content": "/Users/fassko/.cache/hyperframes/history/7244184b-fc88-474e-84ad-e95e2a75e394/blobs/fb/fb92819a1ee27413c51d0ea40e205ed27eb904ff1d17be553293811d051a13ae"
+    },
+    "package.json": {
+      "hash": "eb1b21a6287cec67e29557549e6f604b58c09d197351a8937cb927f1191e28fb",
+      "content": "/Users/fassko/.cache/hyperframes/history/7244184b-fc88-474e-84ad-e95e2a75e394/blobs/eb/eb1b21a6287cec67e29557549e6f604b58c09d197351a8937cb927f1191e28fb"
+    },
+    "rows.json": {
+      "hash": "fc079674a899509a3e142593f8bdc064ba9e9e3e53c08491459a4cabb936b3e1",
+      "content": "/Users/fassko/.cache/hyperframes/history/7244184b-fc88-474e-84ad-e95e2a75e394/blobs/fc/fc079674a899509a3e142593f8bdc064ba9e9e3e53c08491459a4cabb936b3e1"
+    },
+    "assets/footage-en.mp4": {
+      "hash": "a86eaf80118b4db83fb53cac0e8f00e1e4c84e1afc72fda77e85f7bf44418ee3",
+      "content": "/Users/fassko/.cache/hyperframes/history/7244184b-fc88-474e-84ad-e95e2a75e394/blobs/a8/a86eaf80118b4db83fb53cac0e8f00e1e4c84e1afc72fda77e85f7bf44418ee3"
+    },
+    "assets/footage-lv.mp4": {
+      "hash": "6b4025e9bfd772c37cc6fc1d1d15f98180d1ce7a329a296d0cc5846b98d4c7fc",
+      "content": "/Users/fassko/.cache/hyperframes/history/7244184b-fc88-474e-84ad-e95e2a75e394/blobs/6b/6b4025e9bfd772c37cc6fc1d1d15f98180d1ce7a329a296d0cc5846b98d4c7fc"
+    },
+    "assets/music.wav": {
+      "hash": "c3d329527b7485a67aef6bb7cc989ed944d7c4ff2aa90c124db12c49c7f715ae",
+      "content": "/Users/fassko/.cache/hyperframes/history/7244184b-fc88-474e-84ad-e95e2a75e394/blobs/c3/c3d329527b7485a67aef6bb7cc989ed944d7c4ff2aa90c124db12c49c7f715ae"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "34d45137-a04f-40f1-884f-47eb1d211ed5",
+      "completedAt": 1796069487842,
+      "output": "/Users/fassko/Documents/projects/latvia-weather/videos/feature-series/renders/01-header-lv-promo-vertical.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}

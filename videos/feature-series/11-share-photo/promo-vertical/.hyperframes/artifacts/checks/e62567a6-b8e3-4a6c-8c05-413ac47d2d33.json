@@ -1,0 +1,525 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 4,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 10 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/fassko/Documents/projects/latvia-weather/videos/feature-series/11-share-photo/promo-vertical/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"socials\"> is a timeline element that contains nested <div id=\"social-facebook\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#socials",
+        "dataAttributes": {},
+        "sourceFile": "/Users/fassko/Documents/projects/latvia-weather/videos/feature-series/11-share-photo/promo-vertical/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"socials\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"end\"> is a timeline element that contains nested <div id=\"end-ground\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#end",
+        "dataAttributes": {},
+        "sourceFile": "/Users/fassko/Documents/projects/latvia-weather/videos/feature-series/11-share-photo/promo-vertical/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"end\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "multiple_caption_tracks",
+        "severity": "warning",
+        "message": "Captions are spread across 2 timeline tracks. Keep all captions on one track.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/fassko/Documents/projects/latvia-weather/videos/feature-series/11-share-photo/promo-vertical/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Give every caption element the same data-track-index."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 3,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "GSAP target #ring-2 not found. https://gsap.com",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "13.2",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "GSAP target  not found. https://gsap.com",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "13.2",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "GSAP target  not found. https://gsap.com",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "13.2",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 8.067,
+        "url": "https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js",
+        "line": 9
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 6,
+    "infoCount": 2,
+    "findings": [
+      {
+        "selector": "#social-facebook > b:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 160.37,
+          "y": 1424.25,
+          "width": 159.41,
+          "height": 39.85
+        },
+        "time": 8.067,
+        "rect": {
+          "left": 160.37,
+          "top": 1424.25,
+          "right": 319.78,
+          "bottom": 1464.1,
+          "width": 159.41,
+          "height": 39.85
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Facebook",
+        "message": "<b> \"Facebook\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8.067,
+        "lastSeen": 9.533,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          8.067,
+          9.533
+        ]
+      },
+      {
+        "selector": "#social-instagram > b:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 352.41,
+          "y": 1427.86,
+          "width": 172.98,
+          "height": 42.08
+        },
+        "time": 8.067,
+        "rect": {
+          "left": 352.41,
+          "top": 1427.86,
+          "right": 525.39,
+          "bottom": 1469.94,
+          "width": 172.98,
+          "height": 42.08
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Instagram",
+        "message": "<b> \"Instagram\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8.067,
+        "lastSeen": 9.533,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          8.067,
+          9.533
+        ]
+      },
+      {
+        "selector": "#social-x > b:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 622.73,
+          "y": 1423.11,
+          "width": 23.85,
+          "height": 39.14
+        },
+        "time": 8.067,
+        "rect": {
+          "left": 622.73,
+          "top": 1423.11,
+          "right": 646.58,
+          "bottom": 1462.25,
+          "width": 23.85,
+          "height": 39.14
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "X",
+        "message": "<b> \"X\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8.067,
+        "lastSeen": 9.533,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          8.067,
+          9.533
+        ]
+      },
+      {
+        "selector": "#social-whatsapp > b:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 788.05,
+          "y": 1394.48,
+          "width": 91.99,
+          "height": 21.41
+        },
+        "time": 8.067,
+        "rect": {
+          "left": 788.05,
+          "top": 1394.48,
+          "right": 880.04,
+          "bottom": 1415.89,
+          "width": 91.99,
+          "height": 21.41
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "WhatsApp",
+        "message": "<b> \"WhatsApp\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8.067,
+        "lastSeen": 9.533,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          8.067,
+          9.533
+        ]
+      },
+      {
+        "selector": "#end-sub",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 245.45,
+          "y": 987,
+          "width": 589.1,
+          "height": 41
+        },
+        "time": 11,
+        "rect": {
+          "left": 245.45,
+          "top": 987,
+          "right": 834.55,
+          "bottom": 1028,
+          "width": 589.1,
+          "height": 41
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Search App Store or Google Play for",
+        "message": "<p> \"Search App Store or Google Play for\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 11,
+        "lastSeen": 12.467,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          11,
+          12.467
+        ]
+      },
+      {
+        "selector": "#end-name",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 255.73,
+          "y": 1045,
+          "width": 568.52,
+          "height": 82
+        },
+        "time": 11,
+        "rect": {
+          "left": 255.73,
+          "top": 1045,
+          "right": 824.25,
+          "bottom": 1127,
+          "width": 568.52,
+          "height": 82
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "“Latvia Weather”",
+        "message": "<p> \"“Latvia Weather”\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 11,
+        "lastSeen": 12.467,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          11,
+          12.467
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 0.733,
+        "selector": "#phone",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 222,
+          "top": 632.68,
+          "right": 858,
+          "bottom": 1972.68,
+          "width": 636,
+          "height": 1340
+        },
+        "containerSelector": "#root",
+        "text": "Facebook Instagram X WhatsApp",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "bottom": 52.68
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 222,
+          "y": 632.68,
+          "width": 636,
+          "height": 1340
+        },
+        "firstSeen": 0.733,
+        "lastSeen": 0.733,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0.733
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 8.067,
+        "selector": "#screen",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 83.08,
+          "top": -435.84,
+          "right": 996.94,
+          "bottom": 1550.28,
+          "width": 913.86,
+          "height": 1986.12
+        },
+        "containerSelector": "#root",
+        "text": "Facebook Instagram X WhatsApp",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "top": 435.84
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 83.08,
+          "y": -435.84,
+          "width": 913.86,
+          "height": 1986.12
+        },
+        "firstSeen": 8.067,
+        "lastSeen": 9.533,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          8.067,
+          9.533
+        ]
+      }
+    ],
+    "duration": 13.2,
+    "samples": [
+      0.733,
+      2.2,
+      3.667,
+      5.133,
+      6.6,
+      8.067,
+      9.533,
+      11,
+      12.467
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 8,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      0.733,
+      3.667,
+      6.6,
+      9.533,
+      12.467
+    ],
+    "checked": 11,
+    "passed": 11
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 106
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}
